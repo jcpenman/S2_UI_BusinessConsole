@@ -1,0 +1,90 @@
+		
+<div id="caseInstanceCustomizationModal" data-ng-controller="CaseInstanceCustomizationController" bccustomization="bccustomization">
+   	<div class="modal-content bc-taskdetails-modal instanceDeatilsDarkBorder" >
+     	<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+     				{{::sharedService.i18n.SBPCORI1166}}
+			<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="partialsLoaderService.closeCaseInstanceCustomizationModal()" id="bc-task-instance-customization-close-btn"/>
+		</div>
+	    
+	    <div class="modal-body remove-horizontal-padding">				       
+	        <div style="height:100%">
+			        <div class="row">
+						<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+		                     <div class="bctabs-tab-content">
+		                        <div class="row">
+		                           <div class="col-sm-6 col-md-12 col-xs-12 well ql-customize-container">
+		                              <div id="ql-customize-inner-container" class="col-sm-12 col-md-12 col-xs-12 ql-customize-container remove-paddings">
+		                                 <h5 class ="padding-left-bottom-5">{{::sharedService.i18n.SBPCORI1165}}</h5>
+		                                 <form  role="form form-horizontal" >
+		                                    <div class="form-group">
+		                                       <table class="group-task-table responsive-tables ql-customization-table" id="existingTemplateEntriesTable" style="width: 100%;" data-ng-init="getCaseTypes()">
+		                                          <thead>
+		                                             <tr>
+		                                                <th class="ql-customize-columns" style="background-color : #D9D9D9;">
+		                                                   <p class="ql-customize-headers">{{::sharedService.i18n.SBPCORI1005}}</p>
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3;">
+		                                                   <input type="checkbox" style="margin-left : 10px" id="bc-ql-custom-col1" data-ng-model="qlProcessCaseColumns.selectedColumns.col1" data-ng-true-value="'enabled'" data-ng-false-value="'disabled'" />{{::sharedService.i18n.SBPCORI0288}}	
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3;">
+		                                                   <input type="checkbox" style="margin-left : 10px" id="bc-ql-custom-col2" data-ng-model="qlProcessCaseColumns.selectedColumns.col2" data-ng-true-value="'enabled'" data-ng-false-value="'disabled'" />{{::sharedService.i18n.SBPCORI0289}}
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3">
+		                                                   <input type="checkbox" style="margin-left : 10px" id="bc-ql-custom-col3" data-ng-model="qlProcessCaseColumns.selectedColumns.col3" data-ng-true-value="'enabled'" data-ng-false-value="'disabled'" />{{::sharedService.i18n.SBPCORI0290}}	
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3">
+		                                                   <p class="ql-customize-headers">{{::sharedService.i18n.SBPCORI0291}}</p>
+		                                                </th>
+		                                             </tr>
+		                                          </thead>
+		                                          <tbody class="bc-repeat-container">
+		                                             <tr class="bc-repeat-row" ng-repeat="caserow in myCaseColumns track by $index" ng-init="getColumns(myCaseColumns[$index].caseTypeID);actualIndex=$index;">
+		                                                <td height="54px">
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelection gt-inputbox-hw" ng-model="myCaseColumns[$index].caseTypeID" ng-change="addCaseColumns(myCaseColumns[$index].caseTypeID,$index);getColumns(myCaseColumns[$index].caseTypeID)">
+		                                                      <option ng-disabled="isCaseTypeSelected(caseType.caseTypeId)" value="{{caseType.caseTypeId}}" data-ng-repeat="caseType in allCaseNames">
+		                                                         {{caseType.name}}
+		                                                      </option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelectionCol1 gt-inputbox-hw" ng-model="myCaseColumns[$index].col1" ng-change="updateCaseColumn(myCaseColumns[$index].caseTypeID,myCaseColumns[$index].col1,1)">
+		                                                      <option ng-disabled="isColumnSelected(column.content,myCaseColumns[actualIndex].caseTypeID)" ng-repeat="column in caseColumns[myCaseColumns[$index].caseTypeID]" value="{{column.content}}">{{column.displayValue}}</option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelectionCol2 gt-inputbox-hw" ng-model="myCaseColumns[$index].col2" ng-change="updateCaseColumn(myCaseColumns[$index].caseTypeID,myCaseColumns[$index].col2,2)">
+		                                                      <option ng-disabled="isColumnSelected(column.content,myCaseColumns[actualIndex].caseTypeID)" ng-repeat="column in caseColumns[myCaseColumns[$index].caseTypeID]" value="{{column.content}}">{{column.displayValue}}</option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelectionCol3 gt-inputbox-hw" ng-model="myCaseColumns[$index].col3" ng-change="updateCaseColumn(myCaseColumns[$index].caseTypeID,myCaseColumns[$index].col3,3)">
+		                                                      <option ng-disabled="isColumnSelected(column.content,myCaseColumns[actualIndex].caseTypeID)" ng-repeat="column in caseColumns[myCaseColumns[$index].caseTypeID]" value="{{column.content}}">{{column.displayValue}}</option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <div style="white-space:nowrap;">
+		                                                      <button data-ng-if="$index==0" type="button" ng-click="addRow()" class="bc-button bc-button-plus" ><i class="fa fa-plus"></i></button>
+		                                                      <button data-ng-if="$index!=0" type="button" ng-click="deleteRow(myCaseColumns[actualIndex].caseTypeID,$index)" class="bc-button bc-button-minus"><i class="fa fa-minus"></i></button>
+		                                                   </div>
+		                                                </td>
+		                                             </tr>
+		                                          </tbody>
+		                                       </table>
+		                                    </div>
+		                                 </form>
+		                              </div>
+		                           </div>
+		                        </div>
+		                     </div>
+						</div>
+					</div>
+	        
+	        </div>
+	    </div>
+	    
+	    <div class="modal-footer bc-gray-bg">
+			<button type="button" class="bc-button bc-button-link ng-scope" id="close-ql-columns-customization" data-ng-click="partialsLoaderService.closeCaseInstanceCustomizationModal()">{{::sharedService.i18n.SBPCORI0110}}</button>
+			<button type="button" id="apply-ql-column-customization" class="bc-button apply-ql-column-customization" data-ng-click="savePreferences()">{{::sharedService.i18n.SBPCORI0253}}</button>
+		</div>
+  	 </div>
+</div>

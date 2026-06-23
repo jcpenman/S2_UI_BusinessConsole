@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>  
+
+	<div class="modal-header">
+			<h4>{{::sharedService.i18n.SBPCORI0623}}
+				<a href="" class="pull-right" data-ng-click="caseLookupService.closeLookupModal()"><img src="" class="close-icon bc-img-close-icon-std-14px"  /></a>
+			</h4>
+		</div>
+		<div class="modal-body">
+			<div class="row remove-margins lookup-search-bar" >
+				<div class="col-sm-6 col-md-6 col-xs-12">
+					<input type="text" class="bc-newci-text form-control lookup-search-textbox inline" placeholder="{{::sharedService.i18n.SBPCORI0839}}" data-ng-model="caseLookupService.lookupText"></input>
+					<span data-ng-click="caseLookupService.doLookup(caseLookupService.lookupText,'')">
+						<i class="fa fa-search pointer gray" style="margin-left:-30px;"></i>
+					</span>
+				</div>
+				
+				<div class="col-sm-6 col-md-6 col-xs-12 remove-paddings">
+					
+					<div class="inline padding-rt-5" style="color:#B2B2B2" data-ng-repeat="i in caseLookupService.searchAlphabets">
+						<div class="inline filter-text" data-ng-click="caseLookupService.doLookup(i,'')">{{i}}</div>
+						<div class="inline vertical-line"></div>
+					</div>
+					
+				</div>
+			</div>
+			
+			<table id="contacts_table" class="display bc-table bc-table-fixed" jqdatatable="jqdatatable">
+				<thead>
+					<tr>
+						<th class="pull-left-5" data-ng-repeat="column in caseLookupService.lookupColumnList">{{caseLookupService.utilService.initCap(column)}}</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr>
+						<td colspan="{{caseLookupService.lookupColumnList.length}}" class="text-center case-lookup-data">
+							<div data-ng-show="caseLookupService.utilService.isEmpty(caseLookupService.contacts)" class="no-data bold tac">
+								{{::sharedService.i18n.SBPCORI0038}}
+							</div>
+						</td>
+					</tr>
+					<tr data-ng-repeat="contact in caseLookupService.contacts" class="rowItem cp" data-ng-click="caseLookupService.selectContact(contact,caseLookupService.contactType);caseLookupService.closeLookupModal();">
+			 			<td class="pull-left-5" data-ng-repeat="i in caseLookupService.lookupColumnList">{{contact[i]}}</td>
+					</tr>
+				</tbody>
+			</table>
+			
+			<!-- For pagination -->
+			<div class="text-center">
+				<a href="" class="hint--left" data-hint="{{::sharedService.i18n.SBPCORI1031}}" data-ng-click="caseLookupService.doLookupPrev()">
+					<i class="fa fa-caret-left" aria-hidden="true"></i>
+				</a>
+				<span style="font-size:85%;">&nbsp;{{sharedService.i18n.SBPCORI0822}} {{caseLookupService.pageNumber}}&nsbp;</span>
+				<a href="" class="hint--right" data-hint="{{::sharedService.i18n.SBPCORI1032}}" data-ng-click="caseLookupService.doLookupNext()">
+					<i class="fa fa-caret-right" aria-hidden="true"></i>
+				</a>
+			</div>
+		</div>	
+</body>
+
+</html>

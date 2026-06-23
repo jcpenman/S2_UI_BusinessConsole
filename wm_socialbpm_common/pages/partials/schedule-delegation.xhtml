@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>To-Do List</title>
+</head>
+<body>
+
+	<div data-ng-controller="ScheduleDelegationController">
+
+		<div class="modal-content bc-tab-panel">
+			<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+				{{::i18n.SBPCORI1113}}
+				<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt="" data-ng-click="closeScheduleDelegationModalInstance()" id="bc-gt-close-btn" />
+			</div>
+
+			<div class="modal-body ">
+				<div class="row remove-margins">
+					<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings" id="viewScheduledDelegationsTab">
+
+						<tabset> 
+							<tab heading="{{::i18n.SBPCORI1121}}">
+								<div class="ss-tab-bars">
+								
+								    <div data-ng-show="source == 'TLM_INBOX' &amp;&amp; taskTypeID == 'defaultInbox'" class="form-group row" style="margin-top: 11px;">
+								    	<div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+								        <label for="inputEmail" class="control-label col-xs-2 col-sm-2 col-md-2 col-lg-2">{{::i18n.SBPCORI0654}}</label>
+								        <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5" id="selectTaskTypeCtr">
+								            <select class="form-control" data-ng-model="selectedTaskTypeID" ng-change="updateTaskTypeID(selectedTaskTypeID)">
+								            	<option data-ng-repeat="key in taskTypesKeys" value="{{key}}">{{taskTypes[key]}}</option>
+								            </select>
+								        </div>
+								        <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5"></div>
+								    </div>
+								    								
+								    <div class="form-group row" style="margin-top: 11px;" >
+								    	<div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+								        <label for="inputEmail" class="control-label col-xs-2 col-sm-2 col-md-2 col-lg-2">{{::i18n.SBPCORI0958}}</label>
+								        <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5" id="fromUserCtr">
+								            <input type="text" class="form-control" data-ng-model="fromUser" ng-disabled="true"></input>
+								        </div>
+								        <div data-ng-show="source != 'TLM_INBOX'" class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding-top: 6px;">
+								            <span class="fa-icon" data-ng-click="launchBCPeoplePicker('fromUser')"><i class="fa fa-user"></i></span>
+								        </div>
+								        <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+								    </div>
+	
+								    <div class="form-group row">
+								    	<div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+								        <label for="inputEmail" class="control-label col-xs-2 col-sm-2 col-md-2 col-lg-2">{{::i18n.SBPCORI0957}}</label>
+								        <div class="col-xs-5 col-sm-5 col-md-5 col-lg-5" id="toUserCtr">
+								            <input type="text" class="form-control" data-ng-model="toUser" ng-disabled="true"></input>
+								        </div>
+								        <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3" style="padding-top: 6px;">
+								            <span class="fa-icon" data-ng-click="launchBCPeoplePicker('toUser')"><i class="fa fa-user"></i></span>
+								        </div>
+								        <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+								    </div>
+	
+	
+								    <div class="form-group row">
+								    <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+								        <label for="inputEmail" class="control-label col-xs-2 col-sm-2 col-md-2 col-lg-2">{{::i18n.SBPCORI1114}}</label>
+								        <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6">
+								        	<div  daterangepicker="daterangepicker" style="background: #fff; cursor: pointer; padding: 5px 10px; border: 1px solid #ccc; width: 82%">
+											    <i class="glyphicon glyphicon-calendar fa fa-calendar"></i>
+											    <span></span> <b class="caret"></b>
+											</div>
+								        </div>
+								        <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2"></div>
+								    </div>							    				
+	    							
+									<div style="text-align: right;">
+										<button type="button" class="bc-button" data-ng-click="createScheduleDelegation()">{{::i18n.SBPCORI0694}}</button>
+										<button type="button" class="bc-button bc-button-link" data-ng-click="closeScheduleDelegationModalInstance()">{{::i18n.SBPCORI0205}}</button>
+									</div>
+								</div>
+							</tab> <!-- Tab1 Ends --> 
+						
+							<tab heading="{{::i18n.SBPCORI1122}}" data-ng-click="getDelegations()">
+								<div class="ss-tab-bars" id="select-deselect-all">
+								
+									<div>
+										<div class="pad-all-5">
+											<button type="button" class="bc-button" id="schedule-delegation-select-all">{{::i18n.SBPCORI0671}}</button>
+											<button type="button" class="bc-button" id="schedule-delegation-deselect-all">{{::i18n.SBPCORI0672}}</button>
+										</div>
+									</div>		
+															
+								  <table class="table table-striped" scheduledelegation="scheduledelegation">
+									    <thead>
+									      <tr>
+									      	<th></th>
+									      	<th>{{::i18n.SBPCORI0654}}</th>
+									        <th>{{::i18n.SBPCORI0958}}</th>
+									        <th>{{::i18n.SBPCORI0957}}</th>
+									        <th>{{::i18n.SBPCORI0004}}</th>
+									        <th>{{::i18n.SBPCORI1115}}</th>
+									      </tr>
+									    </thead>
+									    <tbody>
+									      <tr data-ng-repeat="delegation in pagination.scheduledDelegations track by $index ">
+									      	<td id="list-group-item"><input type="checkbox"  thingid="{{delegation.thingID}}" taskTypeid="{{delegation.taskTypeID}}"/></td>
+									      	<td>{{taskTypes[delegation.taskTypeID]}}</td>
+									        <td>{{delegation.sourceUserID}}</td>
+									        <td>{{delegation.targetUserID}}</td>
+									        <td>{{delegation.startDate | bcDateTimeFormat}}</td>
+									        <td>{{delegation.endDate | bcDateTimeFormat}}</td>
+									      </tr>
+
+									      <tr data-ng-if="pagination.scheduledDelegations.length == 0">
+									      	<td colspan="9" align="center">{{::i18n.SBPCORI0418}}</td>
+									      </tr>
+									     </tbody>
+									     
+
+									  </table>
+									  
+									  		<div class="row remove-margins tlm-pagination" scheduledelegationpagination="true">
+												<div id="pp" class="pagination-element-klm bc-modal-pagination-panel">
+													<div style="clear: both;"></div>
+												</div>
+											</div>
+									
+		
+								<div style="text-align: right;">
+									<button type="button" class="bc-button" id="deleteScheduledDelegationButton">{{::i18n.SBPCORI0372}}</button>
+									<button type="button" class="bc-button bc-button-link" data-ng-click="closeScheduleDelegationModalInstance()">{{::i18n.SBPCORI0205}}</button>
+								</div>
+								</div>
+							</tab> <!-- Tab2 Ends --> 
+						</tabset>
+						<!-- TabSet Ends -->
+
+					</div>
+					<!-- Tab panel Ends -->
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Modal content Ends -->
+</body>
+</html>

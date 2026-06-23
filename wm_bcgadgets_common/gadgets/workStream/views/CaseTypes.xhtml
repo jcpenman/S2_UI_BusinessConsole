@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Work Stream</title>
+</head>
+<body>
+	<div data-ng-repeat="j in caseData" id="{{j.caseTypeID}}_CLM" class="whn-candybar-center-align" data-ng-init="uuid=rootService.generateUUID();isExpnded=false;" uuid="{{uuid}}" 
+				data-ng-if="isCandyBarHidden('3',j.caseTypeID) == false">
+		<table class="cb-table whn_panel whn_panel_casetypes whn_candybar_table" style="position:relative;">
+			<tr>
+				
+				<td class="cb-table-td-content" workstream="workstream">
+					<div class="whn_panel_inner whn_panel_casetypes whn_cb whn_cb_blue_bg"  caseData="{{j}}" data-ng-init="pinned = j.pinned">
+					<div id="CLMHeader-{{j.caseTypeId}}_CLM" data-ng-click="isExpanded = !isExpanded;candybarSelected(j,isExpanded);getCaseTypePermissionForStartCase(j.caseTypeID, j.caseTypeName);fetchCaseSavedSearches(j.caseTypeID);updateActivityStream(3 ,j.caseTypeID, j.caseTypeName);$event.stopPropagation();">
+						<div class="whn_panel_heading ">
+						<span class="hint--top" data-hint="{{rootService.showTooltip('CASE_TYPE')}}" style="width:21px">&nbsp;</span>
+							<span class="hint--bottom inline" data-hint="{{j.caseTypeName}}({{j.caseAppName}})">{{smartTrunc(j.caseTypeName,noOfCharacters)}}</span>
+							<span class="hint--bottom inline" data-hint="{{j.caseTypeName}}({{j.caseAppName}})" data-ng-if="userPreferences.showCaseProjectName === 'true' &amp;&amp; noOfCharacters &gt; j.caseTypeName.length"> ({{smartTrunc(j.caseAppName,noOfCharacters-j.caseTypeName.length)}})</span>
+							<img src="" alt=""  class="filter-icon CLMkeyLinks" data-ng-click="$event.stopPropagation();"></img>
+						</div>
+						<div>
+							<span class="pull_right whn_cb_menu_margin" data-ng-click="hideActionMenuIfOpen($event);$event.stopPropagation();"> 
+							<img src="/socialBPMCommon/images/blank.gif" alt="Pin" class="pin-icon-cb" data-ng-show="{{pinned}}"/>
+							<span
+								dropdown="dropdown"> <span data-toggle="dropdown"
+									dropdown-toggle="dropdown-toggle"> <i data-ng-click="canStartCaseFn(uuid,j.caseTypeID, j.caseTypeName);"
+										class="fa fa-chevron-down whn_cb_menu whn_cb_menu_icon "
+										style="visibility: hidden"></i>
+								</span>
+									<ul class="dropdown-menu cb-actions dropdown-menu-right" role="menu" dropdown-menu="dropdown-menu">										 
+										<li role="presentation" class="cp"><a role="menuitem"
+											id="customize-keylink" class="customize-keylink"
+											data-toggle="modal"
+											data-ng-click="fetchCaseKeyLinks(j);$event.stopPropagation();"
+											data-target="#case_key-links-customization">
+											<img alt="customize keylinks" class="bc-img-action-menu-cog-icon-18 action-menu-icon"  src="/socialBPMCommon/images/blank.gif"/>
+											 <label class="action-menu-label cp">{{::config.geti18n().SBPCORI0556}}</label></a></li>
+										<li role="presentation" data-ng-show="{{pinned}}" class="cp"><a
+											role="menuitem" tabindex="-1"
+											data-ng-click="togglePin('pinnedCaseTypeList',pinned,j.caseTypeID);$event.stopPropagation();">
+											<img alt="Unpin this entry" class="bc-img-action-menu-pin-icon action-menu-icon"  src="/socialBPMCommon/images/blank.gif"/>
+											 <label class="action-menu-label cp">{{::config.geti18n().SBPCORI0557}}</label></a></li>
+										<li role="presentation" data-ng-hide="{{pinned}}"><a
+											role="menuitem" tabindex="-1"
+											data-ng-click="togglePin('pinnedCaseTypeList',pinned,j.caseTypeID);$event.stopPropagation();">
+											<img alt="Pin this entry" class="bc-img-action-menu-pin-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif"/> 
+											<label class="action-menu-label">{{::config.geti18n().SBPCORI0558}}</label></a></li>
+										<li role="presentation"	>
+										
+											<a role="menuitem" tabindex="-1" data-ng-if="utilService.isTrue(j.pinned)" data-ng-click="unpinAndHideCandyBar('pinnedCaseTypeList',j.pinned,j.caseTypeID,'3');$event.stopPropagation();">
+												<i class="fa fa-eye-slash" aria-hidden="true"></i>
+												<label class="action-menu-label">{{::config.geti18n().SBPCORI1161}}</label>
+											</a>
+											<a role="menuitem" tabindex="-1" data-ng-if="!utilService.isTrue(j.pinned)" data-ng-click="hideCandyBar('3',j.caseTypeID);$event.stopPropagation();">
+												<i class="fa fa-eye-slash" aria-hidden="true"></i>
+												<label class="action-menu-label">{{::config.geti18n().SBPCORI0655}}</label>
+											</a>
+										</li>
+										<li role="presentation" data-ng-if="userPreferences.hasAdminRole == 'true'">
+											<a role="menuitem" data-ng-click="gadgetService.loadCustomizeCaseDetails(j.caseTypeID);$event.stopPropagation();">
+												<img alt="customize casedetails" class="bc-img-action-menu-cog-icon-18 action-menu-icon"  src="/socialBPMCommon/images/blank.gif"/>
+												<label class="action-menu-label">{{::config.geti18n().SBPCORI1053}}</label>
+											</a>
+										</li>
+										<hr data-ng-show="canStartCase[uuid]"  />
+										<li role="presentation" data-ng-show="canStartCase[uuid]" ><a role="menuitem"
+											id="start-task" class="start-task" 
+											data-ng-click="startCase(j.caseTypeName, j.caseTypeID, 'CLM_CASETYPE');$event.stopPropagation();">
+											<img alt="Start Task" class="bc-img-action-menu-starttask-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif"/>
+												<label class="action-menu-label">{{::config.geti18n().SBPCORI0559}}</label></a></li>
+									</ul>
+							</span> 								
+							</span>
+						</div>
+						<div class="whn_panel_body">
+							<span class="processSubInfo"  tooltip="{{j.caseTypeName}}" tooltip-placement="bottom">{{j.caseTypeName}}</span>
+						</div>							
+						<div class="whn_keylinks_panel" style="display:none">
+							<div class="whn_keylinks">
+								<ul class="nav nav-pills">
+									<li data-ng-repeat="kl in j.keyLinks"> 
+										<a class="hint--top" data-hint="{{kl.savedSearchMetaData.displayValue}} : {{kl.recordCountInSavedSearch}}"
+										data-ng-click="$parent.isExpanded = true;refreshCLMForKeylink(j, kl.savedSearchMetaData.content,uuid);$event.stopPropagation()">
+											<span class="{{kl.keyLinkIcon}}" style="margin:0px -5px -5px 0px"></span> <span class="badge">{{computedCount(kl.recordCountInSavedSearch)}}</span>
+									</a></li>
+								</ul>
+							</div>
+						</div>
+						</div>
+							<div class="gadget-embed-panel">
+									<!--  CLM Table -->
+								<div data-ng-if="isExpanded" data-ng-controller="widgetController"><bc-gadget  widget-model="instanceListManagement_0EC66CE8_FFD7_1033_8C36_1" editable="false" params="{type:clm,typeId:{{j.caseTypeID}},typeName:{{j.caseTypeName}},uuid:{{uuid}}}" embed="true"></bc-gadget></div>
+							</div>											
+					</div>
+				</td>
+			</tr>
+		</table>
+
+	</div>
+
+	<!-- Customize Standalone Case Keylinks Modal -->
+	<div class="modal fade bs-modal-lg" id="case_key-links-customization-gadget"
+		tabindex="-1" aria-labelledby="myModalLabel">
+		<div class="modal-dialog">
+			<div class="modal-content cus-modal-content">
+				<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+					<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""   data-dismiss="modal"></img>
+					{{currentcaseTypeName}}
+				</div>
+				<div class="modal-body bc-modal-body">
+					<div class="row remove-horizontal-margins modal-help-content-row">
+						<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+							{{rootService.getConstantValue('MessageConstants','CUSTOMIZE_KEYLINKS_OVERVIEW')}}
+						</div>
+					</div>
+					<div class="row remove-margins cus-kl-content-wrapper">
+						<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+							  <div class="row cus-kl-content-wrapper-header">
+							    <div class="col-sm-10 col-md-10 col-xs-10" style="padding-left: 100px;">
+							      {{::config.geti18n().SBPCORI0560}}
+							    </div>
+							    <div class="col-sm-2 col-md-2 col-xs-2" style="padding-left: 10px;">
+							      {{::config.geti18n().SBPCORI0561}}
+							    </div>
+							 </div>
+							<ul id="sortable" sortable="sortable" class="remove-paddings">
+								<div data-ng-repeat="keylink in currentSelectedKeyLinks" style="margin-bottom: 10px;">
+									<div class="keylinkSelector bc-gray-bg">
+										<img class="cus-kl-draggle-icon" src="" alt=""  style="padding-left: 7px;"/>
+											<select class="criteria-combo-box" data-ng-model="keylink.name" data-ng-change="validateDuplicateKeyLinkForCase(keylink,$index)" style="margin-left: 4px;">
+												<option value=""></option>
+												<option  data-ng-selected="{{kl.savedSearchMetaData.displayValue == keylink.name}}"
+													data-ng-repeat="kl in currentKeyLinks" value="{{kl.savedSearchMetaData.displayValue}}">{{kl.savedSearchMetaData.displayValue}}</option>
+											</select>
+										<ui-iconpicker groups="icons-bizcon"
+											ng-model="keylink.keyLinkIcon"
+											value="{{keylink.keyLinkIcon}}" style="padding-left:4px;"></ui-iconpicker>
+									</div>
+								</div>
+							</ul>
+							<div><span data-ng-show="dupKeyErrorMsg">{{::config.geti18n().SBPCORI0562}}</span></div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer bc-gray-bg">
+					<button type="button" class="bc-button" data-dismiss="modal"
+						id="apply-column-selections" ng-disabled="disableSave" ng-class="{'bc-button-disabled': disableSave==true}" data-ng-click="saveCaseKeyLinks()">{{::config.geti18n().SBPCORI0201}}</button>
+					<button type="button" class="bc-button bc-button-link" data-dismiss="modal">{{::config.geti18n().SBPCORI0205}}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Customize standalone Case keylikns Modal ends-->
+
+
+</body>
+</html>

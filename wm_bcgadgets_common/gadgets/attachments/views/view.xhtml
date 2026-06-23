@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>{{::config.geti18n().SBPCORI0416}}</title>
+</head>
+<body>
+	
+	<div data-ng-init="uuid=generateUUID()">
+	
+		<div class="panel panel-default row remove-margins" >
+			<div class="panel-heading cp" data-target="#acr-attachments-{{uuid}}" data-toggle="collapse">
+				<h4 class="panel-title" data-ng-if="config.params.type == 'tlm' || config.params.type == 'plm'">{{::config.geti18n().SBPCORI0416}} ({{taskAttachmentsTotalCount}})</h4>
+				<h4 class="panel-title" data-ng-if="config.params.type == 'clm'">{{::config.geti18n().SBPCORI0416}} ({{caseAttachmentsTotalCount}})</h4>
+				<h4 class="panel-title" data-ng-if="config.params.type == 'activity'">{{::config.geti18n().SBPCORI0416}} ({{caseActivityAttachmentsTotalCount}})</h4>
+				<div class="header_attachment_panel pull-right accordian-attachment" data-ng-if="!isConfigEmpty &amp;&amp; (config.params.type=='tlm' || config.params.type=='clm' || config.params.type=='activity') " data-ng-click="launchAttachmentModal(uuid);$event.stopPropagation();"></div>
+				<div class="header_attachment_panel pull-right accordian-attachment" data-ng-if="!isConfigEmpty &amp;&amp; config.params.type=='plm' " data-ng-click="launchProcessAttachmentModal(uuid);$event.stopPropagation();"></div>
+				
+			</div>
+			
+			<div id="acr-attachments-{{uuid}}" class="panel-collapse collapse in">
+				<div class="row remove-margins">
+					<div data-ng-if="config.params.type=='tlm' || config.params.type=='plm'" class="col-sm-12 col-md-12 col-xs-12 remove-paddings"
+						data-ng-include="'/bcgadgetscommon/gadgets/attachments/views/attachment.xhtml'"></div>
+					<div data-ng-if="config.params.type=='clm' || config.params.type=='activity'" class="col-sm-12 col-md-12 col-xs-12 remove-paddings"
+						data-ng-include="'/bcgadgetscommon/gadgets/attachments/views/case-attachment.xhtml'"></div>
+				</div>
+			</div>
+			
+			<div>
+				<div class="row remove-margins">
+					<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+						<div class="no-data bold tac" data-ng-show="isGadgetLoadingError == true">{{::config.geti18n().SBPCORI0656}}</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	
+	
+		<!-- Attachment Dialog Modal  -->
+		<div class="modal fade attachmentModal" id="gadgetAttachmentModal-{{uuid}}" tabindex="-1" aria-labelledby="attachmentModalLabel">
+			<div class="modal-dialog">
+				<div class="modal-content cus-modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+						<button type="button" class="close" aria-hidden="true" 	data-ng-click="closeAttachmentModal(uuid)" style="margin-top: 2px;">&times;</button>
+						<div class="modal-title" id="attachmentModalLabel">{{::config.geti18n().SBPCORI0390}}</div>
+					</div>
+					<div class="modal-body bc-modal-body dy-height">
+						<div>
+							<div class="row remove-margins modal-help-content-row">
+								<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+									{{rootService.getConstantValue('MessageConstants','ATTACHMENT_MESSAGE')}}  <!-- WIDGET_TODO : structure to get constants -->
+								</div>
+							</div>
+		
+							<div class="row remove-margins">
+								<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+									<ol style="list-style-type: none" class="remove-paddings">
+										<li data-ng-repeat="attachment in attachments">
+											<div id="{{attachment.id}}" class="control-group">
+												<div class="controls">
+													<label style="padding-left: 20px; font-size: 13px; font-family: Arial;">{{::config.geti18n().SBPCORI0341}}
+														</label> <input type="file" size="15" class="file"
+														style="display: inline !important"
+														data-ng-file-select="onFileSelect($files,$index)" />
+														<button data-ng-class="{'bc-hidden':attachments.length &lt;= 1 &amp;&amp; $index==0}" type="button" class="close" aria-hidden="true" 	data-ng-click="removeAttachment($index,config.params.type)" style="margin-top: 6px;float : left;">&times;</button>
+												</div>
+											</div>
+										</li>
+									</ol>
+								</div>
+		
+								<div class="cus-modal-header" style="margin-bottom: -7px;">
+									<a class="cp" style="text-decoration: underline;"
+										data-ng-click="addNewAttachment()">{{::config.geti18n().SBPCORI0392}}</a>
+								</div>
+		
+							</div>
+		
+						</div>
+					</div>
+					<div class="modal-footer bc-gray-bg">
+						<input data-ng-if="config.params.type=='tlm'" type="button" value="{{::config.geti18n().SBPCORI0555}}" class="bc-button"
+							data-ng-click="addTaskAttachment();closeAttachmentModal(uuid)" />
+						<input data-ng-if="config.params.type=='clm' || config.params.type=='activity'" type="button" value="{{::config.geti18n().SBPCORI0555}}" class="bc-button"
+							data-ng-click="addCaseAttachment();closeAttachmentModal(uuid)" />	
+						<button type="button" class="bc-button bc-button-link"
+							data-ng-click="closeAttachmentModal(uuid)">{{::config.geti18n().SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Attachment Dialog for Process -->
+		<div class="modal fade attachmentModal" id="gadgetProcessAttachmentModal-{{uuid}}" tabindex="-1" aria-labelledby="attachmentModalLabel" style="left:25%;top:25%">
+			<div class="modal-dialog">
+				<div class="modal-content process-attach-modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+						<button type="button" class="close" aria-hidden="true" 	data-ng-click="closeProcessAttachmentModal(uuid)" style="margin-top: 2px;">&times;</button>
+						<div class="modal-title" id="processAttachmentModalLabel">{{::config.geti18n().SBPCORI0390}}</div>
+					</div>
+					<div class="modal-body bc-modal-body dy-height">
+						<div>
+							<div class="row remove-margins modal-help-content-row">
+								<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+									{{rootService.getConstantValue('MessageConstants','ATTACHMENT_MESSAGE')}}
+								</div>
+							</div>
+		
+							<div class="row remove-margins">
+								<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+									<ol style="list-style-type: none" class="remove-paddings">
+										<li data-ng-repeat="attachment in processAttachments">
+											<div id="{{attachment.id}}" class="control-group">
+												<div class="controls">
+													<label style="padding-left: 20px !important; font-size: 13px; font-family: Arial;">{{::config.geti18n().SBPCORI0341}}
+														</label> <input type="file" size="15" class="file"
+														style="display: inline !important"
+														data-ng-file-select="onFileSelectProcess($files,$index)" />
+													<button data-ng-class="{'bc-hidden':processAttachments.length &lt;= 1 &amp;&amp; $index==0}" type="button" class="close" aria-hidden="true" 	data-ng-click="removeAttachment($index,config.params.type)" style="margin-top: 6px;float : left;">&times;</button>	
+														
+														<div class="inline" >
+															<select class="js-example-basic-multiple" multiple="multiple" data-ng-model="attachment.taskId" processmultiselect2="processmultiselect2" source="taskId">
+																 <optgroup label="{{taskSelectBoxLabel}}" id="attachmentTaskIdList">
+																  	<option data-ng-repeat="key in allProcessTasksKeys" value="{{allProcessTasksMap[key]}}">{{key}}</option>
+																</optgroup>
+															</select>
+														</div>
+														
+															
+												</div>
+											</div>
+										</li>
+									</ol>
+								</div>
+		
+								<div class="cus-modal-header" style="margin-bottom: -7px;">
+									<a class="cp" style="text-decoration: underline;"
+										data-ng-click="addNewProcessAttachment()">{{::config.geti18n().SBPCORI0392}}</a>
+								</div>
+		
+							</div>
+		
+						</div>
+					</div>
+					<div class="modal-footer bc-gray-bg">
+						<input type="button" value="{{::config.geti18n().SBPCORI0555}}" class="bc-button"
+							data-ng-click="addProcessAttachment(uuid);"/>
+						<button type="button" class="bc-button bc-button-link"
+							data-ng-click="closeProcessAttachmentModal(uuid)">{{::config.geti18n().SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	<!-- Attachment Dialog Modal Ends -->
+ </div>
+	
+	
+</body>
+</html>
+

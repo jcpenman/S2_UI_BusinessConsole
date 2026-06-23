@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>OutputMI</gadgetName>
+  <gadgetTitle>Output MI</gadgetTitle>
+  <gadgetSettingsTitle/>
+  <gadgetDescription>This is the caseworker analytics gadget</gadgetDescription>
+  <gadgetID>76FE8790_E3DC_1039_8964_1</gadgetID>
+  <gadgetModules>
+    <module>OutputMI_76FE8790_E3DC_1039_8964_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+  
+   
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  <script>/OutputMI/scripts/config.js</script><script>/OutputMI/scripts/controller.js</script><script>/OutputMI/scripts/custom.js</script><script>/OutputMI/scripts/common/angular-user-settings.min.js</script><script>/OutputMI/scripts/dataTables/jquery.dataTables.min.js</script><script>/OutputMI/scripts/dataTables/dataTables.select.min.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+    
+  <style>/OutputMI/styles/jquery.dataTables.min.css</style><style>/OutputMI/styles/select.dataTables.min.css</style><style>/OutputMI/styles/buttons.dataTables.min.css</style><style>/OutputMI/styles/colReorder.dataTables.min.css</style><style>/OutputMI/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/OutputMI/images/default.png</gadgetIcon>
+  <gadgetGroup>CaseworkerAnalytics</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/CaseworkerAnalytics/OutputMI</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish/>
+      <subscribe/>
+    </events>
+    
+    <configParams type="dependencies">
+      
+   </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/OutputMI</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>CaseworkerAnalytics</value>
+      </configParam>
+      <configParam>
+        <key>frameLess</key>
+        <value>true</value>
+      </configParam>
+      <configParam>
+        <key>shortID</key>
+        <value>7Mey1I</value>
+      </configParam>
+    <configParam><key>isGadgetInternal</key><value>false</value></configParam></configParams>
+    <parameter><name>paging</name><value>true</value></parameter><parameter><name>ordering</name><value>true</value></parameter><parameter><name>showInfo</name><value>true</value></parameter><parameter><name>stateSave</name><value>true</value></parameter><parameter><name>scrollX</name><value>true</value></parameter><parameter><name>scrollY</name><value>false</value></parameter><parameter><name>pagingType</name><value>full_numbers</value></parameter><parameter><name>order</name><value>[1,'asc']</value></parameter><parameter><name>decimal</name><value>.</value></parameter><parameter><name>thousands</name><value>,</value></parameter><parameter><name>infoEmpty</name><value>No records available</value></parameter><parameter><name>zeroRecords</name><value>Nothing found - sorry</value></parameter><parameter><name>lengthMenu</name><value>Display _MENU_ records per page</value></parameter><parameter><name>pagingInfo</name><value>Showing page _PAGE_ of _PAGES_</value></parameter><parameter><name>infoFiltered</name><value>(filtered from _MAX_ total records)</value></parameter><parameter><name>css_display</name><value>display</value></parameter><parameter><name>css_compact</name><value></value></parameter><parameter><name>css_stripe</name><value></value></parameter><parameter><name>css_hover</name><value></value></parameter><parameter><name>css_cellborder</name><value></value></parameter><parameter><name>css_rowborder</name><value></value></parameter><parameter><name>css_ordercolumn</name><value></value></parameter></parameters>
+
+</gadgetDefinition>

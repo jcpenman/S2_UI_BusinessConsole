@@ -1,0 +1,10 @@
+.chart-gadget-container {
+	background: #f4f4f4;
+}
+
+.chart-gadget-container .panel-footer-text {
+	font-weight: bold !important;
+	float: right;
+	padding-bottom: 10px;
+	padding-right: 50px;
+}

@@ -1,0 +1,34 @@
+<form class="form-horizontal">
+
+	<!-- <div class="control-group">
+		<label class="control-label">Task type name </label>
+		<div class="controls">
+			<span> 
+			<select class="activity-stream-type-dropdown full-width" data-ng-model="config.params.taskTypeName">
+				<option value="">Select a Tasktype name </option>					
+				<option data-ng-repeat="eachPickListItem in config.expertTaskName.taskTypeCandybars"  value="{{eachPickListItem.name}}">{{eachPickListItem.name}}</option>
+			</select>
+			</span>
+		</div>
+	</div> -->
+	
+	<div class="control-group">
+		<label class="control-label">{{::config.geti18n().SBPCORI0355}}</label>
+		<div class="controls">
+     		 <input type="text" placeholder="{{::config.geti18n().SBPCORI0933}}" class="full-width" id="expertsTagList" ng-model="config.params.tagList" > </input>
+		</div>
+	</div>
+	
+	
+	<div class="control-group">
+		<div class="controls">
+			<span> 
+				<input type="checkbox" id="expertsCollapsable" value="expertsCollapsable" checked="checked" data-ng-model="config.params.expertType" data-ng-checked="config.params.expertType"></input>
+			</span> 
+			<label class="control-label" for="expertsCollapsable" id="expertsCollapsableLabel" style="vertical-align:baseline">{{::config.geti18n().SBPCORI0668}}</label>	
+		</div>
+	</div>
+	
+	
+</form>
+

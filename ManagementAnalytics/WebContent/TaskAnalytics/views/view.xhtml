@@ -1,0 +1,368 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+	<div class="gadget-container-TaskAnalytics-wTa9KL">
+
+		<div id="taskRangeSelector">
+			<div class="row" style="padding: 14px">
+				<div class="column left">
+					<div style="overflow: auto; width: auto;">
+						<div style="float: left;">
+							<button id="todayButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'todayButton'}"
+								data-ng-click="updateDateRange('todayButton');">Today</button>
+							<!-- <button id="lastOneHourButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'lastOneHourButton'}"
+								data-ng-click="updateDateRange('lastOneHourButton');">1
+								hour</button> -->
+							<button id="lastOneDayButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'lastOneDayButton'}"
+								data-ng-click="updateDateRange('lastOneDayButton');">Previous
+								day</button>
+							<button id="lastOneWeekButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'lastOneWeekButton'}"
+								data-ng-click="updateDateRange('lastOneWeekButton');">Previous
+								week</button>
+							<button id="lastFourWeekButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'lastFourWeekButton'}"
+								data-ng-click="updateDateRange('lastFourWeekButton');">Last 4
+								weeks</button>
+						</div>
+						<div processdaterangepicker="processdaterangepicker">
+							<button id="customButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'customButton'}">Custom</button>
+						</div>
+					</div>
+				</div>
+				<div class="column middle">
+					<div style="padding: 7px 7px; background-color: #eee; margin: 7px 0px;">
+						<select data-ng-model="selectedModel" class="processSelectList"
+							data-ng-change="changeProcessModel()"
+							data-ng-options="option.modelName for option in models track by option.modelId">
+						</select>
+					</div>
+					<div style="padding: 7px 7px; background-color: #eee; margin: 7px 0px;">
+						<select data-ng-model="selectedWorkQ" class="processSelectList"
+							data-ng-change="changeWorkQ()"
+							data-ng-options="option.displayName for option in workQList track by option.workQId">
+						</select>
+					</div>
+				</div>
+				<div class="column right">
+<!--				<div style="padding: 7px 7px; background-color: #eee; margin: 7px 0px;">
+						<select data-ng-model="selectedWorkQ" class="processSelectList"
+							data-ng-change="changeWorkQ()"
+							data-ng-options="option.displayName for option in workQList track by option.workQId">
+						</select>
+					</div>
+-->				</div>
+			</div>
+			
+			<div class="row" style="padding: 14px;">
+				<div class="col-md-2 displayFormatDateBox">
+					<div>{{startDate.format('MMM DD, YYYY')}}</div>
+					<div>{{startDate.format('HH:mm a')}}</div>
+				</div>
+
+				<div class="col-md-1"
+						style="padding: 20px; text-align: center; width: 45px; font-size: 18px; padding-left: 15px; padding-right: 15px;">
+						to</div>
+				<div class="col-md-2 displayFormatDateBox">
+					<div>{{endDate.format('MMM DD, YYYY')}}</div>
+					<div>{{endDate.format('HH:mm a')}}</div>
+				</div>
+			</div>
+		</div>
+
+
+
+		<div>
+			<div id="dataTables-spinner" style="display: none"></div>
+			<div class="data-table-container">
+				<ta_data_table>
+					<div id="data-tables">
+						<table id="ta-data-table-totals"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}"
+							style="width:100%">
+							<caption>Total Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>UG</th>
+									<th>RUK</th>
+									<th>EU</th>
+									<th>Daily Totals</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>UG</th>
+									<th>RUK</th>
+									<th>EU</th>
+									<th>Daily Totals</th>
+								</tr>
+							</tfoot>
+						</table>
+						<hr class="solid">
+						<table id="ta-data-table-outstanding"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}" 
+							style="width:100%">
+							<caption>Outstanding Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>UG</th>
+									<th>RUK</th>
+									<th>EU</th>
+									<th>Outstanding</th>
+									<th>Breakdown</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>UG</th>
+									<th>RUK</th>
+									<th>EU</th>
+									<th>Outstanding</th>
+									<th>Breakdown</th>
+								</tr>
+							</tfoot>
+						</table>
+						<hr class="solid">
+						<table id="ta-data-table-completed"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}" 
+							style="width:100%">
+							<caption>Completed Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>UG</th>
+									<th>RUK</th>
+									<th>EU</th>
+									<th>Completed</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>UG</th>
+									<th>RUK</th>
+									<th>EU</th>
+									<th>Completed</th>
+								</tr>
+							</tfoot>
+						</table>
+					</div>
+					<!-- End of UG Processing tables -->
+					<div id="data-tables-SST" style="display: none">
+						<table id="ta-data-table-totals-SST"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}"
+							style="width:100%">
+							<caption>Total Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>SST1</th>
+									<th>SST2</th>
+									<th>SST3</th>
+									<th>Daily Totals</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>SST1</th>
+									<th>SST2</th>
+									<th>SST3</th>
+									<th>Daily Totals</th>
+								</tr>
+							</tfoot>
+						</table>
+						<hr class="solid">
+						<table id="ta-data-table-outstanding-SST"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}" 
+							style="width:100%">
+							<caption>Outstanding Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>SST1</th>
+									<th>SST2</th>
+									<th>SST3</th>
+									<th>Outstanding</th>
+									<th>Breakdown</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>SST1</th>
+									<th>SST2</th>
+									<th>SST3</th>
+									<th>Outstanding</th>
+									<th>Breakdown</th>
+								</tr>
+							</tfoot>
+						</table>
+						<hr class="solid">
+						<table id="ta-data-table-completed-SST"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}" 
+							style="width:100%">
+							<caption>Completed Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>SST1</th>
+									<th>SST2</th>
+									<th>SST3</th>
+									<th>Completed</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>SST1</th>
+									<th>SST2</th>
+									<th>SST3</th>
+									<th>Completed</th>
+								</tr>
+							</tfoot>
+						</table>
+					</div>
+					<!-- End of SST Processing tables  -->
+					
+					<div id="data-tables-NMSB" style="display: none">
+						<table id="ta-data-table-totals-NMSB"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}"
+							style="width:100%">
+							<caption>Total Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>NMSB</th>
+									<th>AHP</th>
+									<th>PG</th>
+									<th>Daily Totals</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>NMSB</th>
+									<th>AHP</th>
+									<th>PG</th>
+									<th>Daily Totals</th>
+								</tr>
+							</tfoot>
+						</table>
+						<hr class="solid">
+						<table id="ta-data-table-outstanding-NMSB"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}" 
+							style="width:100%">
+							<caption>Outstanding Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>NMSB</th>
+									<th>AHP</th>
+									<th>PG</th>
+									<th>Outstanding</th>
+									<th>Breakdown</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>NMSB</th>
+									<th>AHP</th>
+									<th>PG</th>
+									<th>Outstanding</th>
+									<th>Breakdown</th>
+								</tr>
+							</tfoot>
+						</table>
+						<hr class="solid">
+						<table id="ta-data-table-completed-NMSB"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}" 
+							style="width:100%">
+							<caption>Completed Tasks</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>NMSB</th>
+									<th>AHP</th>
+									<th>PG</th>
+									<th>Completed</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>NMSB</th>
+									<th>AHP</th>
+									<th>PG</th>
+									<th>Completed</th>
+								</tr>
+							</tfoot>
+						</table>
+					</div>
+					<!-- End of NMSB Processing tables  -->
+					
+					<div id="breakdown-table" style="display: none">
+						<table id="ta-databreakdown-table"
+							class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}" 
+							style="width:100%">
+							<caption>Daily Breakdown</caption>
+							<thead>
+								<tr>
+									<th>Created Date</th>
+									<th>Student Ref</th>
+									<th>Assigned To</th>
+									<th>Accepted By</th>
+									<th>Work Queue</th>
+									<th>Last Updated</th>
+									<th>Status</th>
+									<th>Category</th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<th>Created Date</th>
+									<th>Student Ref</th>
+									<th>Assigned To</th>
+									<th>Accepted By</th>
+									<th>Work Queue</th>
+									<th>Last Updated</th>
+									<th>Status</th>
+									<th>Category</th>
+								</tr>
+							</tfoot>
+						</table>
+						<div style="float: right;">
+						<button id="backButton" class="btn btn-default"
+							data-ng-click="hideBreakdown();">Back</button>
+						</div>
+					</div>
+				</ta_data_table>
+				
+			</div>
+			<div oc-lazy-load="[ 
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/dataTables.buttons.min.js', 
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/pdfmake.min.js', 
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/jszip.min.js',
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/vfs_fonts.js',
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/buttons.html5.min.js',
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/buttons.print.min.js',
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/dataTables.colReorder.min.js',
+			'../ManagementAnalytics/TaskAnalytics/scripts/dataTables/datetime-moment.js',
+			'../ManagementAnalytics/TaskAnalytics/scripts/common/angular-user-settings.min.js']"></div>
+		</div>
+	</div>
+</body>
+</html>

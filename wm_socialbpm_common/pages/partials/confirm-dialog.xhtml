@@ -1,0 +1,12 @@
+<!-- Confirm Dialog based on Generic Modal -->
+<div data-ng-controller="ConfirmDialogController">
+
+		<div class="modal-body">
+			<p id="dialogConfirmMsg">{{partialsLoaderService.confirmDialogModalInstance.dialogMessage}}</p>
+		</div>
+			
+		<div class="modal-footer bc-gray-bg">
+				<button type="button" class="btn btn-primary bc-button" data-ng-click="executeOKCallback();">{{::sharedService.i18n.SBPCORI0330}}</button>
+				<button type="button" class="btn btn-primary bc-button bc-button-link" data-ng-click="partialsLoaderService.closeConfirmDialog(true)">{{::sharedService.i18n.SBPCORI0205}}</button>
+		</div>
+</div>

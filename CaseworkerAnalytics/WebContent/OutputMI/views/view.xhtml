@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+<!--@auto-generate-gadget-root-div-start-->
+<div class="gadget-container-OutputMI-7Mey1I">
+	
+		<div id="taskRangeSelector">
+			<div class="row" style="padding: 14px">
+				<div class="column left">
+					<div style="overflow: auto; width: auto;">
+						<div style="float: left;">
+							<button id="todayButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'todayButton'}"
+								data-ng-click="updateDateRange('todayButton');">Today</button>
+							<button id="lastOneDayButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'lastOneDayButton'}"
+								data-ng-click="updateDateRange('lastOneDayButton');">Previous day</button>
+							<button id="lastOneWeekButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'lastOneWeekButton'}"
+								data-ng-click="updateDateRange('lastOneWeekButton');">Previous week</button>
+							<button id="lastFourWeekButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'lastFourWeekButton'}"
+								data-ng-click="updateDateRange('lastFourWeekButton');">Last 4 weeks</button>
+						</div>
+						
+ 						
+						<div outputdaterangepicker="outputdaterangepicker">
+							<button id="customButton" class="btn btn-default"
+								data-ng-class="{selectedButton: selectedButton == 'customButton'}">Custom</button>
+								
+						</div>
+
+					</div>
+				</div>
+			</div>
+			
+			<div class="row" style="padding: 14px;">
+				<div class="col-md-2 displayFormatDateBox">
+					<div>{{startDate.format('MMM DD, YYYY')}}</div>
+					<div>{{startDate.format('HH:mm a')}}</div>
+				</div>
+
+				<div class="col-md-1"
+						style="padding: 20px; text-align: center; width: 45px; font-size: 18px; padding-left: 15px; padding-right: 15px;">
+						to</div>
+				<div class="col-md-2 displayFormatDateBox">
+					<div>{{endDate.format('MMM DD, YYYY')}}</div>
+					<div>{{endDate.format('HH:mm a')}}</div>
+				</div>
+			</div>
+		</div>
+		
+		<!--  Start the Employee table/list -->
+		<outputDataTable >
+		<div id="page-one">
+		
+		<div class="row">
+			<div id="employee-div" class="column left">
+				<table id="employee-table"
+					class="dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}"
+					style="width:100%">
+					<caption>Caseworkers</caption>
+						<thead>
+							<tr>
+								<th>Name</th>
+								<th>Surname</th>
+								<th>ID</th>
+								<th>TEAM</th>
+								<th></th> <!-- Do not delete - this is for the checkboxes -->
+							</tr>
+						</thead>
+						<tfoot>
+							<tr>
+								<th>Name</th>
+								<th>Surname</th>
+								<th>ID</th>
+								<th>TEAM</th>
+								<th></th>
+							</tr>
+						</tfoot>
+				</table>
+				
+				<div id="employee-button" style="float: right;">
+					<button id="breakdownButton" class="btn btn-default"
+						data-ng-click="getSelectedEmployees();">Get Breakdown</button>
+				</div>
+				
+			</div>
+			<div id="team-buttons" class="column right">
+			</div>
+			</div> <!-- end of row -->
+			</div> <!-- end of 1st page -->
+			<!-- Set up the caseworker tasks completed info -->
+			<div id="selected-emp-div" style="display: none">
+				<table id="selected-emps-table"
+					class="compact dataTable {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}} {{config.params.css_rowborder}} {{config.params.css_ordercolumn}}"
+					style="width:100%">
+					<caption>Teams</caption>
+				</table>
+				<div style="float: right;">
+						<button id="backButton" class="btn btn-default"
+							data-ng-click="hideBreakdown();">Back</button>
+				</div>
+			</div>
+			<!-- Set up the caseworker tasks completed breakdown info -->
+			<div id="selected-emp-breakdown-div" style="display: none">
+				<table id="selected-emp-breakdown-table"
+					class="compact dataTable cell-border {{config.params.css_display}} {{config.params.css_compact}} {{config.params.css_hover}} {{config.params.css_stripe}} {{config.params.css_cellborder}}  {{config.params.css_ordercolumn}}"
+					style="width:100%">
+<!-- 					<caption>Breakdown</caption>  -->
+				</table>
+				<div style="float: right;">
+						<button id="backButton" class="btn btn-default"
+							data-ng-click="hideEmployeeBreakdown();">Back</button>
+				</div>
+			</div>
+			
+			
+		</outputDataTable>
+		<div oc-lazy-load="[ 
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/dataTables.buttons.min.js', 
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/pdfmake.min.js', 
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/jszip.min.js',
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/vfs_fonts.js',
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/buttons.html5.min.js',
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/buttons.print.min.js',
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/dataTables.colReorder.min.js',
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/dataTables.select.min.js',
+			'../CaseworkerAnalytics/OutputMI/scripts/dataTables/datetime-moment.js',
+			'../CaseworkerAnalytics/OutputMI/scripts/common/angular-user-settings.min.js']"></div>
+		
+	</div>
+<!--@auto-generate-gadget-root-div-end-->	
+</body>
+</html>

@@ -1,0 +1,88 @@
+		<div id="resetMainID">
+			<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+				<img  class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="partialsLoaderService.closeResetLandingPageModal()"/>
+				{{::sharedService.i18n.SBPCORI0245}}
+			</div>		
+					
+			<div class="modal-body">
+					<div class="span5 form-horizontal">
+<!-- 						<div class="control-group">
+							<div class="controls" >
+								<input type="text" class="form-control" ng-model="$parent.assigneeSearch"  
+									placeholder="{{sharedService.i18n.SBPCORI1049}}" ng-change="searchValue()"/>
+							</div>
+						</div> -->
+						
+						<div class="people-picker-basic-search-panel">
+								<div class="row remove-margins">
+								  <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 remove-paddings">
+								    <div class="input-group">
+								      <div class="input-group-btn" >
+								        <button type="button" class="btn btn-default dropdown-toggle" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{selectedDirectory[selectedValue]}}<span class="caret"></span></button>
+								        <ul class="dropdown-menu">
+								          <li>
+								          	<a data-ng-click="updateSelectedValue('byUsers')">{{sharedService.i18n.SBPCORI1036}}, {{sharedService.i18n.SBPCORI0238}}, {{sharedService.i18n.SBPCORI0239}}</a>
+								          </li>
+								          <li>
+								          	<a data-ng-click="updateSelectedValue('byAppSpaces')">{{sharedService.i18n.SBPCORI0588}} {{sharedService.i18n.SBPCORI0685}}</a>
+								          </li>
+								        </ul>
+								      </div><!-- /btn-group -->
+								      <input type="text" class="form-control peoplepickerSearchText" ng-change="searchValue()" aria-label="..." data-ng-model="$parent.assigneeSearch" placeholder="{{searchPlaceHolder}}"> </input>
+								    </div><!-- /input-group -->
+								  </div><!-- /.col-lg-6 -->
+								</div><!-- /.row -->
+						</div>
+			
+			
+						<div class="resetLandingpage" id="resetLandingPageTable"  data-ng-if="viewTable" resetlandingpage="resetlandingpage">
+							<table class="table table-striped">
+								<thead>
+									<tr>
+										<th></th>
+										<th>{{firstColumn}}</th>
+										<th>{{secondColumn}} </th>
+									</tr>
+								</thead>
+									
+								<tbody data-ng-if="viewUserTable">								
+									<tr data-ng-repeat="key in keys | filter: assigneeSearch">
+										<td><input type="checkbox" elementval="{{key}}"/></td>
+										<td>{{key}}</td>
+										<td>{{assignedAppSpaces[key].userAlias}}</td>
+									</tr>
+									
+									<tr data-ng-if="(keys | filter: assigneeSearch).length == 0">
+										<td colspan="9" align="center">{{::sharedService.i18n.SBPCORI1048}}</td>
+									</tr>
+								</tbody>
+								
+								<tbody data-ng-if="!viewUserTable">								
+									<tr data-ng-repeat="value in appSpaceValues | filter: assigneeSearch track by $index">
+										<td><input type="checkbox" elementval="{{getAppSpacekeys($index)}}"/></td>
+										<td>{{value.userAlias}}</td>
+										<td>{{getAppSpacekeys($index)}}</td>
+									</tr>
+									
+									<tr data-ng-if="(appSpaceValues | filter: assigneeSearch).length == 0">
+										<td colspan="9" align="center">{{::sharedService.i18n.SBPCORI1048}}</td>
+									</tr>
+								</tbody>
+								
+<!-- 								<tbody data-ng-if="((appSpaceValues | filter: assigneeSearch).length == 0) || ((keys | filter: assigneeSearch).length == 0)">								
+									<tr >
+										<td colspan="9" align="center">{{::sharedService.i18n.SBPCORI1048}}</td>
+									</tr>
+								</tbody> -->
+							</table>
+							
+							
+						</div>
+					</div>
+			</div>
+			
+			<div class="modal-footer bc-gray-bg">
+					<button type="button" class="bc-button" id="resetLandingPageButton">{{::sharedService.i18n.SBPCORI0253}}</button>
+					<button type="button" class="bc-button bc-button-link" data-ng-click="partialsLoaderService.closeResetLandingPageModal()">{{::sharedService.i18n.SBPCORI0110}}</button>
+			</div>	
+		</div>

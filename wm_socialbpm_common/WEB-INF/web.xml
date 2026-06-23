@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://java.sun.com/xml/ns/javaee" xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-app_3_0.xsd" id="WebApp_ID" version="3.0">
+  <display-name>wm_socialbpm_common</display-name>
+  <welcome-file-list>
+    <welcome-file>index.html</welcome-file>
+    <welcome-file>index.htm</welcome-file>
+    <welcome-file>index.jsp</welcome-file>
+    <welcome-file>default.html</welcome-file>
+    <welcome-file>default.htm</welcome-file>
+    <welcome-file>default.jsp</welcome-file>
+  </welcome-file-list>
+  <servlet>
+    <servlet-name>Faces Servlet</servlet-name>
+    <servlet-class>com.webmethods.caf.faces.servlet.CAFFacesServlet</servlet-class>
+    <load-on-startup>2</load-on-startup>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>Faces Servlet</servlet-name>
+    <url-pattern>*.view</url-pattern>
+    <url-pattern>*.jsf</url-pattern>
+    <url-pattern>*.xhtml</url-pattern>
+  </servlet-mapping>
+  <context-param>
+    <description>State saving method: &quot;client&quot; or &quot;server&quot; (= default) See JSF Specification 2.5.2</description>
+    <param-name>javax.faces.STATE_SAVING_METHOD</param-name>
+    <param-value>client</param-value>
+  </context-param>
+  <context-param>
+    <param-name>com.webmethods.caf.faces.view.FILTER</param-name>
+    <param-value>.*\.view</param-value>
+  </context-param>
+  <context-param>
+    <param-name>com.webmethods.caf.faces.view.CACHE</param-name>
+    <param-value>true</param-value>
+  </context-param>
+  <context-param>
+    <description>Formats the HTML output</description>
+    <param-name>com.webmethods.caf.faces.context.PRETTY_PRINT</param-name>
+    <param-value>false</param-value>
+  </context-param>
+  <context-param>
+    <description>Since CAF uses its own FacesServlet impl, this flag is needed to force the faces-config to be loaded</description>
+    <param-name>com.sun.faces.forceLoadConfiguration</param-name>
+    <param-value>true</param-value>
+  </context-param>
+  <filter>
+    <description>Handles multipart form POSTs (file uploads); required by FileInput control.</description>
+    <description>Max allowed upload size in bytes (defaults to &quot;10 MB&quot;).</description>
+    <description>Max upload size cached in memory (defaults to &quot;100 KB&quot;).</description>
+    <description>Path to temporary directory in which to store uploads
+that are too large to keep in memory (defaults to &quot;temp&quot;).</description>
+    <filter-name>Multipart Filter</filter-name>
+    <filter-class>com.webmethods.caf.faces.servlet.MultipartFilter</filter-class>
+    <init-param>
+      <param-name>MAX_UPLOAD_DISK_SIZE</param-name>
+      <param-value>10 MB</param-value>
+    </init-param>
+    <init-param>
+      <param-name>MAX_UPLOAD_RAM_SIZE</param-name>
+      <param-value>100 KB</param-value>
+    </init-param>
+    <init-param>
+      <param-name>TEMP_UPLOAD_DIR_PATH</param-name>
+      <param-value>temp</param-value>
+    </init-param>
+  </filter>
+  <filter-mapping>
+    <filter-name>Multipart Filter</filter-name>
+    <url-pattern>/*</url-pattern>
+  </filter-mapping>
+  <listener>
+    <listener-class>com.sun.faces.config.ConfigureListener</listener-class>
+  </listener>
+  <listener>
+    <listener-class>com.webmethods.caf.faces.application.CAFConfigureListener</listener-class>
+  </listener>
+  <servlet-mapping>
+    <servlet-name>Faces Servlet</servlet-name>
+    <url-pattern>*.jsf</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>Faces Servlet</servlet-name>
+    <url-pattern>*.view</url-pattern>
+  </servlet-mapping>
+  <servlet-mapping>
+    <servlet-name>Faces Servlet</servlet-name>
+    <url-pattern>*.xhtml</url-pattern>
+  </servlet-mapping>
+  
+  <servlet>
+        <servlet-name>ScriptIncludeServlet</servlet-name>
+        <servlet-class>com.softwareag.sbpm.servlet.ScriptIncludeServlet</servlet-class>
+        <init-param>
+            <param-name>DEBUG</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>VERSION_KEY</param-name>
+            <param-value>1.0</param-value>
+        </init-param>
+        <init-param>
+            <param-name>INIT_CACHE</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>SCRIPTS</param-name>
+            <param-value>
+            	/socialBPMCommon/script/base/Util.js
+            	/socialBPMCommon/script/base/JSUtil.js
+            	/socialBPMCommon/script/base/widgetconstant.js
+				/socialBPMCommon/script/global/globalsetting.js
+				/socialBPMCommon/script/constants/ProcessStatusConstants.js
+				/socialBPMCommon/script/base/Constants.js
+				/socialBPMCommon/script/events/EventDispatcher.js
+				/socialBPMCommon/script/events/EventBus.js
+				/socialBPMCommon/script/base/BaseController.js
+				/socialBPMCommon/script/base/BaseDirective.js
+				/socialBPMCommon/script/agileApps/AABaseController.js
+				/socialBPMCommon/script/serviceWorker/serviceWorkerConfig.js
+                /socialBPMCommon/script/serviceWorker/offlineDataService.js
+				/socialBPMCommon/script/serviceWorker/OfflineRESTWrapperService.js
+				/socialBPMCommon/script/base/RootService.js
+				/socialBPMCommon/script/rest/RestService.js
+				/socialBPMCommon/script/notifications/notification.jquery.js
+				/socialBPMCommon/script/base/PermissionService.js
+				/socialBPMCommon/script/base/PermissionController.js
+				/socialBPMCommon/script/base/FinishRenderDirective.js
+				/socialBPMCommon/script/base/PollingService.js 
+				/socialBPMCommon/script/base/UtilService.js
+				/socialBPMCommon/script/base/GadgetService.js
+				/socialBPMCommon/script/base/PeoplePickerService.js
+				/socialBPMCommon/script/base/CaseLookupService.js
+				/socialBPMCommon/script/validate/ValidateDirective.js 
+				/socialBPMCommon/script/base/BizDataIncludeDirective.js
+				/socialBPMCommon/script/base/StartTaskIncludeDirective.js
+				/socialBPMCommon/script/base/PanelDirective.js
+				/socialBPMCommon/script/base/TaskActionsDirective.js
+				/socialBPMCommon/script/partials/PartialsLoaderService.js
+				/socialBPMCommon/script/partials/ConfirmDialogController.js
+				/socialBPMCommon/script/partials/AlertBoxController.js
+				/socialBPMCommon/script/partials/ToDoController.js
+				/socialBPMCommon/script/partials/ScheduleDelegationController.js
+				/socialBPMCommon/script/partials/ScheduleDelegationDirective.js
+				/socialBPMCommon/script/partials/ResetLandingPageDirective.js
+				/socialBPMCommon/script/partials/ToDoSaveController.js
+				/socialBPMCommon/script/partials/ToDoSaveDirective.js
+				/socialBPMCommon/script/partials/ToDoTaskDirective.js
+				/socialBPMCommon/script/partials/UserTimeOutBoxController.js
+				/socialBPMCommon/script/base/BCTabDirective.js
+				/socialBPMCommon/script/base/IncludeDirective.js
+				/socialBPMCommon/script/base/TagsDirective.js
+				/socialBPMCommon/script/modal/modaldialog.js
+				/socialBPMCommon/script/base/ListManagementUtilService.js
+				/socialBPMCommon/script/base/ListManagementService.js
+				/socialBPMCommon/script/base/components/Pagination.js
+				/socialBPMCommon/script/base/components/ListOrderDirective.js
+				/socialBPMCommon/script/base/components/SearchTextHighlighter.js
+				/socialBPMCommon/script/base/QLTableDirective.js
+				/socialBPM/script/services/localizationService.js
+				/socialBPM/script/tlm/TLMService.js
+				/socialBPM/script/tlm/TaskService.js
+				/socialBPM/script/plm/ProcessService.js
+				/socialBPMCommon/script/base/CaseService.js
+				/socialBPM/script/inbox/InboxService.js
+				/socialBPMCommon/script/base/components/TimeAgoDirective.js
+				/socialBPMCommon/script/base/CollaborationController.js
+				/socialBPMCommon/script/base/DashboardController.js
+				/socialBPM/script/dashboard/TaskDetailsDashboardController.js
+				/socialBPM/script/dashboard/StartTaskDashboardController.js
+				/socialBPM/script/dashboard/ProcessDetailsDashboardController.js
+				/socialBPM/script/dashboard/CaseDetailsDashboardController.js
+				/socialBPMCommon/script/base/EmailController.js
+				
+            	/socialBPMCommon/script/base/DetailsLazyLoadDirective.js
+            	/socialBPMCommon/script/base/WorkStreamDirective.js
+            	/socialBPMCommon/script/base/SharedService.js
+            	/socialBPMCommon/script/calendar/ScheduledCalendarDirective.js
+            	
+            	/socialBPMCommon/script/adminTab/AdminTabController.js
+              /socialBPMCommon/script/adminTab/AdminTabSelect2Directive.js
+            	/socialBPMCommon/script/profile/ProfileController.js
+            	/socialBPMCommon/script/profile/ImageResizeDirective.js
+            	
+            	/socialBPMCommon/script/customization/CustomizationController.js
+            	/socialBPMCommon/script/customization/CustomizationDirective.js
+            	/socialBPMCommon/script/customization/CustomizationService.js
+            	/socialBPMCommon/script/customization/TaskInstanceCustomizationController.js
+            	/socialBPMCommon/script/customization/CaseInstanceCustomizationController.js
+            	/socialBPMCommon/script/customization/ColorpickerDirective.js
+            	/socialBPMCommon/script/base/AppspaceUtilityService.js
+            	/socialBPMCommon/script/customization/CaseTypeSettingDirective.js
+            	/socialBPMCommon/script/dateUtilities/daterangepickerdirective.js
+            	/socialBPMCommon/script/utils/truncate.js
+            	/socialBPMCommon/script/utils/checklist-model.js
+            	/socialBPMCommon/script/utils/LMUtil.js
+            	
+            	
+            	
+            	
+            </param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+	<servlet-mapping>
+        <servlet-name>ScriptIncludeServlet</servlet-name>
+        <url-pattern>/script/commonservice.js</url-pattern>
+    </servlet-mapping>
+    
+    <servlet>
+        <servlet-name>GeneralJS</servlet-name>
+        <servlet-class>com.webmethods.portal.framework.impl.GeneralScriptServlet</servlet-class>
+        <init-param>
+            <param-name>VERSION_KEY</param-name>
+            <param-value>generaljs.version</param-value>
+        </init-param>
+        <init-param>
+            <param-name>INIT_CACHE</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>FLAG_BASE_SCRIPTS</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>SCRIPTS</param-name>
+            <param-value>
+                /socialBPMCommon/script/global/prototype.js
+                /wm_cafshared/ui/js/core/OpenAjax.js
+                /wm_cafshared/ui/js/core/core.js
+                /wm_cafshared/ui/js/core/resources/core.js
+                /wm_cafshared/ui/js/core/logger.js
+                /wm_cafshared/ui/js/core/resources/logger.js
+                /wm_cafshared/ui/js/library/library.js
+                /wm_cafshared/ui/js/library/resources/library.js
+                /wm_cafshared/ui/js/hidden/hidden.js
+                /wm_cafshared/ui/js/hidden/resources/hidden.js
+                /wm_cafshared/ui/js/controls/core/core.js
+                /wm_cafshared/ui/js/controls/core/select.js
+                /wm_cafshared/ui/js/controls/core/table.js
+                /wm_cafshared/ui/js/controls/core/messages.js
+                /wm_cafshared/ui/js/controls/core/resources/core.js
+                /wm_cafshared/ui/js/controls/standard/standard.js
+                /wm_cafshared/ui/js/controls/standard/list.js
+                /wm_cafshared/ui/js/controls/standard/pager.js
+                /wm_cafshared/ui/js/controls/standard/row-tools.js
+                /wm_cafshared/ui/js/controls/standard/resources/standard.js
+                /wm_cafshared/ui/js/validators/core/core.js
+                /wm_cafshared/ui/js/validators/core/resources/core.js
+                /wm_cafshared/ui/js/portal/page.js
+                /wm_cafshared/ui/js/portal/portlet.js
+                /wm_cafshared/ui/js/portal/legacy/general.js
+                /wm_cafshared/ui/js/portal/legacy/access.js
+                /wm_cafshared/ui/js/portal/legacy/dialog.js
+                /wm_cafshared/ui/js/portal/legacy/PopupMenus.js
+                /wm_cafshared/ui/js/portal/legacy/menu_fns.js
+                /wm_cafshared/ui/js/portal/legacy/portlet.js
+                /wm_cafshared/ui/js/portal/legacy/resources/resources.js
+            </param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+	
+	<servlet-mapping>
+        <servlet-name>GeneralJS</servlet-name>
+        <url-pattern>/ui/dyn/bcgeneral.js</url-pattern>
+    </servlet-mapping>
+    
+	<servlet>
+        <servlet-name>CssIncludeServlet</servlet-name>
+        <servlet-class>com.softwareag.sbpm.servlet.CssIncludeServlet</servlet-class>
+        <init-param>
+            <param-name>DEBUG</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>VERSION_KEY</param-name>
+            <param-value>1.0</param-value>
+        </init-param>
+        <init-param>
+            <param-name>INIT_CACHE</param-name>
+            <param-value>true</param-value>
+        </init-param>
+        <init-param>
+            <param-name>CSS</param-name>
+            <param-value>
+            	/socialBPMCommon/style/base.scss
+            	/socialBPMCommon/style/navbar.scss
+            	/socialBPMCommon/style/component/activity-stream.scss
+				/socialBPMCommon/style/bc-common-img.scss
+				/socialBPMCommon/style/bc-case-status-icons.css
+				/socialBPMCommon/style/component/taskdetail.scss
+				/socialBPMCommon/style/component/casedetail.scss
+        /socialBPMCommon/style/component/grouptask.scss
+				/socialBPMCommon/style/components.scss
+				/socialBPMCommon/style/bc-icons.scss
+				/socialBPMCommon/style/endorse.css
+            </param-value>
+        </init-param>
+        <load-on-startup>1</load-on-startup>
+    </servlet>
+
+	<servlet-mapping>
+        <servlet-name>CssIncludeServlet</servlet-name>
+        <url-pattern>/style/common.css</url-pattern>
+    </servlet-mapping>
+    
+    	<servlet>
+		<servlet-name>ServiceWorkerServlet</servlet-name>
+		<servlet-class>com.softwareag.sbpm.servlet.ServiceWorkerServlet</servlet-class>
+		<init-param>
+			<param-name>DEBUG</param-name>
+			<param-value>false</param-value>
+		</init-param>
+		<init-param>
+			<param-name>VERSION_KEY</param-name>
+			<param-value>1.0</param-value>
+		</init-param>
+		<init-param>
+			<param-name>INIT_CACHE</param-name>
+			<param-value>true</param-value>
+		</init-param>
+		<init-param>
+			<param-name>XMENUS</param-name>
+			<param-value>false</param-value>
+		</init-param>
+		<init-param>
+			<param-name>SCRIPTS</param-name>
+			<param-value>
+      				
+      			/socialBPMCommon/script/serviceWorker/service-worker.js
+					
+            </param-value>
+		</init-param>
+		<load-on-startup>1</load-on-startup>
+	</servlet>
+	
+	<servlet-mapping>
+		<servlet-name>ServiceWorkerServlet</servlet-name>
+		<url-pattern>/script/WebMethodsBCWorker.js</url-pattern>
+	</servlet-mapping>
+	
+  
+  
+  <filter>
+    <description>Compresses the response stream to reduce the network bandwith usage.</description>
+    <filter-name>CompressionFilter</filter-name>
+    <filter-class>com.webmethods.caf.faces.servlet.GZIPFilter</filter-class>
+  </filter>
+  <filter-mapping>
+    <filter-name>CompressionFilter</filter-name>
+    <url-pattern>*.css</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>CompressionFilter</filter-name>
+    <url-pattern>*.js</url-pattern>
+  </filter-mapping>
+  <filter-mapping>
+    <filter-name>CompressionFilter</filter-name>
+    <url-pattern>*.view</url-pattern>
+  </filter-mapping>
+  <security-constraint>
+		<web-resource-collection>
+			<web-resource-name>Pages</web-resource-name>
+			<url-pattern>*.js</url-pattern>
+			<url-pattern>*.css</url-pattern>
+			<url-pattern>*.view</url-pattern>			
+			<url-pattern>*.html</url-pattern>
+			<url-pattern>*.htm</url-pattern>
+			<url-pattern>*.xhtml</url-pattern>
+		</web-resource-collection>
+		<auth-constraint>
+			<role-name>*</role-name>
+		</auth-constraint>
+	</security-constraint>
+</web-app>

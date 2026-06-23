@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+</head>
+<body>
+<ui:composition>
+    	<p:resource uri="/portlet/#{taskPortlet}view">
+			<f:attribute name="wmp_tc"
+				value="/portlet/#{taskPortlet}view" />
+			<f:attribute name="portlet.property.taskID" value="#{taskInstanceID}"/>
+			<f:attribute name="portlet.property.finishUrl" value="/business.console"/>
+		</p:resource>
+</ui:composition>
+		
+
+</body>
+</html>

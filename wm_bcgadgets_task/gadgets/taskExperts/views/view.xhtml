@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui" 
+	xmlns:mws_h="http://webmethods.com/jsf/mws/html" >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Task Experts</title>
+</head>
+<body>
+	<div class="gadget-container task-experts-gadget">
+		<div data-ng-if="!config.params.expertType">
+			<div class="column remove-margins" style="min-height: 230px;">
+				<div>
+					<div bc-panel="yes" bc-title="config.geti18n().SBPCORI0158" title-data-binding="yes" refresh-callback="refreshExpertPanel()"></div>
+				</div>
+			
+				<div class="panel-sub-header row remove-margins">
+					  	<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+					  		<span class="cp">{{panelSubHeaderText}}</span>
+					  	</div>
+				</div>
+				
+				<div id="process-participants" class="panel-container row remove-margins" vcard="vcard" data-ng-show="isGadgetLoadingError == false">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings" style="display:table;width:95%;" data-ng-include="'/bcgadgetstask/gadgets/taskExperts/views/taskExpertList.xhtml'"></div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+						<div class="no-data-text no-data-text-align" data-ng-show="isGadgetLoadingError == true">{{::config.geti18n().SBPCORI0418}}</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<div data-ng-if="config.params.expertType">
+			<div class="panel panel-default row remove-margins" data-ng-init="uuid=rootService.generateUUID()">
+				<div class="panel-heading cp" data-target="#acr-experts-{{uuid}}" data-toggle="collapse">
+					<h4 class="panel-title">{{::config.geti18n().SBPCORI0158}} {{config.params.taskId}}</h4>
+				</div>
+		
+				<div id="acr-experts-{{uuid}}" class="panel-collapse collapse in">
+					<div class="row remove-margins" data-ng-if="isGadgetLoadingError == false">
+						<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings" style="display:table;" 
+							data-ng-include="'/bcgadgetstask/gadgets/taskExperts/views/taskExpertList.xhtml'"></div>
+					</div>
+					<div class="row remove-margins">
+						<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+							<div class="no-data bold tac" data-ng-show="isGadgetLoadingError == true">{{::config.geti18n().SBPCORI0656}}</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	
+	</div>
+	
+</body>
+</html>

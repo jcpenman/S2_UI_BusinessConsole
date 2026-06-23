@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+	<div class="gadget-container-queueTask-V7ezhL">
+		<div data-ng-show="isGadgetLoadingError == false">			
+			<form class="form-horizontal">
+				<div class="form-group">
+					<label class="control-label col-sm-2" for="name">{{::config.geti18n().SBPCORI0196}}</label>
+					<div class="col-sm-10">
+						<input type="text" data-ng-model="taskInfo.name" class="form-control" id="name" name="name"></input>
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-sm-2" for="description">{{::config.geti18n().SBPCORI0400}}</label>
+					<div class="col-sm-10">
+						<textarea data-ng-model="taskInfo.description" class="form-control" rows="5" id="description"></textarea>
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-sm-2" for="priority">{{::config.geti18n().SBPCORI0326}}</label>
+					<div class="col-sm-10">
+						<select data-ng-model="taskInfo.priority" class="form-control" id="priority">
+							<option value="0">{{::config.geti18n().SBPCORI0385}}</option>
+							<option value="1">{{::config.geti18n().SBPCORI0409}}</option>
+							<option value="2">{{::config.geti18n().SBPCORI0410}}</option>
+							<option value="3">{{::config.geti18n().SBPCORI0411}}</option>
+							<option value="4">{{::config.geti18n().SBPCORI0412}}</option>
+						</select>
+					</div>
+				</div>
+				<div class="form-group">
+					<label class="control-label col-sm-2" for="customTaskID">{{::config.geti18n().SBPCORI0194}}</label>
+					<div class="col-sm-10">
+						<input data-ng-model="taskInfo.customTaskID" type="text" class="form-control" id="customTaskID"
+							name="customTaskID"></input>
+					</div>
+				</div>
+	
+				<div class="form-group">
+					<div class="col-sm-offset-2 col-sm-10">
+						<button type="submit" data-ng-click="startTask()" class="btn btn-primary pull-right">{{::config.geti18n().SBPCORI0567}}</button>
+					</div>
+				</div>
+			
+			</form>
+		</div>
+		
+		  <div class="row remove-margins">
+				<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+					<div class="no-data bold tac" data-ng-show="isGadgetLoadingError == true">{{::config.geti18n().SBPCORI0656}}</div>
+				</div>
+			</div>
+	</div>
+</body>
+</html>

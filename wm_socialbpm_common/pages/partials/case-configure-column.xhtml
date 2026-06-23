@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<body>  
+<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">{{::config.geti18n().SBPCORI0620}}</div>
+       <div class="modal-alert-header">
+          <div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0621}} {{sharedService.getListManagementMaxColumns(sharedService.getConstantValue('PREFERENCE_CONSTANTS','CASE_LIST_MANAGEMENT_MAX_COLUMNS'))}} {{::config.geti18n().SBPCORI0622}}</div>
+       </div>
+       <div class="modal-body" style="padding-top:0px">
+        <div class="row">
+           <div class="col-sm-12 col-md-12 col-xs-12">
+              <div>
+                 <ul class="list-group move" id="list-group-clm{{uuid}}">
+                    <li  data-ng-if="key &amp;&amp; key.length>0" class="list-group-item tlm-columns" data-ng-repeat="key in caseService.getCLMSelectedColumns(selectedCaseTypeId)" on-finish-render="clmcolumnsloaded">
+                       <div style="padding-right:10px" >
+                          <input type="checkbox" class="fl" checked="checked" elementVal="{{key}}" data-ng-disabled="key=='CASE ID' || key=='STATUS' || key=='CASE_NUMBER'"></input>
+                          <span class="column-config-text">{{key}}</span>
+                       </div>
+                    <li  data-ng-if="key &amp;&amp; key.length>0"  class="list-group-item tlm-columns" data-ng-repeat="key in caseService.getCLMNotSelectedColumns(selectedCaseTypeId)" on-finish-render="clmcolumnsloaded">
+                       <div style="padding-right:10px">
+                          <input type="checkbox" class="fl" elementVal="{{key}}"></input>
+                          <span class="column-config-text">{{key}}</span>
+                       </div>
+                    </li>
+                    </li>
+                 </ul>
+              </div>
+           </div>
+        </div>
+     </div>
+     <div class="modal-footer bc-gray-bg">
+        <button type="button" class="bc-button" data-dismiss="modal" data-ng-click="applyConfigureColumns($event)"
+           id="apply-column-selections">{{::config.geti18n().SBPCORI0253}}</button>
+        <button type="button" class="bc-button bc-button-link" data-ng-click="cancelConfigureColumn()">{{::config.geti18n().SBPCORI0205}}</button>
+     </div>
+<!-- CLM Column Configuration Modal Ends -->
+</body>
+</html>

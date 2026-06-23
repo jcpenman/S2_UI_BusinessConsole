@@ -1,0 +1,28 @@
+
+<html>
+
+<head>
+<title>Task Business Data</title>
+</head>
+<body>
+	
+	<div data-ng-if="isGadgetLoadingError == false">
+		<div data-ng-if="enableOpenCAFPortlet">
+			<div bizdataincludedirective="bizdataincludedirective" taskAppName="{{config.params.taskAppName}}" taskTypeName="{{config.params.taskTypeName}}" taskID="{{config.params.taskID}}"></div>
+		</div>
+		
+		<div data-ng-if="!enableOpenCAFPortlet">
+			<div data-ng-controller="widgetController"> 
+				<bc-gadget  widget-model="" gadgetid="{{config.params.businessDataGadgetURL}}" editable="false" params="{taskID:{{config.params.taskID}},taskTypeName:{{config.params.taskTypeName}},taskAppName:{{config.params.taskAppName}}}" embed="true"></bc-gadget>
+			</div>
+		</div>
+	</div>
+	
+	<div class="row remove-margins">
+		<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+			<div class="no-data bold tac" data-ng-show="isGadgetLoadingError == true">{{::config.geti18n().SBPCORI0656}}</div>
+		</div>
+	</div>
+</body>
+
+</html>						

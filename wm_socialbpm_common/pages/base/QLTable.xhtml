@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta charset="ISO-8859-1"></meta>
+</head>
+<body>
+	<div data-ng-switch="rowtype">
+		<div data-ng-switch-when="task">
+			<div class="instance-details-ql-table-container ql-table-height">
+			<div data-ng-switch="subtype">
+				<div data-ng-switch-when="process">
+					<table border="0" width="100%" class="instance-details-ql-table">
+						<tr>
+							<th data-ng-if="qlprocesstaskscolumns.selectedColumns.col1 == 'enabled'">
+								{{::i18n.SBPCORI0288}}
+							</th>
+							<th class="tac" data-ng-if="qlprocesstaskscolumns.selectedColumns.col2 == 'enabled'">
+								{{::i18n.SBPCORI0289}}
+							</th>
+							<th class="tac" data-ng-if="qlprocesstaskscolumns.selectedColumns.col3 == 'enabled'">
+								{{::i18n.SBPCORI0290}}
+							</th>
+						</tr>
+						<tr data-ng-repeat="task in rowdata" data-ng-click="getSecondaryDetails(task.id);" class="cp">
+							<td data-ng-class="task.id==routeParams.taskId?'active':''" class="padding-lt-10" data-ng-if="(qlprocesstaskscolumns.selectedColumns.col1 == 'enabled')  || (qlprocesstaskscolumns.selectedColumns.col1 != 'enabled' &amp;&amp; qlprocesstaskscolumns.selectedColumns.col2 != 'enabled' &amp;&amp; qlprocesstaskscolumns.selectedColumns.col3 != 'enabled')" data-ng-init="getQuickLinkHTMLElement(task.taskTypeId, 'col1', task.col1, 'task', task.id)">
+								<div ng-bind-html="col1HTMLElement['task'][task.id]"></div>
+							</td>
+							<td data-ng-class="task.id==routeParams.taskId?'active':''" class="tac padding-rt-15" data-ng-if="(qlprocesstaskscolumns.selectedColumns.col2 == 'enabled') || (qlprocesstaskscolumns.selectedColumns.col1 != 'enabled' &amp;&amp; qlprocesstaskscolumns.selectedColumns.col2 != 'enabled' &amp;&amp; qlprocesstaskscolumns.selectedColumns.col3 != 'enabled')" data-ng-init="getQuickLinkHTMLElement(task.taskTypeId, 'col2', task.col2, 'task', task.id)">
+							<div ng-bind-html="col2HTMLElement['task'][task.id]"></div>
+							</td>
+							<td data-ng-class="task.id==routeParams.taskId?'active':''" class="tac padding-rt-15" data-ng-if="(qlprocesstaskscolumns.selectedColumns.col3 == 'enabled') || (qlprocesstaskscolumns.selectedColumns.col1 != 'enabled' &amp;&amp; qlprocesstaskscolumns.selectedColumns.col2 != 'enabled' &amp;&amp; qlprocesstaskscolumns.selectedColumns.col3 != 'enabled')" data-ng-init="getQuickLinkHTMLElement(task.taskTypeId, 'col3', task.col3, 'task', task.id)">
+							<div ng-bind-html="col3HTMLElement['task'][task.id]"></div>
+							</td>
+							
+							<!-- <td data-ng-class="task.id==routeParams.taskId?'active padding-lt-15':''" class="tac" data-ng-if="qlprocesstaskscolumns.selectedColumns.col3 == 'enabled'">
+								<img ng-src="{{getstatus({'statusName':task.status})}}"></img>
+								<div data-ng-class="task.id==routeParams.taskId?'instance-details-nose':''"></div>
+							</td> -->	
+						</tr>
+					</table>
+				</div>
+				<div data-ng-switch-when="case">
+					<table border="0" width="100%" class="instance-details-ql-table">
+						<tr>
+							<th>
+								{{::i18n.SBPCORI0993}}	
+							</th>
+							<th class="tac">
+								{{::i18n.SBPCORI0005}}	
+							</th>
+						</tr>
+						<tr data-ng-repeat="task in rowdata">
+							<td data-ng-class="task.id==routeParams.subTypeId?'active':''" class="padding-lt-10"><a
+								target="_self" data-ng-click="getSecondaryDetails(task.relatedTo.type,task.relatedTo.content,task.id)">{{task.id}}</a>
+								
+								</td>
+							<td width ="70px"
+								data-ng-class="task.id==routeParams.subTypeId?'active padding-lt-15':''" class="tac" ><img
+								class="{{getstatus({'statusName':task.additionalProperties.status.displayValue.toLowerCase()})}}" src="" alt="" ></img>
+								<div data-ng-class="task.id==routeParams.subTypeId?'instance-details-nose':''"></div>
+							</td>	
+						</tr>
+					</table>
+				</div>
+				</div>
+				<div class="paginate bc-modal-pagination-panel" data-ng-show="rowdata.length>5"></div>
+			</div>
+		</div>
+		
+		<div data-ng-switch-when="case">
+				<div class="instance-details-ql-table-container ql-table-height">
+					<table border="0" width="100%" class="instance-details-ql-table">
+						<tr>
+							<th>
+								{{::i18n.SBPCORI0293}}
+							</th>
+							<th class="tac">
+								{{::i18n.SBPCORI0005}}		
+							</th>
+						</tr>
+						<tr data-ng-repeat="case in rowdata">
+							<td data-ng-class="case.id==routeParams.caseId?'active':''" class="padding-lt-10"><a class="cp" 
+								
+								target="_self">{{case.id}}</a></td>
+							<td width ="50px"
+								data-ng-class="case.id==routeParams.caseId?'active padding-lt-15':''"><img
+								class="{{getstatus({'statusName':case.status})}}" src="" alt="" ></img></td>	
+						</tr>
+					</table>
+					<div class="paginate bc-modal-pagination-panel" data-ng-show="rowdata.length>5"></div>
+				</div>
+		</div>
+		
+		<div data-ng-switch-when="process">
+				<div data-ng-switch="subtype">
+					<div data-ng-switch-when="case">
+						<div class="instance-details-ql-table-container ql-table-height">
+							<table border="0" width="100%" class="instance-details-ql-table">
+								<tr>
+									<th>
+										{{::i18n.SBPCORI0994}}
+									</th>
+									<th class="tac">
+										{{::i18n.SBPCORI0005}}		
+									</th>
+								</tr>
+								<tr data-ng-model="process" data-ng-repeat="process in rowdata">
+									<td data-ng-class="process.processStopInstanceId==routeParams.subTypeId?'active':''" class="padding-lt-10"><a    
+										target="_self" data-ng-click="getSecondaryDetails(process.caseTypeId,process.caseInstanceId,process.processId)">{{process.name}}</a></td>
+									<td width ="70px" data-ng-class="process.processStopInstanceId==routeParams.subTypeId?'active padding-lt-15':''" class="tac"><img
+										class="{{getstatus({'status' : process.status})}}" src="" alt="" ></img>
+										<div data-ng-class="process.processStopInstanceId==routeParams.subTypeId?'instance-details-nose':''"></div>
+										</td>
+										<td width ="70px" data-ng-class="process.processStopInstanceId==routeParams.subTypeId?'active padding-lt-15':''" class="tac">
+										<button data-ng-if="process.status=='Started'" class="bc-button" id="ql-process-start" data-ng-click="invokeAction1(process, 'stop', $index)">{{::i18n.SBPCORI0296}}</button>
+										<button data-ng-if="process.status=='Ready'" class="bc-button" id="ql-process-stop" data-ng-click="invokeAction1(process, 'start', $index)">{{::i18n.SBPCORI0297}}</button>
+										</td>
+											
+								</tr>
+							</table>
+							<div class="paginate bc-modal-pagination-panel" data-ng-show="rowdata.length>5"></div>
+						</div>
+					</div>
+					<div data-ng-switch-when="process">
+						<div class="instance-details-ql-table-container ql-table-height">
+							<table border="0" width="100%" class="instance-details-ql-table">
+								<tr>
+									<th>
+										{{::i18n.SBPCORI0294}}
+									</th>
+									<th class="tac">
+										{{::i18n.SBPCORI0295}}	
+									</th>
+									<th class="tac">
+										{{::i18n.SBPCORI0005}}	
+									</th>
+								</tr>
+								<tr data-ng-model="process" data-ng-repeat="process in rowdata">
+									<td  class="padding-lt-10 cp" style="text-overflow: ellipsis;white-space: nowrap;"><a  title="{{process.instanceId}}" data-ng-click="getSecondaryDetails(process.instanceId,process.processKey);">{{process.instanceId}}</a></td>
+									<td width ="70px" class="tac" title="{{process.processName}}">{{process.processName}}
+									</td>
+									<td width ="70px" class="tac"><img
+										class="{{getstatus({'statusName':process.status})}}" src="" alt="" ></img>
+									</td>
+									
+								</tr>
+							</table>
+							<div class="paginate bc-modal-pagination-panel" data-ng-show="rowdata.length>5"></div>
+						</div>
+					</div>
+		</div>
+				
+				
+				
+		</div>
+		
+			<!-- <div class="table-container">
+		<div class="table">
+		    <div class="row">
+		        <div class="cell">
+		            <p>Row 1 Column 1</p>
+		        </div>
+		        <div class="cell">
+		            <p>Row 1 Column 2</p>
+		        </div>
+		    </div>
+		    <div class="row">
+		        <div class="cell">
+		            <p>Row 1 Column 1</p>
+		        </div>
+		        <div class="cell">
+		            <p>Row 1 Column 2</p>
+		        </div>
+		    </div>
+		</div>
+	</div> -->
+		
+	</div>
+</body>
+</html>

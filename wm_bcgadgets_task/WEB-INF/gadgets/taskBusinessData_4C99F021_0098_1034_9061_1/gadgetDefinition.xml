@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskBusinessData</gadgetName>
+  <gadgetTitle>Task Business Data</gadgetTitle>
+  <gadgetSettingsTitle>Task Business Data Settings</gadgetSettingsTitle>
+  <gadgetDescription>Business data of a task instance</gadgetDescription>
+  <gadgetID>4C99F021_0098_1034_9061_1</gadgetID>
+  <gadgetModules>
+    <module>taskBusinessData_4C99F021_0098_1034_9061_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/taskBusinessData/scripts/config.js</script><script>/gadgets/taskBusinessData/scripts/controller.js</script><script>/gadgets/taskBusinessData/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskBusinessData/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskBusinessData/images/task_business_data_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/taskBusinessData</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish><event><name>LOAD_BUSINESS_DATA_PORTLET</name><payLoad>{&quot;taskAppName&quot;:&quot;&quot;,&quot;taskTypeName&quot;:&quot;&quot;,&quot;taskID&quot;:&quot;&quot;}</payLoad></event></publish>
+      <subscribe><event>TASK_DETAILS_DASHBOARD_LOADED</event></subscribe>
+    </events>
+    
+    
+    
+    
+    
+    <configParams type="dependencies"/>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskBusinessData</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+    </configParams>
+  <parameter><name>taskID</name><value></value></parameter><parameter><name>taskAppName</name><value></value></parameter><parameter><name>taskTypeName</name><value></value></parameter><parameter><name>servers</name><value></value></parameter><parameter><name>showBusinessDataGadget</name><value>false</value></parameter><parameter><name>taskId</name><value></value></parameter><parameter><name>taskTypeId</name><value></value></parameter></parameters>
+</gadgetDefinition>

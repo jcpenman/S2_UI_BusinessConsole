@@ -1,0 +1,12 @@
+.gadget-container.activity-stream-container-global .media-body p {
+	clear: both; /*fix for spacing issue in firefox*/
+}
+
+.gadget-container.activity-stream-container-global .panel-header-sub-text{
+	font-weight: 500 !important;
+    font-size: 13px !important;
+    color: #292929;
+    margin-top: 5px;
+    clear: both;	
+    display: block;
+}

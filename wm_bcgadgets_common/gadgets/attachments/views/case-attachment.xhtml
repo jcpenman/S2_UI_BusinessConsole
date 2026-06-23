@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>{{::config.geti18n().SBPCORI0416}}</title>
+</head>
+<body>
+	<div id="attachDiv">
+		<div data-ng-show="showLoader==true">
+			<img src="/socialBPM/images/common/ajax-loader.gif" style="z-index:1;"
+				class="taskAttach-loader-img" />
+		</div>
+		<!-- For case attachments -->
+		<div data-ng-if="config.params.type=='clm'">
+			<div class="row remove-margins bc-light-gray-bg" style="margin: 0px 5px;">
+			
+				<div class="row remove-margins" data-ng-repeat="cAttachment in caseAttachmentsExisting track by $index">
+					<div class="row remove-margins bc-white-bg" style="padding-bottom: 2px;">
+						<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings"></div>
+					</div>
+					
+					<div class="row remove-margins">
+						<div class="col-sm-2 col-md-2 col-xs-2 remove-paddings">
+							<a download="download" data-ng-href="{{sharedService.getTEName()}}{{cAttachment.id}}">
+								<img style="max-width: 24px; max-height: 24px"  src="" alt=""  
+									class="{{sharedService.getAttachmentIconClass(cAttachment.name,'ATTACHMENT_PANEL')}}"/>
+							</a>
+							
+						</div>
+						
+						<div class="col-sm-8 col-md-8 col-xs-8 remove-paddings">
+							<a download="download" class="truncate" title="{{cAttachment.name}}" 
+								data-ng-href="{{sharedService.getTEName() + rootService.getConstantValue('REST_URLS','CASE_ATTACHMENT_GET')['url'] + '/' + cAttachment.fileField.split(':')[1]}}">{{cAttachment.name}}</a>
+						</div>
+						
+						<div class="col-sm-2 col-md-2 col-xs-2 remove-paddings" style="padding: 3px 8px;">
+							<img class="close-icon pull-right bc-img-close-icon-std-14px"
+							src="" alt="" data-ng-click="deleteCaseAttachment(cAttachment.id);" />
+						</div>
+					</div>
+				</div>		
+			</div>
+		
+			<button type="button" id="caseAttachmentsMoreButton" data-ng-show="caseAttachmentsTotalCount>caseAttachmentsExisting.length" class="bc-button" data-ng-click="showMoreCases()">{{::config.geti18n().SBPCORI0417}}</button>
+	
+		
+			<div class="no-data-text top-border" data-ng-hide="caseAttachmentsTotalCount !=0">
+				<label >{{::config.geti18n().SBPCORI0418}}</label>
+			</div>
+		</div>
+		
+		<!-- For case activity attachments -->
+		<div data-ng-if="config.params.type=='activity'">
+			<div class="row remove-margins bc-light-gray-bg" style="margin: 0px 5px;">
+			
+				<div class="row remove-margins" data-ng-repeat="cAttachment in caseActivityAttachmentsExisting track by $index">
+					<div class="row remove-margins bc-white-bg" style="padding-bottom: 2px;">
+						<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings"></div>
+					</div>
+					
+					<div class="row remove-margins">
+						<div class="col-sm-2 col-md-2 col-xs-2 remove-paddings">
+							<a download="download" data-ng-href="{{sharedService.getTEName()}}{{cAttachment.id}}">
+								<img style="max-width: 24px; max-height: 24px"  src="" alt=""  
+									class="{{sharedService.getAttachmentIconClass(cAttachment.name,'ATTACHMENT_PANEL')}}"/>
+							</a>
+							
+						</div>
+						
+						<div class="col-sm-8 col-md-8 col-xs-8 remove-paddings">
+							<a download="download" class="truncate" title="{{cAttachment.name}}" 
+								data-ng-href="{{sharedService.getTEName() + rootService.getConstantValue('REST_URLS','CASE_ATTACHMENT_GET')['url'] + '/' + cAttachment.fileField.split(':')[1]}}">{{cAttachment.name}}</a>
+						</div>
+						
+						<div class="col-sm-2 col-md-2 col-xs-2 remove-paddings" style="padding: 3px 8px;">
+							<img class="close-icon pull-right bc-img-close-icon-std-14px"
+							src="" alt="" data-ng-click="deleteCaseAttachment(cAttachment.id);" />
+						</div>
+					</div>
+				</div>		
+			</div>
+		
+			<button type="button" id="caseTaskAttachmentsMoreButton" data-ng-show="caseActivityAttachmentsTotalCount>caseActivityAttachmentsExisting.length" class="bc-button" data-ng-click="showMoreActivities()">{{::config.geti18n().SBPCORI0417}}</button>
+	
+		
+			<div class="no-data-text top-border" data-ng-hide="caseActivityAttachmentsTotalCount !=0">
+				<label >{{::config.geti18n().SBPCORI0418}}</label>
+			</div>
+		</div>		
+		
+	</div>
+
+
+	<!--  Dialog box -->
+	<div class="modal fade" id="attachmentDialogModal" tabindex="-1"
+		aria-labelledby="attachmentDialogModalLabel">
+		<div class="modal-dialog">
+			<div class="modal-content">
+
+				<div class="modal-body">
+					<p id="attachmentDialogModalText"></p>
+				</div>
+				<div class="modal-footer">
+					<button type="button" class="bc-button"
+						id="attachmentDialogModalCancelClick">{{::config.geti18n().SBPCORI0205}}</button>
+					<button type="button" class="bc-button"
+						id="attachmentDialogModalOkClick">{{::config.geti18n().SBPCORI0419}}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

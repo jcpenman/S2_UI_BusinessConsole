@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>mashZoneNextGen</gadgetName>
+  <gadgetTitle>MashZone NextGen</gadgetTitle>
+  <gadgetSettingsTitle>MZNG Settings</gadgetSettingsTitle>
+  <gadgetDescription/>
+  <gadgetID>DFB907D4_55BD_1035_80B8_1</gadgetID>
+  <gadgetModules>
+    <module>mashZoneNextGen_DFB907D4_55BD_1035_80B8_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/mashZoneNextGen/scripts/config.js</script><script>/gadgets/mashZoneNextGen/scripts/controller.js</script><script>/gadgets/mashZoneNextGen/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+    
+  <style>/gadgets/mashZoneNextGen/styles/custom.scss</style><style>/gadgets/mashZoneNextGen/styles/gadget.scss</style></gadgetCSS>
+  <gadgetIcon>/gadgets/mashZoneNextGen/images/default.png</gadgetIcon>
+  <gadgetGroup>Business Console - Common</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/wm_bcgadgets_common/mashZoneNextGen</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish/>
+      <subscribe/>
+    </events>
+    
+    <configParams type="dependencies">
+      
+    </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/mashZoneNextGen</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_common</value>
+      </configParam>
+      <configParam>
+        <key>frameLess</key>
+        <value>true</value>
+      </configParam>
+      <configParam>
+        <key>shortID</key>
+        <value>n9ajqb</value>
+      </configParam>
+    </configParams>
+  <parameter><name>dashboardURL</name><value></value></parameter><parameter><name>coordNameMappings</name><value></value></parameter><parameter><name>height</name><value>500</value></parameter><parameter><name>showBorder</name><value>true</value></parameter><parameter><name>enableSSO</name><value>true</value></parameter><parameter><name>gadgetTitle</name><value>MZNG Gadget</value></parameter></parameters>
+</gadgetDefinition>

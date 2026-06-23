@@ -1,0 +1,132 @@
+<form class="form-horizontal gadget-container-mashZoneNextGen-n9ajqb-settings">
+	<div class="control-group row pad-10">
+		<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+			<label class="control-label full-width" for="dashboardurl">{{::config.geti18n().SBPCORI1126}}</label>
+		</div>
+		<div class="col-xs-12 col-sm-8 col-md-8 col-lg-8">
+			<input type="text" id="dashboardurl" data-ng-model="config.params.dashboardURL" class="form-control" />
+		</div>
+	</div>
+	
+	<!-- UI Settingss -->
+	<div class="control-group row adv-settings pad-10" data-ng-init="showUISettings=false">
+		<a href="" class="col-xs-12 col-sm-12 col-md-12 col-lg-12 adv-settings-link" data-ng-click="showUISettings=!showUISettings">
+			<i class="fa" data-ng-class="showUISettings==true?'fa-chevron-down':'fa-chevron-right'" aria-hidden="true"></i> {{::config.geti18n().SBPCORI1129}}
+		</a>
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 adv-settings-label" data-ng-show="showUISettings">
+				<div class="row">
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+						<div class="control-group row">
+							<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+								<label class="control-label full-width" for="gheight">{{::config.geti18n().SBPCORI1127}}</label>
+							</div>
+							<div class="col-xs-12 col-sm-8 col-md-8 col-lg-8">
+								<input type="number" id="gheight" step="10" data-ng-model="height" 
+									data-ng-init="height=config.params.getNumber(config.params.height)" data-ng-change="config.params.height=height" class="form-control" />
+							</div>
+						</div>
+					</div>
+					
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+						<div class="control-group row pad-10">
+							<div class="col-xs-12 col-sm-4 col-md-4 col-lg-4">
+								<label class="control-label full-width" for="gadget-title">{{::config.geti18n().SBPCORI0631}}</label>
+							</div>
+							<div class="col-xs-12 col-sm-8 col-md-8 col-lg-8 gadget-title-wrapper">
+								<label class="full-width text-left" for="gadget-title">
+									<input type="text" class="form-control full-width" id="gadget-title" data-ng-model="config.params.gadgetTitle" />
+								</label>
+							</div>
+						</div>
+					</div>
+					
+					<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+						<div class="control-group row">
+							<div class="col-xs-6 col-sm-6 col-md-4 col-lg-4">
+								<label class="control-label full-width" for="mzborder">{{::config.geti18n().SBPCORI1128}}</label>
+							</div>
+							<div class="col-xs-6 col-sm-6 col-md-8 col-lg-8">
+								<label class="control-label full-width text-left" for="mzborder">
+									<input type="checkbox" id="mzborder" data-ng-model="config.params.showBorder" data-ng-true-value="'true'" data-ng-false-value="'false'" />
+								</label>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+	</div>
+	
+	<!-- Data Mappings -->
+	<div class="control-group row adv-settings pad-10" data-ng-init="showDataMappings=false;coordName={'name':'','value':''};map=config.params.coordNameMappings.length>0?'':config.params.coordNameMappings.push(coordName);">
+		<a href="" class="col-xs-12 col-sm-12 col-md-12 col-lg-12 adv-settings-link" data-ng-click="showDataMappings=!showDataMappings">
+			<i class="fa" data-ng-class="showDataMappings==true?'fa-chevron-down':'fa-chevron-right'" aria-hidden="true"></i> {{::config.geti18n().SBPCORI1130}}
+		</a>
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 adv-settings-label" data-ng-show="showDataMappings">
+			<div class="row data-mapping-headers">
+					<div class="hidden-xs hidden-sm col-md-offset-1 col-md-3 col-lg-3 mapping-id">{{::config.geti18n().SBPCORI1131}}</div>
+					<div class="hidden-xs hidden-sm col-md-2 col-lg-2">{{::config.geti18n().SBPCORI1132}}</div>
+					<div class="hidden-xs hidden-sm col-md-3 col-lg-3 widget-param">{{::config.geti18n().SBPCORI1133}}</div>
+					<div class="hidden-xs hidden-sm col-md-3 col-lg-3">{{::config.geti18n().SBPCORI1134}}</div>
+			</div>	
+			<div class="row pad-top-5" data-ng-repeat="(key, coordObject) in config.params.coordNameMappings track by $index">
+				<div class="col-xs-1 col-sm-1 col-md-1 col-lg-1 coord-actions">
+					<span class="hint--top font-blue" data-hint="{{::config.geti18n().SBPCORI1135}}">
+						<i data-ng-click="config.params.coordNameMappings.push(angular.copy(coordName))" class="cr-pointer fa fa-plus-circle" aria-hidden="true"></i>
+					</span>
+					<span class="hint--top" data-hint="{{::config.geti18n().SBPCORI1136}}">
+						<i data-ng-if="config.params.coordNameMappings.length>1" data-ng-click="config.params.removeCoordNameMappings(config.params,key)" class="cr-pointer fa fa-minus-circle" aria-hidden="true"></i>
+					</span>
+				</div>
+				<div class="col-xs-11 col-sm-11 col-md-11 col-lg-11">
+					<div class="row">
+						<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-5 col-lg-5 map-left">
+									<input type="text" data-ng-model="config.params.coordNameMappings[key]['name']" class="form-control" placeholder="{{::config.geti18n().SBPCORI1131}}" />
+								</div>
+								<div class="hidden-xs hidden-sm col-md-2 col-lg-2 pad-top-5">
+									<i class="fa fa-arrows-h" aria-hidden="true"></i>
+								</div>
+								<div class="col-xs-12 col-sm-12 col-md-5 col-lg-5 map-right">
+									<input type="text" data-ng-model="config.params.coordNameMappings[key]['component']" class="form-control" placeholder="{{::config.geti18n().SBPCORI1132}}" />
+								</div>
+							</div>
+						</div>
+						<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+							<div class="row">
+								<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+									<input type="text" data-ng-model="config.params.coordNameMappings[key]['value']" class="form-control" placeholder="{{::config.geti18n().SBPCORI1133}}" />
+								</div>
+								<div class="col-xs-12 col-sm-12 col-md-6 col-lg-6">
+									<input type="text" data-ng-model="config.params.coordNameMappings[key]['default-value']" class="form-control" placeholder="{{::config.geti18n().SBPCORI1134}}" />
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>	
+		</div>
+	</div>
+	
+	<!-- Security Settings -->
+	<!-- <div class="control-group row adv-settings pad-10" data-ng-init="showSecuritySettings=false">
+		<a href="" class="col-xs-12 col-sm-12 col-md-12 col-lg-12 adv-settings-link" data-ng-click="showSecuritySettings=!showSecuritySettings">
+			<i class="fa" data-ng-class="showSecuritySettings==true?'fa-chevron-down':'fa-chevron-right'" aria-hidden="true"></i> {{::config.geti18n().SBPCORI1138}}
+		</a>
+		<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 adv-settings-label" data-ng-show="showSecuritySettings">
+			<div class="row">
+				<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+					<div class="control-group row">
+						<div class="col-xs-6 col-sm-6 col-md-4 col-lg-4">
+							<label class="control-label full-width" for="sso">{{::config.geti18n().SBPCORI1137}}</label>
+						</div>
+						<div class="col-xs-6 col-sm-6 col-md-8 col-lg-8 pad-top-5">
+							<input type="checkbox" id="sso" step="10" data-ng-model="config.params.enableSSO" 
+								data-ng-true-value="true" data-ng-false-value="false" />
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>	
+	</div> -->
+</form>

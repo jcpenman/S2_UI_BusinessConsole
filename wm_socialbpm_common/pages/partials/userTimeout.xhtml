@@ -1,0 +1,16 @@
+<!-- Timeout Modal -->
+<div data-ng-controller="UserTimeOutBoxController">
+<div class="modal-content">
+<div class="modal-header bc-gray-bg" style="color: orangered;height: 45px;">
+<span class="">
+<i class="fa fa-exclamation-triangle fa-2x"/>
+   {{::sharedService.i18n.SBPCORI0608}}
+</span>
+</div>
+<div class="modal-body" style="height: 65%;overflow: auto;">
+<p id="alertMsg">
+{{partialsLoaderService.userTimeoutModalInstance.payload.errorMessage}} {{::sharedService.i18n.SBPCORI1200}}
+</p>
+</div>
+</div>
+</div>				

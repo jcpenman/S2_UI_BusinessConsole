@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskSummary</gadgetName>
+  <gadgetTitle>Task Summary</gadgetTitle>
+  <gadgetSettingsTitle>Task Summary Settings</gadgetSettingsTitle>
+  <gadgetDescription>Summary of task instance properties</gadgetDescription>
+  <gadgetID>4C99F020_0098_1034_9DFA_1</gadgetID>
+  <gadgetModules>
+    <module>taskSummary_4C99F020_0098_1034_9DFA_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/taskSummary/scripts/config.js</script><script>/gadgets/taskSummary/scripts/controller.js</script><script>/gadgets/taskSummary/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskSummary/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskSummary/images/summary_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/taskSummary</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish><event><name>TASK_ENDORSE_SUCCESSFUL</name><payLoad></payLoad></event></publish>
+      <subscribe><event>TASK_DETAILS_DASHBOARD_LOADED</event><event>GET_TASK_CHILDREN_STATUS</event><event>UPDATE_TASK_DETAILS_TODO</event><event>TASK_ASSIGN_TO_USER</event><event>ACCEPT_TASK_SUCCESSFUL</event><event>ACCEPT_FOR_TASK_SUCCESSFUL</event><event>BASIC_DELEGATE_SUCCESSFUL</event><event>TASK_REMOVE_DELEGATION_SUCCESSFUL</event></subscribe>
+    </events>
+    
+    
+    
+    
+    
+    <configParams type="dependencies"/>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskSummary</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+    </configParams>
+  <parameter><name>taskId</name><value></value></parameter><parameter><name>showBusinessDataGadget</name><value>false</value></parameter><parameter><name>businessDataGadgetURL</name><value></value></parameter><parameter><name>summaryTabLabel</name><value>Summary</value></parameter><parameter><name>businessDataTabLabel</name><value>Business Data</value></parameter></parameters>
+</gadgetDefinition>

@@ -1,0 +1,79 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<div class="row remove-horizontal-margins">
+	<div class="col-sm-12 col-md-12 col-xs-12">
+		<div class="tlm-search tlm-custom-search-panel" role="tab-panel">
+			<div class="bc-tab-panel">
+			 <tabset>
+			    <tab heading="Saved Searches" data-ng-click="loadSavedSearchTabClickHandler">
+			    	<div class="ss-tab-bars existing-saved-search-container">
+						<div class="saved-search-body existing-ss-tab-saved-search-body tlm-ss-min-height">
+							<div class="row remove-margins">
+								<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+									<label>Select a saved search</label>
+								</div>
+							</div>
+							<div class="row remove-margins">
+								<div class="col-sm-12 col-md-9 col-xs-12 remove-paddings">
+										<select class="chart-dropdown saved-search-dropdown">
+											<option selected="selected" value="select">--select a saved search--</option>
+											<optgroup label="Public Saved Searches" id="publicSavedSearch">
+											</optgroup>
+											<optgroup label="Private Saved Searches" id="privateSavedSearch">
+											</optgroup>
+										</select>
+								</div>
+								<div class="col-sm-12 col-md-3 col-xs-12 remove-paddings pull-top-2">
+							<button
+								class="bc-button bc-button-link2 bc-white-bg pull-right disable-content"
+								data-ng-click="isShowDetailsHidden = !isShowDetailsHidden;switchShowHideText(isShowDetailsHidden);">{{savedSearchShowHideText}}</button>
+						</div>
+							</div>
+							<hr></hr>
+							<div id="existing-saved-searh-details-container" data-ng-init="isShowDetailsHidden=true" data-ng-class="{'hidden' :isShowDetailsHidden}">
+								<bc-saved-search-fields></bc-saved-search-fields>
+							</div>
+						</div>
+					 	<hr></hr>
+				    	<div class="saved-search-footer">
+					<button
+						class="search-icon-whn bc-button existing-saved-search" data-ng-click="executeExistingSavedSearchHandler()">Go</button>
+						
+					<button  class="saved-search-cancel bc-button bc-button-link2 bc-white-bg" data-ng-click="clearExistingSavedSearchHandler()">Cancel</button>
+					
+					<button data-ng-class="{'bc-button-disabled disable-content' :isShowDetailsHidden}"
+						class="search-icon-whn bc-button bc-button-link2 bc-white-bg pull-right "
+						data-ng-click="updateExistingSavedSearchHandler()">Update Saved
+						Search</button>
+					<button
+						class="bc-button bc-button-link2 bc-white-bg pull-right disable-content"
+						data-ng-click="deleteExistingSavedSearchHandler()">Delete</button>
+				</div>
+					</div>
+				</tab>	
+			    <tab heading="{{::i18n.SBPCORI0865}}">
+			    	<div class="saved-search ss-tab-bars new-saved-search-container">
+						<div class="saved-search-body">
+						    <!-- <div data-ng-include="SavedSearchFields.xhtml"></div> -->
+						    <bc-saved-search-fields></bc-saved-search-fields>
+						</div>
+				    	<div class="saved-search-footer">
+							<button  class="search-icon-whn bc-button search-icon-whn-custom" data-ng-click="executeNewSavedSearchHandler()">Go</button>
+							<button  class="saved-search-cancel bc-button bc-button-link bc-white-bg" data-ng-click="cancelNewSavedSearchHandler()">Cancel</button>
+					<button
+						class="saved-search-save bc-button bc-button-link bc-white-bg pull-right"
+						data-ng-click="createNewSavedSearchHandler()">Save
+						Search</button>
+				</div>
+					</div>
+			    </tab>
+			  </tabset>
+			
+			</div>	
+		</div>
+
+	</div>
+</div>
+</html>

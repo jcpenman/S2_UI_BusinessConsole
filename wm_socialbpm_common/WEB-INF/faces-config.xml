@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<faces-config
+    xmlns="http://java.sun.com/xml/ns/javaee"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://java.sun.com/xml/ns/javaee http://java.sun.com/xml/ns/javaee/web-facesconfig_2_1.xsd"
+    version="2.1">
+	<application>
+		<message-bundle>caf.war.wm_socialbpm_common.AppResources</message-bundle>
+		<locale-config>
+			<default-locale>en_US</default-locale>
+		</locale-config>
+	</application>
+
+	<managed-bean>
+		<description>applicationbean</description>
+		<managed-bean-name>Wm_socialbpm_common</managed-bean-name>
+		<managed-bean-class>caf.war.wm_socialbpm_common.Wm_socialbpm_common</managed-bean-class>
+		<managed-bean-scope>application</managed-bean-scope>
+	</managed-bean>
+	<managed-bean>
+		<description>appnavbean</description>
+		<managed-bean-name>Wm_socialbpm_commonAppNav</managed-bean-name>
+		<managed-bean-class>caf.war.wm_socialbpm_common.Wm_socialbpm_commonAppNav</managed-bean-class>
+		<managed-bean-scope>request</managed-bean-scope>
+		<managed-property>
+			<property-name>configFile</property-name>
+			<property-class>java.lang.String</property-class>
+			<value>/WEB-INF/app-nav.xml</value>
+		</managed-property>
+	</managed-bean>
+		<managed-bean>
+		<description>pagebean</description>
+		<display-name>main/webapp/default</display-name>
+		<managed-bean-name>DefaultView</managed-bean-name>
+		<managed-bean-class>caf.war.wm_socialbpm_common.DefaultView</managed-bean-class>
+		<managed-bean-scope>session</managed-bean-scope>
+	</managed-bean>
+	</faces-config>

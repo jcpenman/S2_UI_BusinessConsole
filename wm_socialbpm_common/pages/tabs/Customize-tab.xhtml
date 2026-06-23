@@ -1,0 +1,492 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+   xmlns:f="http://java.sun.com/jsf/core"
+   xmlns:ui="http://java.sun.com/jsf/facelets">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+      <title>Business Console</title>
+   </head>
+   <body>
+      <div data-ng-controller="PermissionController">
+         <div data-ng-controller="CustomizationController" customizations="customizations" class="tab-content tab-content-customization">
+            <div class="row">
+               <div class="col-sm-12 col-md-12 col-xs-12">
+                  <h3>{{::i18n.SBPCORI0240}}<button class="bc-button bc-button-back" data-ng-click="sharedService.routeToPreviousPage()">{{::i18n.SBPCORI1056}}</button></h3>
+               </div>
+            </div>
+            <div class="row">
+               <div class="col-md-12 col-sm-12 col-xs-12 bctabs-tab-container" bctab="bctab">
+                  <div class="col-lg-2 col-md-2 col-sm-2 col-xs-12 bctabs-tab-menu">
+                     <div class="list-group">
+                        <a  class="list-group-item active" data-ng-show="canCustomizeBusinessConsole">
+                        <span>{{::i18n.SBPCORI0241}}</span>
+                        </a>
+                        <a  class="list-group-item" data-ng-show="canCustomizeBusinessConsole" data-ng-click="initMastHeadCustomization();">
+                        <span>{{::i18n.SBPCORI0242}}</span>
+                        </a>
+                        <a class="list-group-item" data-ng-show="canCustomizeBusinessConsole">
+                        <span>{{::i18n.SBPCORI0243}}</span>
+                        </a>
+                        <a class="list-group-item" ng-class="{active: canCustomizeBusinessConsole == false}">
+                        <span>{{::i18n.SBPCORI0244}}</span>
+                        </a>
+                        <a class="list-group-item" ng-class="{active: canCustomizeBusinessConsole == false}" data-ng-click="initGadgetCustomization();">
+                        <span>{{::i18n.SBPCORI0641}}</span>
+                        </a>
+                        <a class="list-group-item" data-ng-show="canCustomizeBusinessConsole">
+                        <span>{{::i18n.SBPCORI0245}}</span>
+                        </a>
+                        <a class="list-group-item" data-ng-show="canCustomizeBusinessConsole">
+                        <span>{{::i18n.SBPCORI0642}}</span>
+                        </a>
+                       <!--  <a class="list-group-item" data-ng-show="canCustomizeBusinessConsole"> 
+                        <span>Process Details</span>
+                        </a>
+                        <a class="list-group-item" data-ng-show="canCustomizeBusinessConsole"> 
+                        <span>Task Details</span>
+                        </a> -->
+                     </div>
+                  </div>
+                  <div class="col-lg-10 col-md-10 col-sm-10 col-xs-12 bctabs-tab">
+                     <!-- logo section -->
+                     <div class="bctabs-tab-content" ng-class="{active: canCustomizeBusinessConsole == true}">
+                        <div class="row">
+                           <div class="col-sm-6 col-md-10 col-xs-12 well mh500">
+                              <h3 class="tac" style="color: #428BCA;">{{::i18n.SBPCORI0247}}</h3>
+                              <h5 class="tac">{{::i18n.SBPCORI0248}}</h5>
+                              <br/>
+                              <form  role="form form-horizontal">
+                                 <div class="form-group">
+                                    <div class="col-md-12 input-group tac">
+                                       <div class="fileinput fileinput-new" data-provides="fileinput" style="width: inherit;">
+                                          <div class="fileinput-preview thumbnail thumbnail-dashed cp" data-trigger="fileinput" style="width: inherit; height:300px;line-height: 300px;">
+                                             <div data-ng-show="!sharedService.customLogo">
+                                                {{::i18n.SBPCORI0249}}
+                                                <bold>{{::i18n.SBPCORI0292}}</bold>
+                                             </div>
+                                             <img data-ng-show="sharedService.customLogo" data-ng-src="{{::sharedService.getCustomLogoImage()}}" ></img>
+                                          </div>
+                                          <div>
+                                             <span class="btn btn-default btn-file bc-button-simple"><span class="fileinput-new">{{::i18n.SBPCORI0250}}</span>
+                                             <span class="fileinput-exists">{{::i18n.SBPCORI0251}}</span>
+                                             <input type="file" name="..."></input>
+                                             </span>
+                                             <a  class="btn btn-default bc-button-simple fileinput-exists" data-dismiss="fileinput">{{::i18n.SBPCORI0252}}</a>
+                                             <a  class="btn btn-default bc-button-simple fileinput-exists" data-ng-click="updateLogo()">{{::i18n.SBPCORI0253}}</a>
+                                             <a  class="btn btn-default bc-button-simple " data-ng-click="deleteLogo()">{{::i18n.SBPCORI0254}}</a>
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+                     <!-- masthead search -->
+                     <div class="bctabs-tab-content">
+                        <div class="row">
+                           <div class="col-sm-6 col-md-10 col-xs-12 well mh500">
+                              <h3 class="tac" style="color: #428BCA;">{{::i18n.SBPCORI0255}}</h3>
+                              <h5 class="tac">{{::i18n.SBPCORI0256}}</h5>
+                              <br/>
+                              <form  role="form form-horizontal">
+                                 <div class="form-group">
+                                    <label  class="col-md-5 remove-paddings control-label">{{::i18n.SBPCORI0257}}</label>
+                                    <div class="col-md-7 input-group" id="bc_cp_header_bg" colorpicker="colorpicker" data-color-format="rgba">
+                                       <input type="text" id="bc-custom-header-color" class="color-picker form-control" value="" />
+                                       <span class="input-group-addon"><i></i></span>
+                                    </div>
+                                 </div>
+                                 <div>
+                                 <label>{{::i18n.SBPCORI0640}}</label>
+                                 <div class="form-group">
+                                    <div  class="col-md-5 control-label">{{::i18n.SBPCORI0258}}</div>
+                                    <div class="col-md-7 input-group" id="bc_cp_header_tab_default" colorpicker="colorpicker" data-color-format="rgba">
+                                       <input type="text" id="bc-custom-header-tab-default"  class="color-picker form-control"  value="" />
+                                       <span class="input-group-addon"><i></i></span>
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <div  class="col-md-5 control-label">{{::i18n.SBPCORI0259}}</div>
+                                    <div class="col-md-7 input-group" id="bc_cp_header_tab_selected" colorpicker="colorpicker" data-color-format="rgba">
+                                       <input type="text" id="bc-custom-header-tab-selected"  class="color-picker form-control"  value="" />
+                                       <span class="input-group-addon"><i></i></span>
+                                    </div>
+                                 </div>
+                                 </div>
+                                 
+                                 <!-- <div class="form-group">
+                                    <label  class="col-md-5 control-label">Masthead tab separator color (Left)</label>
+                                    <div class="col-md-7 input-group" id="bc_cp_header_tab_sep_left" colorpicker="colorpicker " data-color-format="rgba">
+                                       <input type="text" id="bc-custom-header-tab-splitter-left" class="color-picker form-control"  value="" />
+                                       <span class="input-group-addon"><i></i></span>
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <label  class="col-md-5 control-label">Masthead tab separator color (Right)</label>
+                                    <div class="col-md-7 input-group" id="bc_cp_header_tab_sep_right" colorpicker="colorpicker " data-color-format="rgba">
+                                       <input type="text" id="bc-custom-header-tab-splitter-right" class="color-picker form-control"  value="" />
+                                       <span class="input-group-addon"><i></i></span>
+                                    </div>
+                                 </div> -->
+                                 <div class="form-group">
+                                    <div class="fr">
+                                       <button type="button" id="previewHT" class="bc-button" data-ng-click="previewHeaderStyle()">{{::i18n.SBPCORI0262}}</button>
+                                       <!-- <button type="button" id="cancelHT" class="bc-button" data-ng-click="cancelPreviewHeaderStyle()">Cancel Preview</button> -->
+                                       <button type="button" id="apply-masthead" class="bc-button" data-ng-click="saveCustomizations()">{{::i18n.SBPCORI0253}}</button>
+                                       <button type="button" id="masthead-reset" class="bc-button" data-ng-click="resetToDefaultHeaderStyle()">{{::i18n.SBPCORI0254}}</button>
+                                    </div>
+                                 </div>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+                     <!-- title section -->
+                     <div class="bctabs-tab-content">
+                        <div class="row">
+                           <div class="col-sm-6 col-md-10 col-xs-12 well mh500">
+                              <h3 class="tac" style="color: #428BCA;">{{::i18n.SBPCORI0263}}</h3>
+                              <br/>
+                              <form  role="form">
+                               <div class="form-group">
+                              		<div class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI1014}}</div>
+                              		<div class="col-md-2 col-sm-2 input-group">
+                              			<select data-ng-model="locale" data-ng-options="langKey as langValue for (langKey, langValue) in allLocales" 
+                              				class="form-control" data-ng-change="updateCustomPreferences()"></select>
+                              		</div>
+                       	   	   </div>
+                               <div>
+                                <label>{{::i18n.SBPCORI0639}} </label>
+                               	 <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0265}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-TD-summary-title" class="color-picker form-control" data-ng-model="customTDSummaryTitle" 
+                                          bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0266}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-TD-businessdata-title" class="color-picker form-control" data-ng-model="customTDBusinessDataTitle" 
+                                          bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                </div>
+                                <div>
+                                <label>{{::i18n.SBPCORI0267}}</label>
+                                 <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0265}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-PD-summary-title" class="color-picker form-control" data-ng-model="customPDSummaryTitle" 
+                                          bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0268}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-PD-diagram-title" class="color-picker form-control" data-ng-model="customPDDiagramTitle" 
+                                          bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                  <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0271}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-PD-diagram-title" class="color-picker form-control" data-ng-model="customQLTasksTitle" 
+                                           bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0272}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-PD-diagram-title" class="color-picker form-control" data-ng-model="customQLCallableProcessTitle" 
+                                          bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                 </div>
+                                 <div>
+                                 <label>{{::i18n.SBPCORI0269}}</label>
+                                    <div class="form-group">
+                                       <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0265}}</div>
+                                       <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                          <input type="text" id="bc-custom-CD-summary-title" class="color-picker form-control" data-ng-model="customCDSummaryTitle" 
+                                             bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                       </div>
+                                    </div>
+                                    <div class="form-group">
+                                       <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0266}}</div>
+                                       <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                          <input type="text" id="bc-custom-CD-businessdata-title" class="color-picker form-control" data-ng-model="customCDBusinessDataTitle" 
+                                             bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                       </div>
+                                    </div>
+                                    <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0862}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-PD-diagram-title" class="color-picker form-control" data-ng-model="customCaseQLTasksTitle" 
+                                          bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <div  class="col-md-5 col-sm-5 col-xs-12 control-label">{{::i18n.SBPCORI0863}}</div>
+                                    <div class="col-md-7 col-sm-7 col-xs-12 input-group ">
+                                       <input type="text" id="bc-custom-PD-diagram-title" class="color-picker form-control" data-ng-model="customCaseQLProcessTitle" 
+                                          bc-validate="not-empty,min-length=1,max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+                                 </div>
+
+                                 <div class="form-group">
+                                   <label class="col-md-5 col-sm-5 col-xs-12 remove-paddings control-label">
+  									<div class="inline">{{::i18n.SBPCORI0760}}</div> 
+									</label>
+									<div class="col-md-7 col-sm-7 col-xs-12 input-group">
+                                       <input type="text" id="bc-custom-dashboard-title" class="color-picker form-control"  data-ng-model="customDashboardsTitle"
+                                          bc-validate="max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+
+                                <div class="form-group">
+                                   <label class="col-md-5 col-sm-5 col-xs-12 remove-paddings control-label">
+  									<div class="inline">{{::i18n.SBPCORI0264}} </div> <div class="inline normal"> {{::i18n.SBPCORI0638}} </div>
+									</label>
+									<div class="col-md-7 col-sm-7 col-xs-12 input-group">
+                                       <input type="text" id="bc-custom-header-title" class="color-picker form-control"  data-ng-model="customHeaderTitle"
+                                          bc-validate="max-length=50,tooltip-pos=hint--top"></input>
+                                    </div>
+                                 </div>
+
+                                 <div class="form-group">
+                                    <div class="fr">
+                                       <button type="button" id="apply-title" class="bc-button" saveCallback="saveHeaderTitle()" bc-validate="save">{{::i18n.SBPCORI0253}}</button>
+                                       <button type="button" id="apply-reset-title" class="bc-button" data-ng-click="resetToDefaultHeaderTitle()">{{::i18n.SBPCORI0254}}</button>
+                                       <button type="button" id="apply-reset-all-title" class="bc-button" data-ng-click="resetToDefaultHeaderTitleAll()">{{::i18n.SBPCORI1015}}</button>
+                                    </div>
+                                 </div>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="bctabs-tab-content" ng-class="{active: canCustomizeBusinessConsole == false}">
+                        <div class="row">
+                           <div class="col-sm-6 col-md-10 col-xs-12 well mh500">
+                              <h3 class="tac" style="color: #428BCA;">{{::i18n.SBPCORI0273}}</h3>
+                              <h5 class="tac">{{::i18n.SBPCORI0274}}</h5>
+                              <br/>
+                              <form  role="form">
+                                 <div class="form-group col-md-12">
+                                    <div class="col-md-12 input-group theme-container ">
+                                       <div class="theme-element normal theme-blue" data-ng-click="selectTheme('Blue')">
+                                          <div class="header">{{::i18n.SBPCORI0275}}</div>
+                                          <div class="theme-img">
+                                             <img class="bc-img-blue" src="" alt=""  width="125"
+                                                height="100"></img>
+                                          </div>
+                                       </div>
+                                       <div class="theme-element normal theme-dark" data-ng-click="selectTheme('Dark')">
+                                          <div class="header">{{::i18n.SBPCORI0276}}</div>
+                                          <div class="theme-img">
+                                             <img class="bc-img-dark" src="" alt=""  width="125"
+                                                height="100"></img>
+                                          </div>
+                                       </div>
+                                       <div class="theme-element normal theme-darkgray" data-ng-click="selectTheme('Dark Gray')">
+                                          <div class="header">{{::i18n.SBPCORI0277}}</div>
+                                          <div class="theme-img">
+                                             <img class="bc-img-darkgray" src="" alt=""  
+                                                width="125" height="100"></img>
+                                          </div>
+                                       </div>
+                                       <div class="theme-element normal theme-lightgray" data-ng-click="selectTheme('Light Gray')">
+                                          <div class="header">{{::i18n.SBPCORI0278}}</div>
+                                          <div class="theme-img">
+                                             <img class="bc-img-lightgray" src="" alt=""  
+                                                width="125" height="100"></img>
+                                          </div>
+                                       </div>
+                                       <div class="theme-element normal theme-green" data-ng-click="selectTheme('Green')">
+                                          <div class="header">{{::i18n.SBPCORI0279}}</div>
+                                          <div class="theme-img">
+                                             <img class="bc-img-green" src="" alt=""  width="125"
+                                                height="100"></img>
+                                          </div>
+                                       </div>
+                                       <div class="theme-element normal theme-red" data-ng-click="selectTheme('Red')">
+                                          <div class="header">{{::i18n.SBPCORI0280}}</div>
+                                          <div class="theme-img">
+                                             <img class="bc-img-red" src="" alt=""  width="125"
+                                                height="100"></img>
+                                          </div>
+                                       </div>
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <div class="fr">
+                                       <button type="button" id="apply-theme" class="bc-button" data-ng-click="applySelectedTheme()">{{::i18n.SBPCORI0253}}</button>
+                                       <button type="button" id="apply-theme-reset" class="bc-button" data-ng-click="resetToDefaultTheme()">{{::i18n.SBPCORI0254}}</button>
+                                    </div>
+                                 </div>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="bctabs-tab-content">
+                        <div class="row">
+                           <div class="col-sm-6 col-md-12 col-xs-12 well mh500">
+                              <h3 class="tac" style="color: #428BCA;">{{::i18n.SBPCORI0632}}</h3>
+                              <h5 class="tac">{{::i18n.SBPCORI0633}}</h5>
+                              <br/>
+                              <br/>
+                              <div class="col-md-4">
+                              	<form  role="form form-horizontal">
+                              		<div class="form-group">
+	                                    <label  class="col-md-5 control-label">{{::i18n.SBPCORI0634}}</label>
+	                                    <div class="col-md-7 input-group" id="bc_gadgets_cp_title_color" colorpicker="colorpicker" colorpickeralign="left" data-color-format="rgba">
+	                                       <input type="text" id="bc-custom-header-color" class="color-picker form-control"  value="" />
+	                                       <span class="input-group-addon"><i></i></span>
+	                                    </div>
+                                 	</div>
+                                 	<div class="form-group">
+	                                    <label  class="col-md-5 control-label no-wrap">{{::i18n.SBPCORI0635}}</label>
+	                                    <div class="col-md-7 input-group" id="bc_gadgets_cp_header_bg_color" colorpicker="colorpicker" colorpickeralign="left" data-color-format="rgba">
+	                                       <input type="text" id="bc-custom-header-color" class="color-picker form-control"  value="" />
+	                                       <span class="input-group-addon"><i></i></span>
+	                                    </div>
+                                 	</div>
+                                 	<div class="form-group">
+	                                    <label  class="col-md-5 control-label no-wrap">{{::i18n.SBPCORI0636}}</label>
+	                                    <div class="col-md-7 input-group" id="bc_gadgets_cp_body_bg_color" colorpicker="colorpicker" colorpickeralign="left" data-color-format="rgba">
+	                                       <input type="text" id="bc-custom-header-color" class="color-picker form-control"  value="" />
+	                                       <span class="input-group-addon"><i></i></span>
+	                                    </div>
+                                 	</div>
+                                 	<div class="form-group">
+	                                    <label  class="col-md-5 control-label no-wrap">{{::i18n.SBPCORI0637}}</label>
+	                                    <div class="col-md-7 input-group" id="bc_gadgets_cp_border_color" colorpicker="colorpicker" colorpickeralign="left" data-color-format="rgba">
+	                                       <input type="text" id="bc-custom-header-color" class="color-picker form-control"  value="" />
+	                                       <span class="input-group-addon"><i></i></span>
+	                                    </div>
+                                 	</div>
+                              	</form>
+                              </div>
+                              <div class="col-md-8 gadget-customize">
+	                              <form  role="form form-horizontal " >
+	                                 <div   class="widget ng-scope ng-isolate-scope panel panel-default" >
+	                                    <div class="panel-heading clearfix ng-scope" >
+	                                       <div class="ng-scope">
+	                                          <h3 class="panel-title ng-binding ng-scope">
+	                                             {{::i18n.SBPCORI0631}}
+	                                             <span class="pull-right">
+	                                                <a href="" title="{{::i18n.SBPCORI0876}}" class="adf-move ng-scope" >
+	                                                <i class="glyphicon glyphicon-move"></i>
+	                                                </a><!-- end ngIf: editMode -->
+	                                                <!-- collapse -->
+	                                                <a href="" title="{{::i18n.SBPCORI0880}}"   >
+	                                                <i class="glyphicon glyphicon-minus"></i>
+	                                                </a>
+	                                                <!-- expand -->
+	                                                <a href="" title="{{::i18n.SBPCORI0881}}"  >
+	                                                <i class="glyphicon glyphicon-plus"></i>
+	                                                </a>
+	                                                <!-- ngIf: editMode --><a href="" title="{{::i18n.SBPCORI0879}}"  >
+	                                                <i class="glyphicon glyphicon-tasks"></i>
+	                                                </a><!-- end ngIf: editMode -->
+	                                                <!-- open edit mode -->
+	                                                <!-- ngIf: editMode --><a href="" title="{{::i18n.SBPCORI0878}}"  >
+	                                                <i class="glyphicon glyphicon-cog"></i>
+	                                                </a><!-- end ngIf: editMode -->
+	                                               <!--  <a href="" title="Fullscreen gadget"   >
+	                                                <i class="glyphicon glyphicon-fullscreen"></i>
+	                                                </a> -->
+	                                                <!-- remove widget -->
+	                                                <!-- ngIf: editMode --><a href="" title="{{::i18n.SBPCORI0877}}"  class="ng-scope">
+	                                                <i class="glyphicon glyphicon-remove"></i>
+	                                                </a><!-- end ngIf: editMode -->
+	                                             </span>
+	                                          </h3>
+	                                       </div>
+	                                    </div>
+	                                    <!-- end ngIf: !widget.frameless || editMode -->
+	                                    <div  class="panel-body remove-paddings customize-gadget-body">
+	                                    		{{::i18n.SBPCORI0630}}
+	                                    </div>
+	                                 </div>
+	                                 <div class="form-group">
+	                                    <div class="fr">
+	                                       <button type="button" id="apply-preview" class="bc-button" data-ng-click="previewSelectedGadgetStyle()">{{::i18n.SBPCORI0262}}</button>	
+	                                       <button type="button" id="apply-gadgets" class="bc-button" data-ng-click="applySelectedGadgetStyle()">{{::i18n.SBPCORI0253}}</button>
+	                                       <button type="button" id="apply-gadgets-reset" class="bc-button" data-ng-click="resetToDefaultGadgetStyle()">{{::i18n.SBPCORI0254}}</button>
+	                                    </div>
+	                                 </div>
+	                              </form>
+                              </div>
+                              
+                           </div>
+                        </div>
+                     </div>
+                     <div class="bctabs-tab-content">
+                        <div class="row">
+                           <div class="col-sm-6 col-md-10 col-xs-12 well mh500">
+                              <h3 class="tac" style="color: #428BCA;">{{::i18n.SBPCORI0281}}</h3>
+                              <br/>
+                              <br/>
+                              <form  role="form form-horizontal" >
+                                 <div class="form-group">
+                                    <label  class="col-md-5 control-label">{{::i18n.SBPCORI0283}}</label>
+                                    <div class="col-md-7 input-group" id="bc_cp_header_tab_sep_left">
+                                       <select ng-options="item.url as item.label for item in sharedService.getCustomLandingPageOptions()" data-ng-model="userPreferences.landingPage" 
+                                          data-ng-change="changeLandingPageURL(userPreferences.landingPage)"></select>	
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <label  class="col-md-5 control-label">{{::i18n.SBPCORI0284}}</label>
+                                    <div class="col-md-7 input-group" id="bc_cp_header_tab_sep_right"  data-color-format="rgba">
+                                       <input type="text" id = "bc-landingpage-url-text" value="{{userPreferences.landingPageURL}}" style="width:85%"
+                                          data-ng-model="userPreferences.landingPage" class="server-setting-input-box form-element" disabled="disabled" /> 
+                                       <button type="button" id = "bc-admin-reset-landingpage" class="bc-button"
+                                          data-ng-click="resetLandingPageURL()">{{::i18n.SBPCORI0285}}</button>	
+                                    </div>
+                                 </div>
+                                 <div class="form-group">
+                                    <div class="fr">
+                                       <button type="button" id="apply-landingPage" class="bc-button" data-ng-click="updatePreferences();">{{::i18n.SBPCORI0253}}</button>
+                                    </div>
+                                 </div>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+                     <div class="bctabs-tab-content">
+                        <div class="row">
+                           <div class="col-sm-6 col-md-10 col-xs-12 well mh500">
+                              <h3 class="tac" style="color: #428BCA;">{{::i18n.SBPCORI0628}}</h3>
+                              <br/>
+                              <br/>
+                              <form  role="form form-horizontal" >
+                                 <div class="form-group" style="margin-top: 10px;">
+										<label for="name" id = "bc-ae-durl-label" class="col-sm-4 col-md-4 control-label">
+											{{::i18n.SBPCORI0629}} </label>
+										<div class="col-sm-8 col-md-4">
+										<input type="checkbox" id="analytics-CustomDashboard-Enabled" placeholder=""
+														data-ng-model="userPreferences.analyticsCustomDashboardEnabled" ng-true-value="'true'" ng-false-value="'false'" />
+										
+											<!-- <input type="text" id = "bc-ae-durl-text" placeholder="" value="{{userPreferences.AnalyticsDashbordUrl}}"
+													data-ng-model="userPreferences.AnalyticsDashbordUrl" class="server-setting-input-box"/> --> 										
+										</div></div>
+                                 <div class="form-group">
+                                    <div class="fr">
+                                       <button type="button" id="apply-analyticsPage" class="bc-button" data-ng-click="updatePreferences();">{{::i18n.SBPCORI0253}}</button>
+                                    </div>
+                                 </div>
+                              </form>
+                           </div>
+                        </div>
+                     </div>
+
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+   </body>
+</html>

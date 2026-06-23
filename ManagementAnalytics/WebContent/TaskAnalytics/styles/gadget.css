@@ -1,0 +1,108 @@
+/*
+.gadget-container-TaskAnalytics-wTa9KL .data-table-pane .tab-container{
+	padding: 20px;
+}
+
+.gadget-container-TaskAnalytics-wTa9KL .data-table-pane .tab-content{
+	padding: 20px;
+	border:1px solid #ddd;
+	border-top:none;
+}
+*/
+/* Remove "Un-accepted tasks" and "Tasks expiring today" icons from Business console */
+[id^=bc-label-mastheader][id$=email-unread] {
+display: none;
+}
+
+[id^=bc-label-mastheader][id$=inbox-unread] {
+display: none;
+}
+.gadget-container-TaskAnalytics-wTa9KL {
+	padding : 20px !important;
+}
+
+.gadget-container-TaskAnalytics-wTa9KL div.dataTables_wrapper {
+	margin-bottom: 3em;
+	
+}
+
+.gadget-container-TaskAnalytics-wTa9KL #data-tables, #data-tables-SST {
+	width: 100%;
+}
+
+.gadget-container-TaskAnalytics-wTa9KL caption {
+	font-size: 20px;
+}
+ 
+.gadget-container-TaskAnalytics-wTa9KL .column {
+  float: left;
+}
+.gadget-container-TaskAnalytics-wTa9KL .left {
+   width: 40%;
+}
+.gadget-container-TaskAnalytics-wTa9KL .middle, .right {
+  width: 30%;
+}
+
+/* Clear floats after the columns */
+.gadget-container-TaskAnalytics-wTa9KL .row:after {
+  content: "";
+  display: table;
+  clear: both;
+} 
+
+.gadget-container-TaskAnalytics-wTa9KL #taskRangeSelector {
+  background-color: #FFFFFF;
+  width: 100%;
+}
+
+.gadget-container-TaskAnalytics-wTa9KL .processSelectList {
+  background-color: #FFFFFF;
+  padding: 2px;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid;
+  border-color: #EAEAEA;
+  font-weight: bold;
+  color: #333333;
+  border-radius: 6px;
+  height: auto; 
+ }
+  
+.gadget-container-TaskAnalytics-wTa9KL .displayFormatDateBox {
+  width: auto;
+  padding: 8px 11px;
+  background-color: #eee;
+  border-radius: 4px;
+  text-align: center; 
+ }
+  
+.gadget-container-TaskAnalytics-wTa9KL .displayFormatDateBox div:first-child {
+    font-size: 20px; 
+   }
+   
+.gadget-container-TaskAnalytics-wTa9KL #dataTables-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  margin: -76px 0 0 -76px;
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+

@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+	<!--  Widget's TLM  -->
+
+	<div id="" class="lm-container" uuid="{{uuid}}"
+		type="{{config.params.type}}">
+		<!-- List Management Header -->
+		<div class="bold bc-gray-bg lm-header">
+			<div data-ng-if="config.params.type == 'tlm'">
+				<span data-ng-if="config.params.showLMHeader=='true'" class="panel-header panel-header-text">{{config.params.title}}</span>
+			</div>
+			<div data-ng-if="config.params.type == 'inbox'"
+				class="tlm-header-inbox">
+				<span data-ng-if="config.params.showLMHeader">{{config.params.typeName}}</span>
+			</div>
+			<div data-ng-if="config.params.type == 'plm'">
+				<span class="panel-header panel-header-text">{{::config.geti18n().SBPCORI0657}} {{config.params.typeId}}</span>
+			</div>
+			<div data-ng-if="config.params.type == 'clm'">
+				<span class="panel-header panel-header-text">{{config.params.title}}</span>
+			</div>
+		</div>
+
+		<!-- List Management Search Box Container -->
+		<div
+			data-ng-if="config.params.type == 'tlm' || config.params.type == 'inbox'"
+			class="row remove-horizontal-margins bc-gray-bg search-box-container-row"
+			lmsearch="lmsearch">
+			<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-paddings">
+				<div class="row search-box-row">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<div class="input-group">
+							<input type="text" id="search-text-lm-{{uuid}}"
+								class="search-text-lm" placeholder="{{::config.geti18n().SBPCORI0839}}" /> <img
+								class="search-caret lm-custom-search-dd-caret task-search-caret-bidi" uuid="{{uuid}}"
+								style="" id="lm-custom-search-dd-caret" lmsearch="lmsearch"
+								src="" alt="" /> <span class="input-group-btn lm-search-btn-group-container"
+								style="padding-top: 3px;"> 
+								<div class="hint--left inline task-search-icon-stream-holder-bidi"
+									data-hint="{{rootService.showTooltip('SEARCH')}}">
+									<span
+										class="search-icon-task-stream search-icon-basic remove-paddings">
+										<img src="" alt="" />
+									</span>
+								</div>
+							</span> <span id="lm-settings-dropdown" class="dropdown pull-right">
+
+								<span class="dropdown-toggle lm-settings-icon hint--left" data-ng-show="permissionService.globalPermissions.canViewTaskListActions"
+								data-hint="{{rootService.showTooltip('SETTINGS')}}"
+								id="lm-settings" data-container="lm-container"
+								data-ng-click="hideActionMenuIfOpen();"> <img
+									class="settings-icon" alt="settings" src="/socialBPMCommon/images/blank.gif" />
+							</span> <!-- <span class="hintleft" data-hint="{{rootService.showTooltip('EXPAND_VIEW')}}">
+									<img class="tlm-expand" src="" alt=""  data-ng-click="toggleCandybarExpanded()" data-ng-if="showExpand"></img>
+								</span> --> <!-- <div data-ng-switch="config.params.type">
+									<div data-ng-switch-when="tlm"> -->
+
+								<ul
+									class="dropdown-menu dropdown-menu-right dropdown-menu-lm pull-right"
+									role="menu" aria-labelledby="lm-settings"
+									origin="global-lm-menu">
+									<li role="presentation"><a role="menuitem" tabindex="-1"
+										taskTypeId="{{taskTypeId}}" class="lm-configure-columns cp"
+										source="{{source}}">{{::config.geti18n().SBPCORI0358}}</a></li>
+									<li role="presentation" data-ng-show="source =='TLM_INBOX'">
+										<a role="menuitem" tabindex="-1" class="schedule-delegation-columns cp" 
+										data-ng-click="partialsLoaderService.launchScheduleDelegationModalInstance(taskTypeId, source)">{{::config.geti18n().SBPCORI1113}}</a></li>
+									<li role="presentation" class="divider cp"></li>
+									<li role="presentation" class="dropdown-header cp">{{::config.geti18n().SBPCORI0359}}</li>
+									<li role="presentation" data-ng-if="taskTypePermissions.resume" data-ng-show="config.params.typeName!='My Inbox'">
+										<a role="menuitem" tabindex="-1" class="resume cp">{{::config.geti18n().SBPCORI0360}}</a>
+									</li>
+									<li role="presentation" data-ng-if="taskTypePermissions.suspend" data-ng-show="config.params.typeName!='My Inbox'">
+										<a role="menuitem" tabindex="-1" class="suspend cp">{{::config.geti18n().SBPCORI0361}}</a>
+									</li>
+									<li role="presentation" data-ng-if="taskTypePermissions.assign"><a role="menuitem" tabindex="-1"
+										class="assignTo cp" data-ng-show="config.params.typeName!='My Inbox'">{{::config.geti18n().SBPCORI0328}}</a></li>
+									<li role="presentation" data-ng-if="taskTypePermissions.accept"><a role="menuitem" tabindex="-1"
+										class="acceptFor cp" data-ng-show="config.params.typeName!='My Inbox'">{{::config.geti18n().SBPCORI0363}}
+											</a></li>
+									<li role="presentation"><a role="menuitem" tabindex="-1"
+										data-ng-if="hasAdminRole === true || hasAdminRole === 'true'"
+										class="resubmitTask cp" data-ng-show="config.params.typeName!='My Inbox'">{{::config.geti18n().SBPCORI0364}}</a>
+									</li>
+									<li class="{{globalSettingsStyle}} dropdown-submenu"
+										data-ng-show="config.params.typeName!='My Inbox'"><a tabindex="-1"
+										class="setStatus cp">{{::config.geti18n().SBPCORI0365}}</a>
+										<ul class="dropdown-menu">
+											<li><a tabindex="-1" class="setStatusActive cp">{{::config.geti18n().SBPCORI0366}}</a></li>
+											<li><a tabindex="-1" class="setStatusCancelled cp">{{::config.geti18n().SBPCORI0367}}</a></li>
+											<li><a tabindex="-1" class="setStatusCompleted cp">{{::config.geti18n().SBPCORI0368}}</a></li>
+											<li><a tabindex="-1" class="setStatusError cp">{{::config.geti18n().SBPCORI0369}}</a></li>
+											<li><a tabindex="-1" class="setStatusExpired cp">{{::config.geti18n().SBPCORI0370}}</a></li>
+											<li><a tabindex="-1" class="setStatusSuspended cp">{{::config.geti18n().SBPCORI0371}}</a></li>
+										</ul></li>
+									<li role="presentation" data-ng-if="taskTypePermissions.delete" data-ng-show="config.params.typeName!='My Inbox'">
+										<a role="menuitem" tabindex="-1" class="deleteTask cp">{{::config.geti18n().SBPCORI0372}}</a>
+									</li>
+									<li role="presentation" data-ng-if="taskTypePermissions.delegate"><a role="menuitem" tabindex="-1"
+										class="delegateTask cp" >{{::config.geti18n().SBPCORI0373}}</a></li>
+									<li role="presentation"><a role="menuitem" tabindex="-1"
+										class="removeDelegatedTask cp">{{::config.geti18n().SBPCORI0374}}</a></li>
+									<li role="presentation" class="divider cp"
+										data-ng-show="config.params.typeName!='My Inbox'"></li>
+
+									<li role="presentation" data-ng-if="taskTypePermissions.createcollaboration" data-ng-show="config.params.typeName!='My Inbox'">
+										<a role="menuitem" tabindex="-1" class="child-task-create cp"
+										source="{{source}}">{{::config.geti18n().SBPCORI0375}}</a>
+									</li>
+									<li role="presentation" data-ng-hide="!canCreateGroupTask"
+										data-ng-show="config.params.typeName!='My Inbox'"><a role="menuitem"
+										tabindex="-1" class="group-task-create cp" source="{{source}}"
+										uuid="{{uuid}}">{{::config.geti18n().SBPCORI0315}}</a></li>
+								</ul>
+							</span>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<!-- Search Box container Ends -->
+
+
+		<!-- TLM Search Container -->
+		<div data-ng-if="config.params.type == 'tlm' || config.params.type == 'inbox'">
+			<ui:include src="TLMSearch.xhtml" />
+
+			<!-- TLM Search Filter container for Keylinks -->
+			<ui:include src='TLMSearchFilter.xhtml' />
+		</div>
+
+		<div data-ng-if="config.params.type == 'plm'">
+			<ui:include src="PLMSearch.xhtml" />
+		</div>
+		
+		<div data-ng-if="config.params.type == 'clm'">
+			<ui:include src="CLMSearch.xhtml" />
+		</div>
+		<!-- list management Table -->
+
+		<div class="row remove-horizontal-margins bc-white-bg">
+			<div widgettreetable="widgettreetable" type="{{config.params.type}}"
+				style="width: 100%; min-height: 320px"></div>
+		</div>
+
+		<!-- Loader Icon -->
+		<div class="row remove-horizontal-margins hide">
+			<div class="tlm-loader-container-{{source}}" style="height: 0px">
+				<img src="/socialBPM/images/common/ajax-loader-tlm.gif"
+					class="tlm-loader-img" />
+			</div>
+		</div>
+
+		<div class="row remove-margins tlm-pagination{{sourceClass}}"
+			data-ng-show="config.params.pagination"
+			data-ng-style="{'width':styles.expandedModelWidth}">
+			<div id="pp" class="pagination-element bc-modal-pagination-panel">
+				<div style="clear: both;"></div>
+			</div>
+		</div>
+
+	</div>
+
+</body>
+</html>

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>peoplePicker</gadgetName>
+  <gadgetTitle>People Picker</gadgetTitle>
+  <gadgetSettingsTitle>People Picker Settings</gadgetSettingsTitle>
+  <gadgetDescription>Select users or groups or roles from the configured directories</gadgetDescription>
+  <gadgetID>75E0C2F4_9CFC_1034_AAEB_1</gadgetID>
+  <gadgetModules>
+    <module>peoplePicker_75E0C2F4_9CFC_1034_AAEB_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/peoplePicker/scripts/config.js</script><script>/gadgets/peoplePicker/scripts/controller.js</script><script>/gadgets/peoplePicker/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/peoplePicker/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/peoplePicker/images/peoplepicker-preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Common</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/peoplePicker</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish><event><name>PEOPLE_PICKER_SEARCH</name><payLoad></payLoad></event></publish>
+      <subscribe><event>PEOPLE_PICKER_SEARCH</event></subscribe>
+    </events>
+    
+    <configParams type="dependencies"/>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/peoplePicker</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_common</value>
+      </configParam>
+      <configParam>
+        <key>frameLess</key>
+        <value>true</value>
+      </configParam>
+    </configParams>
+  <parameter><name>pageSize</name><value>10</value></parameter><parameter><name>multiselect</name><value>true</value></parameter></parameters>
+</gadgetDefinition>

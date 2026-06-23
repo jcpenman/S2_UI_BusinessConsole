@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+<div class="stream-content" data-ng-repeat="j in streamData">
+	<!-- Each Task Comment -->
+	<div class="comment" ng-init="showActions=false;"
+		ng-mouseenter="showActions=true"
+		ng-mouseleave="showActions=false">
+		<div class="comment-image comment-head-img" id="comment_image"
+			ng-click="">
+			<div data-ng-init="getUserProfilePicURL(j.userID)">
+				<img height="40" width="40"
+					data-ng-src="{{goToImage(j.userID)}}" />
+			</div>
+		</div>
+
+		<div class="comment-content">
+			<div class="comment-header">
+				<div class="comment_name_text comment-head-img" ng-click="" style="margin-left:6px;">
+					<div class=" media-heading ellipsis-text" title="{{j.userDisplayName}}" >{{j.userDisplayName}}</div>
+				</div>
+				<div class="comment-right-action" id="comment_right_action"
+					data-ng-show="showActions">
+					<div class="comment-reply-action action_style  hint--left" data-hint="{{showTooltip('REPLY')}}" 
+						data-ng-click="goToReply(streamData.id)">
+						<img class="comment_reply"  src="/socialBPMCommon/images/blank.gif"  
+							alt="Reply" />
+					</div>
+					<div class="comment-message-action action_style  hint--left" data-hint="{{showTooltip('SEND_MAIL')}}" >
+						<img ng-click="partialsLoaderService.loadEmailDialog(j.userID,streamData.id,streamData.typeName)"
+							class="comment_message"  src="/socialBPMCommon/images/blank.gif"   
+							alt="Message" />
+					</div>
+					<div class="comment-delete-action action_style  hint--left" data-hint="{{showTooltip('DELETE_COMMENT')}}" 
+						data-ng-click="deleteComment(j, $parent.$parent.$index, $index)">
+						<img class="comment_delete" alt="Del"  src="/socialBPMCommon/images/blank.gif"   />
+					</div>
+				</div>
+			</div>
+			<div class="comment_textMessages">
+				<p ng-bind-html='j.displayText' />
+				<div data-ng-repeat="attachment in j.attachments">
+					<a download="download" class="pull-middle-vertical" title="{{attachment.fileName}}" href="{{gadgetService.sharedService.getTEName()}}{{attachment.downloadLink}}" style="text-decoration:none;">{{attachment.fileName}}</a>
+				</div>
+				<div>
+					<abbr class="stream_msg_date timeago" timeago="timeago" tstamp='{{j.timestamp}}' title='{{j.timestamp}}'>{{j.timestamp}}</abbr>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+										
+										
+ </body>
+ </html>

@@ -1,0 +1,92 @@
+		
+<div id="taskInstanceCustomizationModal" data-ng-controller="TaskInstanceCustomizationController" bccustomization="bccustomization">
+   	<div class="modal-content bc-taskdetails-modal instanceDeatilsDarkBorder" >
+     	<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+     				{{::sharedService.i18n.SBPCORI0286}}
+			<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="partialsLoaderService.closeTaskInstanceCustomizationModal()" id="bc-task-instance-customization-close-btn"/>
+		</div>
+	    
+	    <div class="modal-body remove-horizontal-padding">				       
+	        <div style="height:100%">
+			        <div class="row">
+						<div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+		                     <div class="bctabs-tab-content" data-ng-init="loadTaskTypesData()">
+		                        <div class="row">
+		                           <div class="col-sm-6 col-md-12 col-xs-12 well ql-customize-container">
+		                              <div id="ql-customize-inner-container" class="col-sm-12 col-md-12 col-xs-12 ql-customize-container remove-paddings">
+		                                 <h5 class ="padding-left-bottom-5">{{::sharedService.i18n.SBPCORI0597}}</h5>
+		                                 <form  role="form form-horizontal" >
+		                                    <div class="form-group">
+		                                       <table class="group-task-table responsive-tables ql-customization-table" id="existingTemplateEntriesTable" style="width: 100%;">
+		                                          <thead>
+		                                             <tr>
+		                                                <th class="ql-customize-columns" style="background-color : #D9D9D9;">
+		                                                   <p class="ql-customize-headers">{{::sharedService.i18n.SBPCORI0287}}</p>
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3;">
+		                                                   <input type="checkbox" style="margin-left : 10px" id="bc-ql-custom-col1" data-ng-checked="qlProcessTasksColumns.selectedColumns.col1 == 'enabled'"/>{{::sharedService.i18n.SBPCORI0288}}	
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3;">
+		                                                   <input type="checkbox" style="margin-left : 10px" id="bc-ql-custom-col2" data-ng-checked="qlProcessTasksColumns.selectedColumns.col2 == 'enabled'"/>{{::sharedService.i18n.SBPCORI0289}}
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3">
+		                                                   <input type="checkbox" style="margin-left : 10px" id="bc-ql-custom-col3" data-ng-checked="qlProcessTasksColumns.selectedColumns.col3 == 'enabled'"/>{{::sharedService.i18n.SBPCORI0290}}	
+		                                                </th>
+		                                                <th class="ql-customize-columns" style="background-color : #E3E3E3">
+		                                                   <p class="ql-customize-headers">{{::sharedService.i18n.SBPCORI0291}}</p>
+		                                                </th>
+		                                             </tr>
+		                                          </thead>
+		                                          <tbody class="bc-repeat-container">
+		                                             <tr class="bc-repeat-row">
+		                                                <td height="54px">
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelection gt-inputbox-hw">
+		                                                      <option value="{{taskType.taskTypeId}}" data-ng-repeat="taskType in QuickLinksTaskTypesData" on-finish-render="QuickLinksTaskTypeLoaded">
+		                                                         {{taskType.taskTypeName}}
+		                                                      </option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelectionCol1 gt-inputbox-hw">
+		                                                      <option></option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelectionCol2 gt-inputbox-hw">
+		                                                      <option></option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <!-- <img class="ql-customize-task-state" class="bc-img-task-status-active" src="" alt=""  data-ng-class="qlProcessTasksColumns.selectedColumns.col3 == 'enabled' ? 'ql-customize-task-state-opacity' : ''"></img> -->
+		                                                   <select class="bc-gt-taskType gt-inputbox taskTypeSelectionCol3 gt-inputbox-hw">
+		                                                      <option></option>
+		                                                   </select>
+		                                                </td>
+		                                                <td height="54px">
+		                                                   <div style="white-space:nowrap;">
+		                                                      <button type="button" class="bc-button bc-button-plus" ><i class="fa fa-plus"></i></button>
+		                                                      <button type="button" class="bc-button bc-button-minus"><i class="fa fa-minus"></i></button>
+		                                                   </div>
+		                                                </td>
+		                                             </tr>
+		                                          </tbody>
+		                                       </table>
+		                                    </div>
+		                                 </form>
+		                              </div>
+		                           </div>
+		                        </div>
+		                     </div>
+						</div>
+					</div>
+	        
+	        </div>
+	    </div>
+	    
+	    <div class="modal-footer bc-gray-bg">
+			<button type="button" class="bc-button bc-button-link ng-scope" id="reset-ql-columns-customization">{{::sharedService.i18n.SBPCORI0254}}</button>
+			<button type="button" class="bc-button bc-button-link ng-scope" id="close-ql-columns-customization" data-ng-click="partialsLoaderService.closeTaskInstanceCustomizationModal()">{{::sharedService.i18n.SBPCORI0110}}</button>
+			<button type="button" id="apply-ql-column-customization" class="bc-button apply-ql-column-customization" data-dismiss="modal">{{::sharedService.i18n.SBPCORI0253}}</button>
+		</div>
+  	 </div>
+</div>

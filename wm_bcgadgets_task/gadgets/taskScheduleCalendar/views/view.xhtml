@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+   xmlns:f="http://java.sun.com/jsf/core"
+   xmlns:ui="http://java.sun.com/jsf/facelets">
+   <head>
+      <meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+      <title>Scheduled Calendar</title>
+   </head>
+   <body>
+   
+   <div data-ng-init="uuid=utilService.generateUUID();">
+      <div class="calendar-tasks-container">
+         <div class="row container stream_content column task-schedule-calendar-container remove-margins" style="min-height: 100px; width: 100% !important; overflow: hidden;">
+            <!-- <h3 style="margin-left: 12px">My Calendar</h3>
+               <span class="cp">My calendar</span> -->
+            <div class="panel-header  ng-scope scheduled-task-header">
+               <div class="row remove-margins">
+                  <div class="panel-header-text col-md-10 remove-paddings">{{::config.geti18n().SBPCORI0610}}</div>
+                  <!-- <div class="btn-group col-md-6">
+                     <button class="bc-button" ng-click="changeView('agendaWeek', 'myCalendar1')">Week</button>
+                     <button class="bc-button" ng-click="changeView('month', 'myCalendar1')">Month</button>
+                     </div>  -->
+                  <div class="inline hint--left col-md-1 remove-paddings fr" data-hint="{{rootService.showTooltip('REFRESH')}}">
+                     <img class="refresh-icon pull-right" src="" alt=""  data-ng-click="refreshTaskData()"></img>
+                  </div>
+                  <div class="inline hint--left col-md-1 remove-paddings fr" data-hint="{{rootService.showTooltip('SETTINGS')}}">
+                     <img class="chart-settings-icon pull-right calendar-settings-icon" data-ng-click="launchCalendarSettingsDialog();" src="" alt=""> </img>
+                  </div>
+               </div>
+               <div class="row">
+                  <div class="col-md-12 scheduled-task-date-today">
+                  	<label>{{getFormattedDate(date)}}</label>
+                  	<div class="fr"><i class="fa fa-calendar-plus-o scheduled-task-cal-icon"></i></div>
+                  </div>
+               </div>
+               <div class="row row-separator"></div>
+            </div>
+            <!-- <h4 class="panel-header-text" style="margin-left: 12px">My Calendar</h4> -->
+            <div class="hide calandar-task-loader-holder" >
+				<img src="/socialBPM/images/common/ajax-loader.gif" class="calendar-loader-img" style="display:block !important"> </img>
+			</div>
+            <section id="directives-calendar" style="padding-top: 0px;">
+               <div class="calendar" id="calendar" ng-model="eventSources"
+                  calendar="{{schedulerCalendar}}" ui-calendar="uiConfig.calendar"
+                  style="min-height: 100px; overflow: hidden; background-color: white; margin-left: 12px;margin-bottom: 10px;border-radius:2px"></div>
+            </section>
+            <div class="row scheduled-task-legend">
+            	<div class="col-md-10">
+            		<div class="scheduled-task-indicator"></div><label>{{::config.geti18n().SBPCORI0595}}</label>
+            	</div>
+            </div><div class="row scheduled-task-legend">
+            	<div class="col-md-10">
+            		<div class="today-indicator"></div><label>{{::config.geti18n().SBPCORI0596}}</label>
+            	</div>
+            </div>
+         </div>
+         <div id="popoverTasks" class="content-calendar ng-hide">
+            <table class="group-task-table responsive-tables"
+               id="newCalendarTemplate" style="width: 100%">
+               <thead>
+                  <tr>
+                     <!-- <th width="50"></th> -->
+                     <th data-ng-if="sharedService.getUserPreferenceByName(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASKTYPE_DEFAULT_ID')) == sharedService.getConstantValue('TASK_ID_DISPLAY_CONSTANT','TASK_NAME')">{{::i18n.SBPCORI0196}}</th>
+                     <th data-ng-if="sharedService.getUserPreferenceByName(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASKTYPE_DEFAULT_ID')) == sharedService.getConstantValue('TASK_ID_DISPLAY_CONSTANT','TASK_ID')">{{::i18n.SBPCORI0195}}</th>
+                     <th data-ng-if="sharedService.getUserPreferenceByName(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASKTYPE_DEFAULT_ID')) == sharedService.getConstantValue('TASK_ID_DISPLAY_CONSTANT','CUSTOM_ID')">{{::i18n.SBPCORI0194}}</th>
+                     <th>{{::config.geti18n().SBPCORI0132}}</th>
+                     <th>{{::config.geti18n().SBPCORI0005}}</th>
+                     <th>{{::config.geti18n().SBPCORI0757}}</th>
+                  </tr>
+               </thead>
+               <tbody>
+                  <tr class="bc-gt-taskInfo-tr" ng-repeat="item in captureEvents">
+                     <td data-title="Task Type Id" class="todoTaskTypeHolder">
+                     	<!--  <a
+                        href="#/taskDetail/{{item.id}}/{{item.taskAppName}}/{{item.taskTypeName}}/?tab=1&amp;showChildTasks=false"
+                        class="launch-details">{{item.id}}</a>
+                        -->
+                        <a data-ng-click="launchTaskDetailsModal('{{item.id}}','{{item.taskTypeId}}');" class="cp">{{item.id}}</a>
+                        </td>
+                    <!--  <td data-title="Name"><label class="bc-gt-name gt-inputbox"
+                        value="{{item.title}}" style="font-weight: normal;">{{item.title}}</label>
+                     </td> -->
+                     <td data-title="taskTypeName"><label
+                        class="bc-gt-name gt-inputbox" value="{{item.taskTypeName}}"
+                        style="font-weight: normal;">{{item.taskTypeName}}</label></td>
+                     <td data-title="status"><span><img
+                        class="{{item.statusIcon}}" src="" alt=""  style="padding-left: 5px;" /></span></td>
+                     <td data-title="Send Outlook Reminder">
+                     	<span>
+                     		<button class="bc-button send-reminder-btn hint--left" id="send-outlook-invite" data-ng-click="sharedService.sendOutlookReminder($event)" data-hint="{{rootService.showTooltip('SENDTASK_REMINDER')}}" data-item="{{item.id}}">{{::config.geti18n().SBPCORI0758}}</button>
+                     	</span>
+                     </td>
+                  </tr>
+               </tbody>
+            </table>
+         </div>
+         
+                  <!-- Settings Dialog Starts-->
+         
+        	<div class="modal" id="calendarSettings" tabindex="-1" role="dialog" aria-labelledby="calendar-settings" aria-hidden="true" bccalendar="bccalendar">
+		  		<div class="modal-dialog">
+				    <div class="modal-content">
+					      <div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+					        <img class="close-icon pull-right bc-img-close-icon-std-14px" id = "bc-calendar-settings-modal-close" src="" alt=""  data-dismiss="modal"/>
+					        	{{::config.geti18n().SBPCORI0759}}
+					      </div>
+					       
+					       <div class="modal-body">
+					       		<div class="calendar-search-container">
+									<form class="form-horizontal custom-search-block border-bottom">
+										<div class="control-group">
+											<label for="taskTypeList" class="control-label">{{::config.geti18n().SBPCORI0766}}</label>
+											<div class="controls">
+												<div class="row remove-margins calendar-taktype-list-container">
+													<div class="col-md-10 remove-paddings">
+														<select name="taskTypeList" class="full-width taskTypeList" id="taskTypeList">
+													    	<option value="">{{::config.geti18n().SBPCORI0765}}</option>
+													      	<option ng-repeat="taskType in taskTypeCandybarsList" on-finish-render="TaskTypeCandybarsListLoaded" tasktypename="{{taskType.name}}" value="{{taskType.candybarType.taskTypeID}}">{{taskType.name}} ({{taskType.candybarType.taskAppName}})</option>
+													    </select>
+													</div>
+													
+													<div class="col-sm-2 col-md-2 col-xs-12 remove-paddings pull-left-10">
+														<img class="bc-saved-search-plus-icon"  src="" alt="" id=""></img>
+														<img class="bc-saved-search-minus-icon"  src="" alt=""  id="" ></img>
+													</div>
+												</div>
+											    
+											</div>
+										</div>
+										
+										<div class="control-group disabled">
+											<label for="taskTypeList" class="control-label">{{::config.geti18n().SBPCORI0750}}</label>
+											<div class="controls">
+												<div class="row remove-margins savedSearchListHolder">
+													<div class="col-md-10 remove-paddings">
+													    <select name="saved" class="full-width savedSearchListPerTaskType" id="savedSearchList" disabled="disabled">
+													    </select>
+													</div>
+												</div>	
+											</div>
+										</div>
+										
+										<div class="control-group disabled">
+											<label for="taskTypeList" class="control-label">{{::config.geti18n().SBPCORI0764}}</label>
+											<div class="controls">
+											    <div data-ng-include="rootService.getIncludeFile('calender-filter-fields')" disabled="disabled"></div>
+											</div>
+										</div>
+										
+										<div class="control-group">
+											<div class="controls">
+												<span> 
+													<input type="checkbox" id="showOnlyMyTask" value="showOnlyMyTask" checked="checked"></input>
+												</span> 
+												<label class="control-label hint--top" id="showOnlyMyTask" style="vertical-align:sub">{{::config.geti18n().SBPCORI0736}}</label>	
+											</div>
+										</div>
+								 	</form>		
+								</div> 
+							</div>
+					      <div class="modal-footer bc-gray-bg">
+					        <button type="submit" class="bc-button" id="calendarSettingsSubmit">{{::config.geti18n().SBPCORI0440}}</button>
+					        <button type="button" class="bc-button bc-button-link" data-dismiss="modal" id = "calendarSettingsCancel" >{{::config.geti18n().SBPCORI0205}}</button>
+					      </div>
+	
+				    </div>
+			  </div>
+		</div>
+         
+      </div>
+  </div>	
+   </body>
+</html>

@@ -1,0 +1,388 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Business Console</title>
+</head>
+<body>
+	<div class="row tab-content tab-content-profile">
+		<div class="modal" id="uploadProfilePic" tabindex="-1"
+			role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+						<img class="close-icon pull-right bc-img-close-icon-std-14px" id = "bc-close-button" src="" alt=""  data-dismiss="modal"/>
+						{{::i18n.SBPCORI0203}}
+					</div>
+					<div class="modal-body">
+						<form class="form-horizontal">
+							<div class="control-group">
+								<div class="controls">
+									<input type="file" id="pic" value="Select an image"
+										data-ng-file-select="onFileSelect($files)" image="image2"
+										resize-max-height="40" resize-max-width="40"
+										resize-quality="0.7"  data-ng-src="{{imageDataURL}}" accept="image/*" />
+								</div>
+							</div>
+						</form>
+					</div>
+					<div class="modal-footer bc-gray-bg">
+						<button type="submit" class="bc-button" data-dismiss="modal"
+							id="setProfilePicSubmit"
+							data-ng-click="updateProfilePic(currentUser)">{{::i18n.SBPCORI0204}}
+						</button>
+						<button type="button" class="bc-button bc-button-link" id = "bc-Close-button" data-dismiss="modal">{{::i18n.SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="row">
+			<div class="col-sm-8">
+				<div class="panel panel-default">
+					<div class="panel-heading cp">
+						<div class="row">
+							<div class="col-md-3 col-sm-3 col-xs-3">
+								<div class="row remove-margins">
+									<div class="col-md-11 col-sm-11 col-xs-11 remove-paddings">
+										<div id="profile-edit" class="profile-menu"
+											data-target="#uploadProfilePic" data-ng-init="getUserProfilePicURL(currentUser)">
+											<img height="50" width="50" id="profileTabProfilePic" data-ng-model="userProfile.profilePic"
+												data-ng-src="{{profilePicMap[currentUser]}}?{{currentTimeMills}}" />
+										<div class="profile-edit-pic-holder"
+											data-ng-include="'/socialBPMCommon/pages/tabs/EditProfilePicture.xhtml?t=#{IndexView.currentBuildNumber}'">
+										</div>		
+										</div>
+									</div>
+									
+								</div>			
+							</div>
+							<div class="col-md-9 col-sm-9 col-xs-9" data-toggle="collapse"
+								data-target="#acr-profile">
+								
+								<div class="row">
+									<label for="profile-username" id = "bc-cu-user-label" class="col-sm-12 col-md-12 col-xs-12 bc-label profile-header">{{::i18n.SBPCORI0206}} {{userProfile.firstName}} {{userProfile.lastName}}</label>
+								</div>
+								
+								<div class="row">
+									<label for="profile-email" id = "bc-cu-email-label" class="col-sm-12 col-md-12 col-xs-12 bc-label">{{::i18n.SBPCORI0207}} <u class="cp icon-clor-blue">{{userProfile.email}}</u></label>
+								</div>
+								
+								<div class="row">
+									<label for="profile-phonenumber" id = "bc-cu-phonenumber-label" class="col-sm-12 col-md-12 col-xs-12 bc-label">{{::i18n.SBPCORI0208}} {{getAlignedPhoneNumber(userProfile.phone1AreaCode, userProfile.phone1Number)}} </label>
+								</div>	
+							</div>
+							
+						</div>
+					</div>
+
+					<div id="acr-profile" class="panel-collapse collapse in">
+						<div class="panel-body">
+							<div class="col-sm-12 col-md-12 col-xs-12">
+								<div class="stream_content" id="loader-container">
+									<img src="/socialBPM/images/common/ajax-loader.gif"
+										class="loader-img" style="display: none" />
+									<form class="form-horizontal" role="form">
+
+										<div class="form-group">
+											<label id = "bc-cu-userid-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0209}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder" >
+												<label id = "bc-currentuser-label" class="bc-label">{{userProfile.userID}}</label>
+											</div>
+										</div>
+
+
+										<div class="form-group">
+											<label id = "bc-cu-firstName-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0210}}
+											</label>
+											<div class="col-md-4 " id = "bc-firstName-text">
+											<input type="text" placeholder="{{::i18n.SBPCORI0935}}" ng-readonly="userProfile.isLdapUser==='true'" 
+													data-ng-model="userProfile.firstName" size="50%" bc-validate="text" > </input>
+											</div>
+										</div>
+										<div class="form-group">
+											<label id = "bc-cu-middleName-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0211}}
+											</label>
+											<div class="col-md-4 " id = "bc-middleName-text">
+												<input type="text" placeholder="{{::i18n.SBPCORI0936}}" 
+													data-ng-model="userProfile.middleName" size="50%" bc-validate="text"> </input>
+											</div>
+										</div>
+										<div class="form-group">
+											<label id = "bc-cu-lastName-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0212}}
+											</label>
+											<div class="col-md-4 " id = "bc-lastName-text">
+												<input type="text" placeholder="{{::i18n.SBPCORI0937}}" ng-readonly="userProfile.isLdapUser==='true'" 
+													data-ng-model="userProfile.lastName" size="50%" bc-validate="text"> </input>
+											</div>
+										</div>
+										
+										<div class="form-group">
+											<label id = "bc-cu-email-add-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0213}}
+												</label>
+											<div class="col-md-4 " id = "bc-email-text">
+												<input type="text" placeholder="{{::i18n.SBPCORI0938}}" ng-readonly="userProfile.isLdapUser==='true'" 
+													data-ng-model="userProfile.email" size="50%" bc-validate="email" > </input>
+											</div>
+										</div>
+										
+										<div class="form-group">
+											<label for="title" id = "bc-cu-title-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0214}}
+											</label>
+											<div class="col-sm-8 col-md-8">
+												<div class="btn-group" id = "bc-title-dropdown">
+													<select data-ng-model="userProfile.title">
+														<option data-ng-selected="{{titles.value == title.title}}"
+															data-ng-repeat="title in titles" value="{{title.value}}">{{title.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="nameSuffix"
+												id = "bc-cu-nameSuffix-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0215}}
+											</label>
+											<div class="col-sm-8 col-md-8">
+												<div class="btn-group" id = "bc-nameSuffix-dropdown">
+													<select data-ng-model="userProfile.nameSuffix">
+														<option
+															data-ng-selected="{{nameSuffixes.value == nameSuffix.suffix}}"
+															data-ng-repeat="suffix in nameSuffixes"
+															value="{{suffix.value}}">{{suffix.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="lang" id = "bc-cu-locale-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0216}}
+											</label>
+											<div class="col-sm-8 col-md-8">
+												<div class="btn-group" id = "bc-locale-dropdown">
+													<select data-ng-model="userProfile.locale">
+														<option data-ng-selected="{{lKey == locale.locale}}"
+															data-ng-repeat="(lKey,lValue) in locales" value="{{lKey}}">{{lValue}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="address1" id ="bc-cu-address-label1" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0217}}
+											</label>
+											<div class="col-md-4">
+												<input id="address1" type="text"
+													data-ng-model="userProfile.address1" size="50%" />
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="address2" id = "bc-cu-address2-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0218}}
+											</label>
+											<div class="col-md-4">
+												<input id="address2" type="text"
+													data-ng-model="userProfile.address2" size="50%" />
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="customAddress"
+												id = "bc-cu-customAddress-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0219}}
+											</label>
+											<div class="col-md-4">
+												<input id="customAddress" type="text"
+													data-ng-model="userProfile.customAddress" size="50%" />
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="city" id = "bc-cu-city-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0220}}
+											 </label>
+											<div class="col-md-4 " id="bc-city-text">
+												<input id="city" type="text" data-ng-model="userProfile.city" placeholder="{{::i18n.SBPCORI0220}}" bc-validate="text"/>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="province" id = "bc-cu-province-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0221}}
+											</label>
+											<div class="col-md-4">
+												<input id="province" type="text" data-ng-model="userProfile.province" placeholder="{{::i18n.SBPCORI0221}}" />
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="territory"
+												id = "bc-cu-PostalCode-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0222}}
+											</label>
+											<div class="col-md-4 " id="bc-postalcode-text">
+												<input id="bc-PostalCode" type="text" data-ng-model="userProfile.postalCode"  placeholder="{{::i18n.SBPCORI0939}}" bc-validate="numeric" />
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="regionid" id = "bc-cu-regionid-dropdown-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0223}}
+											</label>
+											<div class="col-md-4">
+												<div class="btn-group" id = "bc-regionid-dropdown">
+													<select data-ng-model="userProfile.regionId">
+														<option data-ng-selected="{{regions.value == regionId.region}}"
+															data-ng-repeat="region in regions" value="{{region.value}}">{{region.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1AreaCode"
+												id = "bc-cu-phone1AreaCode-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0224}}</label>
+											<div class="col-md-4 " id="bc-phone1areacode-text">
+												<input id="phone1AreaCode" type="text"
+													data-ng-model="userProfile.phone1AreaCode" size="50%" bc-validate="numeric"/>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1Number"
+												id = "bc-cu-phone1Number-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0225}}
+											</label>
+											<div class="col-md-4 " id="bc-phone1number-text">
+												<input id="phone1Number" type="text"
+													data-ng-model="userProfile.phone1Number" size="50%" bc-validate="numeric"/>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1Extension"
+												id = "bc-cu-phone1Extension-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0226}}
+											</label>
+											<div class="col-md-4 " id="bc-phone1extension-text">
+												<input id="phone1Extension" type="text"
+													data-ng-model="userProfile.phone1Extension" size="50%" bc-validate="numeric"/>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1CountryCode"
+												id = "bc-cu-phone1CountryCode-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0227}}
+											</label>
+											<div class="col-md-4 " id="bc-phone1countrycode-text">
+												<input id="phone1CountryCode" type="text"
+													data-ng-model="userProfile.phone1CountryCode" size="50%" bc-validate="numeric"/>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id = "bc-cu-dateFormats-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0228}}
+											 </label>
+											<div class="col-md-4">
+												<div class="btn-group" id="bc-dateFormats-value">
+													<select data-ng-model="userProfile.defaultDateFormat">
+														<option
+															data-ng-selected="{{dateFormats.value == defaultDateFormat.df}}"
+															data-ng-repeat="df in dateFormats" value="{{df.value}}">{{df.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id = "bc-cu-timeFormats-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0229}}
+												</label>
+											<div class="col-md-4">
+												<div class="btn-group" id="bc-timeFormats-value">
+													<select data-ng-model="userProfile.defaultTimeFormat">
+														<option
+															data-ng-selected="{{timeFormats.value == defaultTimeFormat.tf}}"
+															data-ng-repeat="tf in timeFormats" value="{{tf.value}}">{{tf.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id = "bc-cu-timeZones-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0230}}
+											</label>
+											<div class="col-md-4">
+												<div class="btn-group" id="bc-timeZones-value">
+													<select data-ng-model="userProfile.defaultTimeZone">
+														<option
+															data-ng-selected="{{timeZones.value == defaultTimeZone.tz}}"
+															data-ng-repeat="tz in timeZones" value="{{tz.value}}">{{tz.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id = "bc-cu-numberFormats-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0231}}
+											</label>
+											<div class="col-md-4">
+												<div class="btn-group" id="bc-numberFormats-value">
+													<select data-ng-model="userProfile.defaultNumberFormat">
+														<option
+															data-data-ng-selected="{{numberFormats.value == defaultNumberFormat.nf}}"
+															data-ng-repeat="nf in numberFormats" value="{{nf.value}}">{{nf.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id = "bc-cu-currencyFormats-label" class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0232}}
+											</label>
+											<div class="col-md-4">
+												<div class="btn-group" id="bc-currencyFormats-value">
+													<select data-ng-model="userProfile.defaultCurrencyFormat">
+														<option
+															data-ng-selected="{{currencyFormats.value == defaultCurrencyFormat.cf}}"
+															data-ng-repeat="cf in currencyFormats"
+															value="{{cf.value}}">{{cf.displayName}}</option>
+													</select>
+												</div>
+											</div>
+										</div>
+										<div class="row" >
+											<div class="col-md-12 col-sm-12 col-12">
+												<button type="button" id = "bc-Save-button" class="bc-button"
+													saveCallback="updateUserProfile(userProfile, currentUser);" style="float:right;" bc-validate="save">{{::i18n.SBPCORI0201}}</button>
+											</div>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-4">
+				<div class="well no-border no-bgcolor" style="margin-bottom:45px;">
+					<button class="bc-button bc-button-back" data-ng-click="sharedService.routeToPreviousPage()">{{::i18n.SBPCORI1056}}</button>
+				</div>
+				<div class="panel panel-default">
+					<div class="panel-heading cp"
+						data-target="#acr-groups" data-toggle="collapse">
+						<h4 id = "bc-cu-panel-title-groups" class="panel-title">{{::i18n.SBPCORI0233}}</h4>
+					</div>
+
+					<div id="acr-groups" class="panel-collapse collapse in">
+						<div class="panel-body">
+							<label data-ng-show="isGroupsAvailable"> {{::i18n.SBPCORI0234}} </label>
+							<div class="col-sm-12 col-md-12 col-xs-12" data-ng-repeat="group in groups">
+								<ul>
+									<li>{{group}}</li>
+								</ul>
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+				<div class="panel panel-default">
+					<div class="panel-heading cp"
+						data-target="#acr-members" data-toggle="collapse">
+						<h4 id = "bc-cu-panel-title-roles" class="panel-title">{{::i18n.SBPCORI0235}}</h4>
+					</div>
+
+					<div id="acr-members" class="panel-collapse collapse in">
+						<div class="panel-body">
+							<label data-ng-show="isRolesAvailable"> {{::i18n.SBPCORI0236}} </label>
+							<div class="col-sm-12 col-md-12 col-xs-12"  data-ng-repeat="role in roles">
+								<ul>
+									<li >{{role}}</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

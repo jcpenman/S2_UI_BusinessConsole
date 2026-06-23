@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Task Comments</title>
+</head>
+<body>
+	<div class="panel panel-default row remove-margins" data-ng-init="uuid=rootService.generateUUID()">
+		<div class="panel-heading cp" data-target="#acr-comments-{{uuid}}" data-toggle="collapse">
+			<div class="row remove-margins">
+				<div class="col-sm-9 col-md-9 col-xs-9 remove-paddings panel-heading cp">
+					<h4 class="panel-title">{{::config.geti18n().SBPCORI0667}} {{config.params.taskId}} </h4>
+				</div>
+			</div>
+		</div>
+		
+		<div id="acr-comments-{{uuid}}" class="panel-collapse collapse in">
+			<div class="panel-body">
+				<div class="" data-ng-include="'/bcgadgetstask/gadgets/taskComments/views/taskComments.xhtml'"></div>
+			</div>
+		</div>
+	</div>
+
+
+	
+</body>
+</html>
+

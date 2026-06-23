@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskCharts</gadgetName>
+  <gadgetTitle>Task Charts</gadgetTitle>
+  <gadgetSettingsTitle>Task Chart Settings</gadgetSettingsTitle>
+  <gadgetDescription>Charts for task instances</gadgetDescription>
+  <gadgetID>0EC66CED_FFD7_1033_8C32_1</gadgetID>
+  <gadgetModules>
+    <module>taskCharts_0EC66CED_FFD7_1033_8C32_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+    
+    
+  <script>/gadgets/taskCharts/scripts/config.js</script><script>/gadgets/taskCharts/scripts/controller.js</script><script>/gadgets/taskCharts/scripts/custom.js</script><script>/gadgets/taskCharts/scripts/ChartDirective.js</script><script>/gadgets/taskCharts/scripts/ChartService.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskCharts/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskCharts/images/chart_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/taskCharts</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish><event><name>UPDATE_CHART_DEFAULT_SAVED_SEARCH</name><payLoad></payLoad></event><event><name>LAUNCH_TASK_CHART_SETTINGS</name><payLoad></payLoad></event></publish>
+      <subscribe><event>UPDATE_CHART_DEFAULT_SAVED_SEARCH</event><event>LAUNCH_TASK_CHART_SETTINGS</event></subscribe>
+    </events>
+    
+    
+    
+    
+    <configParams type="dependencies"/>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskCharts</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+    </configParams>
+  <parameter><name>chartType</name><value>barChart</value></parameter><parameter><name>taskParam</name><value>status</value></parameter><parameter><name>groupByTaskType</name><value>true</value></parameter><parameter><name>savedSearchAlias</name><value>saved.search.all.my.tasks</value></parameter><parameter><name>maxLegends</name><value>5</value></parameter></parameters>
+</gadgetDefinition>

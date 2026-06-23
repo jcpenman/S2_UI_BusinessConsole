@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+	<div class="gadget-container-TaskAnalytics-wTa9KL settings">
+		<form class="form-horizontal">
+		<div class="data-table-pane form-container">
+				<div class="tab-container">
+					<formtabset>
+						  <formtab heading="Controls">
+						  		<div class="tab-content">
+						  			<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.paging"> </input>
+											<label class="control-label">Show paging</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.ordering"> </input>
+											<label class="control-label">Ordering</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.showInfo"> </input>
+											<label class="control-label">Show info</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.stateSave"> </input>
+											<label class="control-label">Save state</label>
+										</div>
+									</div>
+									
+									<div class="control-group" data-ng-if="config.params.paging == true || config.params.paging == 'true'">
+										<label class="control-label">Paging type</label>
+										<div class="controls">
+											<select class="full-width form-control" data-ng-model="config.params.pagingType">
+												<option value="numbers"> Numbers</option>
+												<option value="simple"> Simple</option>
+												<option value="simple_numbers"> Simple Numbers</option>
+												<option value="full"> Full</option>
+												<option value="full_numbers"> Full Numbers </option>
+											</select>
+										</div>
+									</div>
+									
+									<div class="control-group" data-ng-if="config.params.ordering == true || config.params.ordering == 'true'">
+										<label class="control-label" data-toggle="tooltip" title="Add your custom class" data-placement="right">Ordering</label>
+										<div class="controls">
+											<input type="text" class="full-width form-control" data-ng-model="config.params.order" placeholder="['3','desc'],[5,'desc']"> </input> 
+										</div>
+									</div>
+						  		</div>
+						  </formtab>
+						  
+						  <formtab heading="Scroll Bars">
+						  		<div class="tab-content">
+						  			<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.scrollX"> </input>
+											<label class="control-label">Show X-axis scroll bar </label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<label class="control-label" data-toggle="tooltip" title="Add your custom class" data-placement="right">Scroll Y</label>
+										<div class="controls">
+											<input type="text" class="full-width form-control" data-ng-model="config.params.scrollY" placeholder="E.g: 200"> </input> 
+										</div>
+									</div>
+						  		</div>
+						  </formtab>
+						  
+						  <formtab heading="Styling">
+						  		<div class="tab-content">
+						  			<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.css_display" data-ng-true-value="'display'" data-ng-false-value="''"> </input>
+											<label class="control-label">Display</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.css_compact" data-ng-true-value="'compact'" data-ng-false-value="''"> </input>
+											<label class="control-label">Compact</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.css_stripe" data-ng-true-value="'stripe'" data-ng-false-value="''"> </input>
+											<label class="control-label">Stripe</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.css_hover" data-ng-true-value="'hover'" data-ng-false-value="''"> </input>
+											<label class="control-label">Hover</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.css_cellborder" data-ng-true-value="'cell-border'" data-ng-false-value="''"> </input>
+											<label class="control-label">Cell border</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.css_rowborder" data-ng-true-value="'row-border'" data-ng-false-value="''"> </input>
+											<label class="control-label">Row border</label>
+										</div>
+									</div>
+									
+									<div class="control-group">
+										<div class="controls">
+											<input type="checkbox" class="sub" data-ng-model="config.params.css_ordercolumn" data-ng-true-value="'order-column'" data-ng-false-value="''"> </input>
+											<label class="control-label">Order column</label>
+										</div>
+									</div>
+									
+								</div>
+							</formtab>		
+						  
+						  
+						  <formtab heading="Localization">
+						  		<div class="tab-content">
+						  				<div class="control-group">
+											<label class="control-label" data-toggle="tooltip" title="Add your custom class" data-placement="right">Decimal Separator</label>
+											<div class="controls">
+												<input type="text" class="full-width form-control" data-ng-model="config.params.decimal" placeholder="Decimal place separator"> </input> 
+											</div>
+										</div>
+										
+										<div class="control-group">
+											<label class="control-label">Thousands Separator</label>
+											<div class="controls">
+												<input type="text" class="full-width form-control" data-ng-model="config.params.thousands" placeholder="Thousands Separator"> </input> 
+											</div>
+										</div>
+										
+										
+										<div class="control-group">
+											<label class="control-label">Empty Record Information</label>
+											<div class="controls">
+												<input type="text" class="full-width form-control" data-ng-model="config.params.infoEmpty" placeholder="Message to display on empty records."> </input> 
+											</div>
+										</div>
+										
+										<div class="control-group">
+											<label class="control-label">Zero Record Information</label>
+											<div class="controls">
+												<input type="text" class="full-width form-control" data-ng-model="config.params.zeroRecords" placeholder="Message to display on zero records."> </input> 
+											</div>
+										</div>
+										
+										<div class="control-group">
+											<label class="control-label">Length Menu Information</label>
+											<div class="controls">
+												<input type="text" class="full-width form-control" data-ng-model="config.params.lengthMenu" placeholder="Display _MENU_ records per page"> </input> 
+											</div>
+										</div>
+										
+										<div class="control-group">
+											<label class="control-label">Paging Information</label>
+											<div class="controls">
+												<input type="text" class="full-width form-control" data-ng-model="config.params.pagingInfo" placeholder="Showing page _PAGE_ of _PAGES_"> </input> 
+											</div>
+										</div>
+										
+										<div class="control-group">
+											<label class="control-label">Filtered Information</label>
+											<div class="controls">
+												<input type="text" class="full-width form-control" data-ng-model="config.params.infoFiltered" placeholder="(filtered from _MAX_ total records)"> </input> 
+											</div>
+										</div>
+						  		</div>
+						  </formtab>
+						  	
+						</formtabset>
+				</div>
+		</div>		
+</form>	
+	</div>
+</body>
+</html>

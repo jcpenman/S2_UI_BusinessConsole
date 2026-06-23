@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskDetailsHeader</gadgetName>
+  <gadgetTitle>Task Header</gadgetTitle>
+  <gadgetSettingsTitle>Task Header Settings</gadgetSettingsTitle>
+  <gadgetDescription>Parent task, Task type, priority, status, duration and task actions of a task instance</gadgetDescription>
+  <gadgetID>0EC66CEB_FFD7_1033_AE9E_1</gadgetID>
+  <gadgetModules>
+    <module>taskDetailsHeader_0EC66CEB_FFD7_1033_AE9E_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/taskDetailsHeader/scripts/config.js</script><script>/gadgets/taskDetailsHeader/scripts/controller.js</script><script>/gadgets/taskDetailsHeader/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskDetailsHeader/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskDetailsHeader/images/task_details_header_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/taskDetailsHeader</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish><event><name>TASK_DETAILS_UPDATED</name><payLoad></payLoad></event><event><name>LOAD_TASK_HEADER_DETAILS</name><payLoad></payLoad></event></publish>
+      <subscribe><event>LOAD_TASK_HEADER_DETAILS</event><event>TASK_DETAILS_DASHBOARD_LOADED</event></subscribe>
+    </events>
+    
+    <configParams type="dependencies">
+      
+    </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskDetailsHeader</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+    </configParams>
+  <parameter><name>taskId</name><value></value></parameter></parameters>
+</gadgetDefinition>

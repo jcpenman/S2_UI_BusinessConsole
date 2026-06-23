@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Task Summary</title>
+</head>
+<body>
+
+<div data-ng-if="isGadgetLoadingError == false">
+	<div class="task-details" data-ng-if=" (taskDetails.childTaskCount == 0 &amp;&amp; config.params.selectedChildTask ==undefined) || !utilService.isTrue(permissionService.globalPermissions.canViewGroupTaskInDetails)" 
+				data-ng-include="'/bcgadgetstask/gadgets/taskSummary/views/taskSummaryWithoutChild.xhtml'"></div>	
+	
+	<div class="task-details" data-ng-if="(taskDetails.childTaskCount > 0 || config.params.selectedChildTask !=undefined) &amp;&amp; utilService.isTrue(permissionService.globalPermissions.canViewGroupTaskInDetails)" 
+				data-ng-include="'/bcgadgetstask/gadgets/taskSummary/views/taskSummaryWithChild.xhtml'"></div>
+</div>
+			
+<div class="row remove-margins">
+		<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+			<div class="no-data bold tac" data-ng-show="isGadgetLoadingError == true">{{::config.geti18n().SBPCORI0656}}</div>
+		</div>
+</div>				
+
+</body>
+</html>

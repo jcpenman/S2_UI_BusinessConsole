@@ -1,0 +1,6 @@
+.gadget-container.task-experts-gadget .rating-panel {
+    width: 118px;
+    background-image: url(/bcgadgetstask/gadgets/taskExperts/images/emptyRating.png);
+    display: inline;
+    float: right !important;
+}

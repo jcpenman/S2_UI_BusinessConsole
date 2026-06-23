@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+
+		<div id="appspaceExpandCollapse" class="tac icon-margin cp" data-ng-click="toggleAppspaceModal()" >
+			<div class="hint--right bc-block" data-hint="{{sharedService.showTooltip('EXPAND')}}">
+				<img class="sideBarExpand" data-ng-show="isExpaned == false || isExpaned == 'false'" src="" alt=""  ></img>
+			</div>
+			<div class="hint--right bc-block" data-hint="{{sharedService.showTooltip('COLLAPSE')}}">
+				<img class="sideBarCollapse" data-ng-show="isExpaned == true || isExpaned == 'true'" src="" alt=""  ></img>
+			</div>
+			
+			<hr class="hr-margin"/>
+			
+		</div>
+		
+		<div data-ng-repeat="i in appspaceMetadata.previewImageList">
+			<div id="" class="tac icon icon-margin cp hint-right bc-block" data-hint="{{sharedService.showTooltip('SHOWHIDE')}} {{i.imageTitle}}">
+				<img data-ng-src="{{i.previewImageUrl}}" data-ng-click="togglePanel(i.gadgetId);" style="max-width:24px;max-height:24px;"></img>
+			</div>
+		</div>
+
+		
+		
+</body>
+</html>

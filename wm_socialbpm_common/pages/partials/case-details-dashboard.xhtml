@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+
+
+ <div  data-ng-controller="CaseDetailsDashboardController" id="caseDetailDashboardModalDialog">
+    <div class="modal-content casedetails-dashboard-modal instance-details-dark-border">
+      <span data-ng-class="showNose==true?'modal-nose':''"></span>
+      <div class="modal-body remove-horizontal-padding" data-ng-style="{'height':partialsLoaderService.handleDetailsModalHeight()}">				       
+         	<div style="height:100%" data-ng-init="source='details'">
+				<div class="instanceDetails-table" data-ng-class="isInstanceDetails ? 'instance-details-subtype-table' : ''">
+					<div class="row instanceDetails-row remove-margins remove-paddings" style="height:100%"> 
+						<div id="instanceDetailsSideBar" class="instanceDetails-column instanceDetails-sideBar" data-ng-include="'/socialBPM/pages/instancedetails/InstanceDetailsDashboardSidebar.xhtml?t=#{IndexView.currentBuildNumber}'"></div>
+						<div class="col-md-12 col-sm-12 remove-paddings instance-details instanceDetails-column casedetails-column">
+							<div id="caseDetailsPage" class="case-details">
+								<div style="">
+									<div style="padding-right:10px;" class="pull-right">
+										<img src="" alt=""  class="close-icon bc-img-close-icon-std-14px" id="bc-td-mob-close-btn" data-ng-click="closeCaseDetailsDashboardModal();"></img>
+									</div>
+									<div class="inline hint--left pull-right" data-hint="{{sharedService.showTooltip('REFRESH')}}" style="padding-right:10px; margin-top:-3px;">
+										<img class="bc-img-ico-refresh-std-24 pull-right" src="" alt="" data-ng-click="gadgetService.refreshDetailsPage('case')"></img>
+									</div>
+									<div details-lazy-loader="true" allow="caseDetailsPage">
+										<bc-gadget widget-model="dashboardConfig" editable="false" show-title="false" collapsible="true" maximizable="true" structure="12/3-6-3" adf-widget-filter="widgetFilter"></bc-gadget>
+									</div>
+								</div>	
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+      </div>
+    </div>
+  </div>
+
+
+
+	
+</body>
+</html>

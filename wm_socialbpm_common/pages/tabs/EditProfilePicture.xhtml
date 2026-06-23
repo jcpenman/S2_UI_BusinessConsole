@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Business Console</title>
+</head>
+<body>
+	<ui:composition>
+
+		<div id="profile-container"
+			class='with-3d-shadow with-transitions column'>
+
+			<div id="profile-edit" class="profile-menu hint--top"  data-hint="{{showTooltip('UPDATE_PROFILE_PICTURE')}}" data-toggle="modal"
+				data-target="#uploadProfilePic">
+				<img class="profile-edit-icon" src="/socialBPMCommon/images/blank.gif"  alt="Edit" style="visibility: visible"> </img>
+			</div>
+		</div>
+	</ui:composition>
+
+</body>
+</html>

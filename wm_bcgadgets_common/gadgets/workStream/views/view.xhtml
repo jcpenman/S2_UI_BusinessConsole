@@ -1,0 +1,446 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Work Stream</title>
+</head>
+<body>
+	
+<div class="whn_container column remove-margins" id = "work-stream-label-frame" lazyLoad="lazyLoad" workstreamtypes="workstreamtypes">	
+<div bc-panel="yes" bc-title="config.geti18n().SBPCORI0156" title-data-binding="yes"> 
+	<div class="whn-loader-container" ng-show="showWHNLoader">
+		<img src="/socialBPM/images/common/ajax-loader.gif"
+			class="whn-loader-img" />
+	</div>
+	
+	<div class="panel-sub-header row remove-margins">
+		  	<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+		  		<span class="cp">{{panelSubHeaderText}}</span>
+		  	</div>
+	</div>
+	
+	<div class="panel-header-row">
+	
+		<div class="row remove-horizontal-padding remove-horizontal-margins">
+			<div class="col-sm-12 col-md-12 col-xs-12 no-wrap remove-horizontal-padding process-stream-search-row">
+				<input type="text" id="search-text" class="search-text" ng-model="globalSearchKeyword" style="padding-right:43px;"></input>
+				 <span data-ng-click="loadProcessFilterDialog()" class="process-stream-search-caret-holder-bidi">
+				 	<img class="process-stream-search-caret process-stream-search-caret-bidi"
+					src="" alt="" ></img>
+				 </span>
+				 <div class="hint--top inline search-icon-task-stream-holder-bidi" data-hint="{{rootService.showTooltip('SEARCH')}}">
+					<span class="search-icon-task-stream " id = "bc-img-plm-searchButton" data-ng-click="filterWHNByType()"><img
+					src="" alt="" ></img></span>
+				 </div>
+				 
+				 <div class="inline pull-right">
+				 	
+				 	<div class="inline hint--top" >
+				 		<span dropdown="dropdown">
+							<span dropdown-toggle="dropdown-toggle" class="hint--top" data-hint="{{rootService.showTooltip('SETTINGS')}}" data-container="whn_container" data-ng-click="" aria-haspopup="true" aria-expanded="false"> 
+									<img class="settings-icon" alt="settings" src="/socialBPMCommon/images/blank.gif"> </img>
+							</span>
+							<ul dropdown-menu="dropdown-menu" class="dropdown-menu-right dropdown-menu-tlm" role="menu" aria-labelledby="workstream-settings">
+								<li role="presentation">
+									<a role="menuitem" tabindex="-1" class="showHideWorkStreamTypes cp">{{::config.geti18n().SBPCORI0670}}</a>
+								</li>
+							</ul>	
+				 		</span>
+					</div>
+					
+					 <div class="inline hinttop" data-hint="{{rootService.showTooltip('REFRESH')}}">
+						<img class="refresh-icon" src="" alt=""  data-ng-click="refreshWhnData()"></img>
+					</div>
+					 
+					 <!-- <div class="inline hinttop " data-hint="{{rootService.showTooltip('EXPAND_VIEW')}}">
+						<img class="tlm-expand" src="" alt=""  data-ng-click="toggleCandybarExpanded()"></img>
+					</div> -->
+				 </div>
+				<div class="row global-candy-bar-search-bidi">
+					<div class="col-sm-12 col-md-12 col-xs-12 process-task-stream-remove-topspace">
+						<div class="panel-body-search">
+							<div class="saved-search">
+								<div class="filter">
+								<label  class="process-stream-search-label process-stream-search-label-header">{{::config.geti18n().SBPCORI0563}}</label>
+									<span class="pull_right">
+										<div id="process-stream-search-panel" class="process-stream-search-panel hint--left" data-hint="{{rootService.showTooltip('CLOSE')}}" data-ng-click="closeProcessFilterDialog()">
+											<img class="process-stream-search-panel-close bc-img-close-menu-icon-11x11"  src="" alt="close"> </img>
+										</div>
+									</span>
+								<br></br>
+								<input ng-model="globalSearchProcessCheck" type="checkbox" id="work-stream-filter-process"></input>
+								<label class="process-stream-search-label" for="work-stream-filter-process">{{::config.geti18n().SBPCORI0564}}</label>
+								
+								<br></br>
+								<input ng-model="globalSearchTaskCheck" type="checkbox" id="work-stream-filter-task"></input>
+								<label  class="process-stream-search-label" for="work-stream-filter-task">{{::config.geti18n().SBPCORI0565}}</label>
+								
+								<div data-ng-show="userPreferences.caseManagementEnabled == 'true'">
+									<input ng-model="globalSearchCaseCheck" type="checkbox" id="work-stream-filter-case"></input>
+									<label class="process-stream-search-label" for="work-stream-filter-case">{{::config.geti18n().SBPCORI0566}}</label> 
+								</div>
+								
+								<!-- <br></br>
+								<input ng-model="showOnlyPinnedTypes" type="checkbox" id="work-stream-show-pinned"></input>
+								<label  class="process-stream-show-pinned-label" for="work-stream-show-pinned">Show Only Pinned Types</label> -->
+								
+								</div> 
+
+								<div class="saved-search-footer">
+									<button data-ng-click="filterWHNByType()" class="bc-button" id="processTaskTypeAdvancedFilter">
+										{{::config.geti18n().SBPCORI0378}}
+									</button>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<div class="text-center search-results" data-ng-if="!utilService.isEmpty(searchResultsLabel)">
+		<span>{{searchResultsLabel}}</span>
+	</div>
+	
+	<div class="whn_container_content" id = "bc-whn-container-all-content">
+		<div data-ng-class="{'cb-type-panel' : processTasksData.length >0}">
+			
+			<div data-ng-repeat="i in processTasksData" data-ng-init="pKey=i.processKey;uuid=rootService.generateUUID();capturePLMState(i.processKey,$index,uuid);isExpanded=false;candybarIndex[uuid]=$index" class="whn-candybar-center-align" 
+				style="position:relative;" id="{{i.processKey}}_PLM" data-uuid="{{uuid}}" data-ng-if="isCandyBarHidden('1',i.processKey) == false" ><!-- data-ng-hide="(showOnlyPinnedTypes == true &amp;&amp; !{{i.pinned}})" -->
+				<table class="cb-table whn_panel whn_panel_processtypes whn_cb whn_candybar_table_plm" processData="{{$index}}">
+					<tr class="whn_cb_blue_bg whn_process_cb_blue_bg">
+						<td class="cb-table-td-content" workstream="workstream">
+							<div class="whn_panel_processtypes_row row " data-ng-click="isExpanded=!isExpanded;candybarSelected(i,isExpanded);togglePLMCB(pKey,$index,'1',pageNo,pageSize,uuid);">  <!-- data-ng-click="togglePLMCB(pKey,$index,'1',pageNo,pageSize,uuid);getSavedSearchPerProcess(pKey,savedSearchPLMUpdateCallback,uuid);$event.stopPropagation();"> -->
+								<div class="whn_panel_inner " data-ng-click="updateActivityStream(i.processKey,i.processName);">
+									<div ng-init="pageNo=1;pageSize=10">
+										
+										<div class="whn_panel_heading" data-ng-init="pinned = i.pinned">
+										<span class="hint--top" data-hint="{{rootService.showTooltip('PROCESS_TYPE')}}" style="width:21px">&nbsp;</span>
+										<span class="hint--bottom inline" data-hint="{{i.processName}}({{splitString(i.processKey,'/',0)}})">{{smartTrunc(i.processName ,noOfCharacters)}}</span>
+										<span id="processcbKey" class="hint--bottom inline" data-hint="{{i.processName}}({{splitString(i.processKey,'/',0)}})" data-ng-if="userPreferences.showProcessProjectName === 'true' &amp;&amp; (noOfCharacters &gt; i.processName.length)"> ({{smartTrunc(splitString(i.processKey,'/',0),noOfCharacters-i.processName.length)}})</span>
+										<span class="pull_right whn_cb_menu_margin_process" data-ng-click="$event.stopPropagation();"> 
+											<img src="/socialBPMCommon/images/blank.gif" alt="Pin" class="pin-icon-cb" data-ng-show="{{pinned}}"/>
+											<span dropdown="dropdown"> <span dropdown-toggle="dropdown-toggle" data-toggle="dropdown"> 
+											<i class="fa fa-chevron-down whn_cb_menu whn_cb_menu_icon "
+													style="visibility: hidden"></i>
+											</span>
+												<ul dropdown-menu="dropdown-menu" class="cb-ations pull-right" role="menu">
+
+													<li role="presentation" data-ng-show="{{pinned}}" class="cp"><a
+														role="menuitem" tabindex="-1"
+														data-ng-click="togglePin('pinnedProcessList',pinned,i.processKey);">
+														<img alt="UnPin this entry" class="bc-img-action-menu-pin-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif" /> 
+														<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0557}}</label></a></li>
+													<li role="presentation" data-ng-hide="{{pinned}}" class="cp"><a
+														role="menuitem" tabindex="-1"
+														data-ng-click="togglePin('pinnedProcessList',pinned,i.processKey);">
+														<img alt="Pin this entry" class="bc-img-action-menu-pin-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif" /> 
+														<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0558}}</label></a></li>
+													<li role="presentation"	>
+														<a role="menuitem" tabindex="-1" data-ng-if="utilService.isTrue(i.pinned)" data-ng-click="unpinAndHideCandyBar('pinnedProcessList',i.pinned,i.processKey,'1');$event.stopPropagation();">
+															<i class="fa fa-eye-slash" aria-hidden="true"></i>
+															<label class="action-menu-label">{{::config.geti18n().SBPCORI1161}}</label>
+														</a>
+														<a role="menuitem" tabindex="-1" data-ng-if="!utilService.isTrue(i.pinned)" data-ng-click="hideCandyBar('1',i.processKey);$event.stopPropagation();">
+															<i class="fa fa-eye-slash" aria-hidden="true"></i>
+															<label class="action-menu-label">{{::config.geti18n().SBPCORI0655}}</label>
+														</a>
+													</li>		
+													<li role="presentation" class="cp" data-ng-if="userPreferences.hasAdminRole == 'true'">
+														<a role="menuitem" tabindex="-1" data-ng-click="gadgetService.loadCustomizeProcessDetails(i.processKey)">
+															<img alt="Customize Details Page" class="bc-img-action-menu-cog-icon-18 action-menu-icon" src="/socialBPMCommon/images/blank.gif" /> 
+															<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0570}}</label>
+														</a>
+													</li>	
+
+
+												</ul>
+										</span> 
+										</span>
+									</div>
+									<!-- <div data-ng-show="i.description!=null" class="whn_panel_body">
+										<span>{{i.description}}</span> 
+									</div> -->
+									
+									<div class="whn_panel_body">
+										<span class="processSubInfo">{{i.processName}}</span> 
+									</div>
+										
+									</div>
+									
+									<div class="whn_panel_footer plmKeyLinks" data-ng-show="isExpanded"><!-- data-ng-show="showPLMKeylinks[$index]" -->
+
+									<div class="badges">
+									
+										<div class="hint--top badge-running badges-default" data-ng-class="{'badges-running': selectedPLMBadges[$index] == 'RUNNING'}" data-hint="{{rootService.showTooltip('RUNNING_INSTANCES')}} : {{i.totalProcessVersion.runningInstances}}"
+											data-ng-click="type='1';initiatePLMReload(type,i.processKey,$index,type,uuid);$event.stopPropagation();"><!-- clearPLMSearchBox(uuid,false,true);getProcessInstances(pKey,$index,type,pageNo,pageSize,uuid);$event.stopPropagation();"> -->
+											<span><img style="max-height: 20px"
+												class="bc-img-icon-running" src="" alt="" ></img></span>
+											<span ng-bind="computedCount(i.totalProcessVersion.runningInstances)"></span>
+										</div>
+
+										<div class="hint--top badge-errored badges-default" data-ng-class="{'badges-errored': selectedPLMBadges[$index] == 'FAILED'}" data-hint="{{rootService.showTooltip('FAILED_INSTANCES')}} : {{i.totalProcessVersion.erroredInstances }}"
+											data-ng-click="type='4';initiatePLMReload(type,i.processKey,$index,type,uuid);$event.stopPropagation();"><!-- clearPLMSearchBox(uuid,false,true);getProcessInstances(pKey,$index,type,pageNo,pageSize,uuid);$event.stopPropagation();"> -->
+											<span><img style="max-height: 20px"
+												class="bc-img-icon-failed" src="" alt="" ></img></span>
+											<span ng-bind="computedCount(i.totalProcessVersion.erroredInstances)"></span>
+										</div>
+
+										<div class="hint--top badge-others badges-default" data-ng-class="{'badges-others': selectedPLMBadges[$index] == 'OTHERS'}" data-hint="{{rootService.showTooltip('OTHER_INSTANCES')}} : {{i.totalProcessVersion.otherInstances }}"
+											data-ng-click="type='16';initiatePLMReload(type,i.processKey,$index,type,uuid);$event.stopPropagation();"><!-- clearPLMSearchBox(uuid,false,true);getProcessInstances(pKey,$index,type,pageNo,pageSize,uuid);$event.stopPropagation();"> -->
+											<span><img style="max-height: 20px"
+												class="bc-img-icon-others" src="" alt="" ></img></span>
+											<span ng-bind="computedCount(i.totalProcessVersion.otherInstances)"></span>
+										</div>
+
+										<div class="hint--top badge-completed badges-default" data-ng-class="{'badges-completed': selectedPLMBadges[$index] == 'COMPLETED'}" data-hint="{{rootService.showTooltip('COMPLETED_INSTANCES')}} : {{i.totalProcessVersion.completedInstances }}"
+											data-ng-click="type='2';initiatePLMReload(type,i.processKey,$index,type,uuid);$event.stopPropagation();"><!-- ;clearPLMSearchBox(uuid,false,true);getProcessInstances(pKey,$index,type,pageNo,pageSize,uuid);$event.stopPropagation();"> -->
+											<span><img style="max-height: 20px"
+												class="bc-img-icon-completed" src="" alt="" ></img></span>
+											<span ng-bind="computedCount(i.totalProcessVersion.completedInstances)"></span>
+										</div>
+										
+										<div class="hint--top badge-all  badges-default" data-ng-class="{'badges-all': selectedPLMBadges[$index] == 'ALL'}" data-hint="{{rootService.showTooltip('ALL_INSTANCES')}} : {{i.totalProcessVersion.totalInstances}}"
+											data-ng-click="type='-1';initiatePLMReload(type,i.processKey,$index,type,uuid);$event.stopPropagation();"><!-- clearPLMSearchBox(uuid,false,true);getProcessInstances(pKey,$index,type,pageNo,pageSize,uuid);$event.stopPropagation();"> -->
+											<span><img style="max-height:20px" 
+												class="bc-img-icon-all" src="" alt="" ></img></span>
+											<span ng-bind="computedCount(i.totalProcessVersion.totalInstances)"></span>
+										</div>
+										
+									</div>
+								</div>
+									
+								</div>
+							</div>
+							
+							<div class="plm plm-container white-bg" data-ng-show="isExpanded"><!-- data-ng-show="showPLMKeylinks[$index]" -->
+																
+								<div class="gadget-embed-panel">
+									<div data-ng-if="isExpanded" data-ng-controller="widgetController" style="margin-top : -20px"><bc-gadget  widget-model="instanceListManagement_0EC66CE8_FFD7_1033_8C36_1" editable="false" params="{type:plm,typeId:{{i.processKey}},uuid:{{uuid}}}" embed="true"></bc-gadget></div>
+								</div>
+								
+								<div class="row remove-horizontal-margins">
+									<div id="pp" class="pagination-element  bc-modal-pagination-panel">
+										<div style="clear: both;"></div>
+									</div>
+								</div> 
+								
+							</div>
+							
+							<div data-ng-show="isExpanded"><!-- data-ng-show="showPLMKeylinks[$index]" -->
+							<div style="position:relative">
+							
+							
+								<div data-ng-repeat="j in i.tasks" id="{{j.taskTypeID}}_PLM" data-ng-init="isExpanded = false;"  data-ng-if="isCandyBarHidden('2',j.taskTypeID) == false">
+									<table class="cb-table whn_panel whn_panel_tasktypes whn_candybar_table" style="position:relative;width:98%">
+										<tr>
+											<td class="cb-table-td-content cb_hover" workstream="workstream">
+												<div class="whn_panel_inner whn_panel_tasktypes whn_cb whn_cb_blue_bg"  taskData="{{j}}" data-ng-init="pinnedtask = j.pinned">
+												<div id="PLM_TLMHeader" data-ng-click="isExpanded = !isExpanded;candybarSelected(j,isExpanded);updateExpertLocationFinder(j.taskTypeName);updateTwitterStream(j.taskTypeName);updateActivityStream(j.taskTypeID,j.taskTypeName);updateExpertsPanel(j.taskTypeName)"> <!-- data-ng-click="getTaskTypePermission(j.taskTypeID,'TLM_PROCESSTYPE');updateExpertsPanel(j.taskTypeName);updateTwitterStream(j.taskTypeName);updateActivityStream(j.taskTypeID,j.taskTypeName,'taskType');getSavedSearchesPerTask(j.taskTypeID,savedSearchUpdateCallback,uuid,'TLM_PROCESSTYPE');"> -->
+													<div class="whn_panel_heading">
+														<span class="hint--top" data-hint="{{rootService.showTooltip('TASK_TYPE')}}" style="width:21px">&nbsp;</span>
+														<span class="hint--bottom inline" data-hint="{{j.taskTypeName}}({{j.taskAppName}})">{{smartTrunc(j.taskTypeName,noOfCharacters)}}</span>
+														<span class="hint--bottom inline" data-hint="{{j.taskTypeName}}({{j.taskAppName}})" data-ng-if="userPreferences.showTaskProjectName === 'true' &amp;&amp; noOfCharacters &gt; j.taskTypeName.length"> ({{smartTrunc(j.taskAppName,noOfCharacters-j.taskTypeName.length)}})</span>
+														<img src="" alt=""  class="filter-icon TLMkeyLinks" data-ng-click="$event.stopPropagation();"></img>
+													</div>
+													<div>
+														<span class="pull_right whn_cb_menu_margin" data-ng-click="hideActionMenuIfOpen($event);$event.stopPropagation();"> <span dropdown="dropdown"> <span dropdown-toggle="dropdown-toggle" data-toggle="dropdown"> <i
+																	class="fa fa-chevron-down whn_cb_menu whn_cb_menu_icon "
+																	style="visibility: hidden"></i>
+															</span>
+																<ul dropdown-menu="dropdown-menu" class="cb-actions dropdown-menu-right" role="menu">										
+																	<li role="presentation" class="cp"><a role="menuitem"
+																		id="customize-keylink" class="customize-keylink"
+																		data-toggle="modal"
+																		data-ng-click="fetchKeyLinks(j);$event.stopPropagation();"
+																		data-target="#key-links-customization">
+																			<img alt="customize keylinks" class="bc-img-action-menu-cog-icon-18 action-menu-icon" src="/socialBPMCommon/images/blank.gif" />
+											 								<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0556}}</label>
+											 								</a></li>
+											 						<li role="presentation" class="cp" data-ng-if="userPreferences.hasAdminRole == 'true'">
+																		<a role="menuitem" tabindex="-1" data-ng-click="gadgetService.loadCustomizeTaskDetails(j.taskTypeID)">
+																			<img alt="Customize Task Details Page" class="bc-img-action-menu-cog-icon-18 action-menu-icon" src="/socialBPMCommon/images/blank.gif" /> 
+																			<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0573}}</label>
+																		</a>
+																	</li>		
+																	<hr />
+																	<li role="presentation"  data-ng-show="j.taskStartPortletDefined=='true'" class="cp"> <a role="menuitem"
+																		id="start-task" class="start-task" data-toggle="modal"
+																		data-ng-click="startTask(j,'TLM_PROCESSTYPE');$event.stopPropagation();" data-target="#startTask">
+																		<img alt="Start Task" class="bc-img-action-menu-starttask-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif" />
+																		<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0567}}</label></a></li>
+																		
+																	<li role="presentation" data-ng-show="canCreateGroupTask"><a role="menuitem"
+																		id="create-group-task-{{uuid}}" class="create-group-task" 
+																		data-ng-click="gadgetService.launchCreateGroupTaskModal(j,true,uuid);$event.stopPropagation();">
+																		<img alt="To-Do List" class="action-menu-icon bc-img-group-task" src="/socialBPMCommon/images/blank.gif"  />
+																		<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0315}}</label></a></li>
+																</ul>
+														</span>
+														</span>
+													</div>
+													<div class="whn_panel_body">
+														
+														<span class="processSubInfo"  tooltip="{{j.description}}" tooltip-placement="bottom">{{j.description}}</span> 
+													</div>												
+													<div class="whn_keylinks_panel" style="display:none">
+														<div class="whn_keylinks cb_hover whn_cb_blue_bg">
+															<ul class="nav nav-pills">
+																<li data-ng-repeat="kl in j.keyLinks"><a
+																	class="hint--top" data-hint="{{kl.keyLinkName}} : {{kl.count}}" 
+																	data-ng-click="$parent.isExpanded = true;refreshTLMForKeyLinks(j,kl.id,'TLM_TASKTYPE',1,10,uuid);$event.stopPropagation();">
+																	<!-- data-ng-click="refreshTLMForKeyLinks(j,kl.id,'TLM_PROCESSTYPE',getConstantValue('PAGE_CONSTANTS','DEFAULT_PAGE_NUMBER'),getConstantValue('PAGE_CONSTANTS','DEFAULT_PAGE_SIZE'));$event.stopPropagation();"> -->
+																		<span class="{{getKeyLinksIcon(kl.keyLinkIcon,kl.keyLinkName)}}" style="margin:0px -5px -5px 0px"></span> <span class="badge">{{computedCount(kl.count)}}</span>
+																</a></li>
+															</ul>
+														</div>
+													</div>
+													</div>
+																<!--  TLM Table -->
+													<div class="gadget-embed-panel">	
+														<div data-ng-if="isExpanded" data-ng-controller="widgetController"><bc-gadget  widget-model="instanceListManagement_0EC66CE8_FFD7_1033_8C36_1" editable="false" params="{type:tlm,typeId:{{j.taskTypeID}},typeName:{{j.taskTypeName}},uuid:{{uuid}}}" embed="true"></bc-gadget></div>
+													</div>													
+												</div>
+											</td>
+										</tr>
+									</table>
+							
+								</div>
+						   </div>
+					   </div>
+							
+							
+						</td>
+					</tr>
+				</table>
+			</div>
+			
+		</div>
+	
+	<!-- <div class="no-data-text no-data-text-align" data-ng-show="noDataMesssage.PROCESS_TASK_STREAM!=''">
+			<label>{{noDataMesssage.PROCESS_TASK_STREAM}}</label>
+		</div> -->
+		<!-- Standalone Tasks -->
+		<div>
+			<div data-ng-include="'/bcgadgetscommon/gadgets/workStream/views/StandAloneTasks.xhtml'"></div>
+		</div>
+		
+		<!-- Case Types -->
+		<div>
+			<div data-ng-include="'/bcgadgetscommon/gadgets/workStream/views/CaseTypes.xhtml'"></div>
+		</div>
+		
+	
+	
+	</div>
+	<div class="whn_container_footer">
+		<button type="button" data-ng-disabled="showMore" class="bc-button" data-ng-class="{'ng-hide' : showWorkStreamLoadMore==false}" data-toggle="button" style="width: 98%;" data-ng-click = "whnLoadMoreData()" id="whnLoadMore">{{::config.geti18n().SBPCORI0571}}</button>
+	</div>
+	</div>
+	
+	<!-- Work Stream Types Show/Hide Modal -->
+		<div class="modal fade bs-modal-lg workstream-type-selections" id="workstream-type-selections"
+			tabindex="-1" aria-labelledby="myModalLabel" >
+			<div class="modal-dialog" style="width:500px">
+				<div class="modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">{{::config.geti18n().SBPCORI0670}}</div>
+					<div class="modal-body" style="padding-top:0px">
+						<div class="row">
+							<div class="col-sm-12 col-md-12 col-xs-12">
+								<ul class="list-group">
+									  <div class="modal-alert-header" style="padding-bottom:10px;">
+											<button type="button" class="bc-button" id="workstream-type-select-all">{{::config.geti18n().SBPCORI0671}}</button>
+											<button type="button" class="bc-button" id="workstream-type-deselect-all">{{::config.geti18n().SBPCORI0672}}</button>
+									  </div>	
+									  
+									  <div style="min-height:500px;max-height:500px;overflow-y:auto;">
+										  	
+										   <!-- Process Types List -->	
+										  <li class="list-group-item bold">
+											  {{::config.geti18n().SBPCORI0564}}
+										  </li>
+										  <li class="list-group-item process-type-list" data-ng-repeat="key in processTypesShownList" source="1">
+										  	<div style="padding-right:10px" >
+										  	<input type="checkbox" class="fl" checked="checked" elementVal="{{key.candybarType.processKey}}" data-ng-disabled="utilService.isTrue(key.pinned)"  title="{{utilService.isTrue(key.pinned)?config.geti18n().SBPCORI1163:''}}"></input>
+										  	<span class="workstream-type-text">{{key.name}}</span>
+										  	<span class="workstream-type-text"  data-ng-if="userPreferences.showProcessProjectName === 'true'"> ({{splitString(key.candybarType.processKey,'/',0)}})</span>
+										  	</div>	
+										  </li>
+										  
+										  <li class="list-group-item process-type-list" data-ng-repeat="key in processTypesHiddenList" source="1">
+										  	<div style="padding-right:10px" >
+										  	<input type="checkbox" class="fl" elementVal="{{key.candybarType.processKey}}"></input>
+										  	<span class="workstream-type-text">{{key.name}}</span>
+										  	<span class="workstream-type-text"  data-ng-if="userPreferences.showProcessProjectName === 'true'"> ({{splitString(key.candybarType.processKey,'/',0)}})</span>
+										  	</div>	
+										  </li>
+										  
+										  <li class="list-group-item process-type-list" data-ng-if="processTypesHiddenList.length ==0 &amp;&amp; processTypesShownList.length == 0">
+										  	<div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0673}}</div>
+										  </li>
+										  
+										  <!-- Task Types List-->
+										  <li class="list-group-item bold">
+											 {{::config.geti18n().SBPCORI0565}} 
+										  </li>
+										  <li  class="list-group-item process-type-list" data-ng-repeat="key in taskTypesShownList" source="2">
+										  	<div style="padding-right:10px" >
+										  	<input type="checkbox" class="fl" checked="checked" elementVal="{{key.candybarType.taskTypeID}}" data-ng-disabled="utilService.isTrue(key.pinned)" title="{{utilService.isTrue(key.pinned)?config.geti18n().SBPCORI1163:''}}"></input>
+										  	<span class="workstream-type-text">{{key.name}}</span>
+										  	<span class="workstream-type-text" data-ng-if="userPreferences.showTaskProjectName === 'true'"> ({{key.candybarType.taskAppName}})</span>
+										  	</div>	
+										  </li>
+										  <li  class="list-group-item process-type-list" data-ng-repeat="key in taskTypesHiddenList" source="2">
+										  	<div style="padding-right:10px" >
+										  	<input type="checkbox" class="fl" elementVal="{{key.candybarType.taskTypeID}}"></input>
+										  	<span class="workstream-type-text">{{key.name}}</span>
+										  	<span class="workstream-type-text" data-ng-if="userPreferences.showTaskProjectName === 'true'"> ({{key.candybarType.taskAppName}})</span>
+										  	</div>	
+										  </li>
+										  <li class="list-group-item process-type-list" data-ng-if="taskTypesHiddenList.length ==0 &amp;&amp; taskTypesShownList.length == 0">
+										  	<div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0674}}</div>
+										  </li>
+										  
+										  <!-- Case Types List -->
+										    <li class="list-group-item bold">
+											 {{::config.geti18n().SBPCORI0566}}
+										  </li>
+										  <li  class="list-group-item process-type-list" data-ng-repeat="key in caseTypesShownList" source="3">
+										  	<div style="padding-right:10px" >
+										  	<input type="checkbox" class="fl" checked="checked" elementVal="{{key.candybarType.caseTypeID}}" data-ng-disabled="utilService.isTrue(key.pinned)" title="{{utilService.isTrue(key.pinned)?config.geti18n().SBPCORI1163:''}}"></input>
+										  	<span class="workstream-type-text">{{key.name}}</span>
+										  	<span class="workstream-type-text" data-ng-if="userPreferences.showCaseProjectName === 'true'"> ({{key.candybarType.caseAppName}})</span>
+										  	</div>	
+										  </li>
+										  <li  class="list-group-item process-type-list" data-ng-repeat="key in caseTypesHiddenList" source="3">
+										  	<div style="padding-right:10px" >
+										  	<input type="checkbox" class="fl" elementVal="{{key.candybarType.caseTypeID}}"></input>
+										  	<span class="workstream-type-text">{{key.name}}</span>
+										  	<span class="workstream-type-text" data-ng-if="userPreferences.showCaseProjectName === 'true'"> ({{key.candybarType.caseAppName}})</span>
+										  	</div>	
+										  </li>
+										   <li class="list-group-item process-type-list" data-ng-if="caseTypesHiddenList.length ==0 &amp;&amp; caseTypesShownList.length == 0">
+										  	<div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0675}}</div>
+										  </li>
+									  </div> 
+								</ul>
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer bc-gray-bg">
+						<button type="button" class="bc-button" data-dismiss="modal"
+							id="apply-workstream-type-selections">{{::config.geti18n().SBPCORI0253}}</button>
+						<button type="button" class="bc-button bc-button-link" data-dismiss="modal">{{::config.geti18n().SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	
+</body>
+
+</html>
+

@@ -1,0 +1,24 @@
+<div>
+<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+  <button type="button" class="close" ng-click="peoplePickerService.closePeoplePicker()" aria-hidden="true">&times;</button>
+   {{::config.geti18n().SBPCORI1035}}
+</div>
+<div class="modal-body" style="padding-top:0px;">
+ 	<bc-gadget  widget-model="peoplePicker_75E0C2F4_9CFC_1034_AAEB_1" editable="false" embed="true" params="{pageSize:{{userPreferences.peoplePickerPageSize}}}"></bc-gadget>
+</div>
+<div class="modal-footer bc-gray-bg">
+		<button type="button" class="btn btn-primary bc-button"
+			data-ng-if="peoplePickerSource == PEOPLE_PICKER_SOURCE_CONSTANT.ASSIGN_TO"
+			ng-click="peoplePickerService.applyPeoplePickerAssignToSelection(selectedTaskIDList)">{{::config.geti18n().SBPCORI0253}}</button>
+			
+		<button type="button" class="btn btn-primary bc-button"
+			data-ng-if="peoplePickerSource == PEOPLE_PICKER_SOURCE_CONSTANT.ACCEPT_FOR"
+			ng-click="peoplePickerService.applyPeoplePickerAcceptForSelection(selectedTaskIDList)">{{::config.geti18n().SBPCORI0253}}</button>
+		
+		<button type="button" class="btn btn-primary bc-button"
+			data-ng-if="peoplePickerSource == PEOPLE_PICKER_SOURCE_CONSTANT.DELEGATE"
+			ng-click="peoplePickerService.applyPeoplePickerDelegateSelection(selectedTaskIDList)">{{::config.geti18n().SBPCORI0253}}</button>
+
+		<button type="button" class="btn btn-primary bc-button bc-button-link" ng-click="peoplePickerService.closePeoplePicker()">{{::config.geti18n().SBPCORI0205}}</button>
+</div>
+</div>

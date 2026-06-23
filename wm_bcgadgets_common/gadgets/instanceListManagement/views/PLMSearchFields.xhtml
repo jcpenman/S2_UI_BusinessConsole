@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>PLM Search Fields</title>
+</head>
+<body>
+	<div class="saved-search-body saved-search-container plm-search-criteria-{{uuid}}" data-ng-init="initPlusMinusHandler()">
+		<div class="criteria">
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldname">
+						<select class="criteria-combo-box">
+							<option value="lastUpdatedDate" enabled="enabled">{{::config.geti18n().SBPCORI0003}}</option>
+							<option value="startDate" enabled="enabled">{{::config.geti18n().SBPCORI0004}}</option>
+							<option value="status" enabled="enabled" selected="selected">{{::config.geti18n().SBPCORI0005}}</option>
+						</select>
+				</div>
+				<div class="col-sm-2 col-md-2 col-xs-3 remove-paddings pull-left-10">
+					<img class="bc-saved-search-plus-icon"  src="" alt=""  id=""></img>
+					<img class="bc-saved-search-minus-icon"  src="" alt=""  id="" ></img>
+				</div>
+			</div>
+										
+										
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastUpdatedDate criteriaValue" style="display: none">
+					<select id="criteria-updatedDate-combo">
+						<option value="0">{{::config.geti18n().SBPCORI0006}}</option>
+						<option value="THIS_DAY">{{::config.geti18n().SBPCORI0007}}</option>
+						<option value="THIS_WEEK">{{::config.geti18n().SBPCORI0008}}</option>
+						<option value="THIS_MONTH">{{::config.geti18n().SBPCORI0009}}</option>
+						<option value="THIS_YEAR">{{::config.geti18n().SBPCORI0010}}</option>
+						<option value="PREVIOUS_DAY">{{::config.geti18n().SBPCORI0011}}</option>
+						<option value="PREVIOUS_WEEK">{{::config.geti18n().SBPCORI0012}}</option>
+						<option value="PREVIOUS_MONTH">{{::config.geti18n().SBPCORI0013}}</option>
+						<option value="PREVIOUS_YEAR">{{::config.geti18n().SBPCORI0014}}</option>
+		
+						<option value="-3600000">{{::config.geti18n().SBPCORI0015}}</option>
+						<option value="-14400000">{{::config.geti18n().SBPCORI0016}}</option>
+						<option value="-86400000">{{::config.geti18n().SBPCORI0017}}</option>
+						<option value="-172800000">{{::config.geti18n().SBPCORI0018}}</option>
+						<option value="-604800000">{{::config.geti18n().SBPCORI0019}}</option>
+						<option value="-1209600000">{{::config.geti18n().SBPCORI0020}}</option>
+						<option value="-2592000000">{{::config.geti18n().SBPCORI0021}}</option>
+						<option value="-5184000000">{{::config.geti18n().SBPCORI0022}}</option>
+						<option value="-7776000000">{{::config.geti18n().SBPCORI0023}}</option>
+						<option value="-31536000000">{{::config.geti18n().SBPCORI0024}}</option>
+					</select> 
+				</div>
+			</div>
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue startDate criteriaValue" style="display: none">
+					<select class="criteria-startDate-combo">
+						<option value="0">{{::config.geti18n().SBPCORI0006}}</option>
+						<option value="THIS_DAY">{{::config.geti18n().SBPCORI0007}}</option>
+						<option value="THIS_WEEK">{{::config.geti18n().SBPCORI0008}}</option>
+						<option value="THIS_MONTH">{{::config.geti18n().SBPCORI0009}}</option>
+						<option value="THIS_YEAR">{{::config.geti18n().SBPCORI0010}}</option>
+						<option value="PREVIOUS_DAY">{{::config.geti18n().SBPCORI0011}}</option>
+						<option value="PREVIOUS_WEEK">{{::config.geti18n().SBPCORI0012}}</option>
+						<option value="PREVIOUS_MONTH">{{::config.geti18n().SBPCORI0013}}</option>
+						<option value="PREVIOUS_YEAR">{{::config.geti18n().SBPCORI0014}}</option>
+		
+						<option value="-3600000">{{::config.geti18n().SBPCORI0015}}</option>
+						<option value="-14400000">{{::config.geti18n().SBPCORI0016}}</option>
+						<option value="-86400000">{{::config.geti18n().SBPCORI0017}}</option>
+						<option value="-172800000">{{::config.geti18n().SBPCORI0018}}</option>
+						<option value="-604800000">{{::config.geti18n().SBPCORI0019}}</option>
+						<option value="-1209600000">{{::config.geti18n().SBPCORI0020}}</option>
+						<option value="-2592000000">{{::config.geti18n().SBPCORI0021}}</option>
+						<option value="-5184000000">{{::config.geti18n().SBPCORI0022}}</option>
+						<option value="-7776000000">{{::config.geti18n().SBPCORI0023}}</option>
+						<option value="-31536000000">{{::config.geti18n().SBPCORI0024}}</option>
+					</select> 
+				</div>
+			</div>	
+
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue status criteriaValue" style="display: block">
+					<select class="criteria-status-combo">
+						<option value="">{{::config.geti18n().SBPCORI0454}}</option>
+						<option value="1,101">{{::config.geti18n().SBPCORI0488}}</option>
+						<option value="4">{{::config.geti18n().SBPCORI0489}}</option>
+						<option value="2,102">{{::config.geti18n().SBPCORI0368}}</option>
+						<option value="1024">{{::config.geti18n().SBPCORI0490}}</option>
+						<option value="12288">{{::config.geti18n().SBPCORI0491}}</option>
+						<option value="33030">{{::config.geti18n().SBPCORI0492}}</option>
+						<option value="8,105">{{::config.geti18n().SBPCORI0371}}</option>
+						<option value="2048">{{::config.geti18n().SBPCORI0493}}</option>
+						<option value="32768">{{::config.geti18n().SBPCORI0494}}</option>
+						<option value="106">{{::config.geti18n().SBPCORI1041}}</option>
+						<option value="103">{{::config.geti18n().SBPCORI0367}}</option>
+						<option value="104">{{::config.geti18n().SBPCORI1042}}</option>
+						<option value="107">{{::config.geti18n().SBPCORI1043}}</option>
+					</select> 
+				</div>
+			</div>
+
+		</div> <!-- Criteria Ends -->
+	</div> <!-- Saved Search Body Ends -->
+</body>
+</html>
+
+	

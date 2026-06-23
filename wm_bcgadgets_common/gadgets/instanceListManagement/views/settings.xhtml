@@ -1,0 +1,168 @@
+<form class="form-horizontal">
+	<div class="control-group">
+		<label class="control-label">{{::config.geti18n().SBPCORI0652}}</label>
+		<div class="controls">
+			<!-- <input class="stream-text-box form-control" placeholder="Type" id="listManagementType" type="text" data-ng-model="config.params.type"></input> -->
+			<select data-ng-init="config.params.type= (config.params.type == 'tlm') ? 'tlm': config.params.type" class="bc-gt-priority gt-inputbox full-width" id="listManagementType" data-ng-model="config.params.type" data-ng-change="config.getTypeNames(config);">
+							      	  <option value="plm">{{::config.geti18n().SBPCORI0653}}</option>
+								      <option value="tlm">{{::config.geti18n().SBPCORI0654}}</option>
+								      <option value="clm">Case</option>
+							      </select>
+		</div>
+	</div>
+	<div class="control-group">
+		<label class="control-label">{{::config.geti18n().SBPCORI0319}}</label>
+		<div class="controls">
+			<select data-ng-if="config.params.type=='tlm'" class="activity-stream-type-dropdown full-width" data-ng-model="config.taskSelected"  data-ng-change="config.initValues(config);config.getSelectedColumns(config);config.getNonSelectedColumns(config);config.getBusinessDataColumnsForLM(config)">
+				<option data-ng-repeat="eachTask in config.allTaskNames"  value="{{eachTask}}">{{eachTask}}</option>
+			</select>
+			<select data-ng-if="config.params.type=='plm'" class="activity-stream-type-dropdown full-width" data-ng-model="config.taskSelected">
+				<option data-ng-repeat="eachProcess in config.allProcessNames"  value="{{eachProcess}}">{{eachProcess}}</option>
+			</select>
+			<select data-ng-if="config.params.type=='clm'" class="activity-stream-type-dropdown full-width" data-ng-model="config.taskSelected">
+				<option data-ng-repeat="eachCase in config.allCaseNames"  value="{{eachCase}}">{{eachCase}}</option>
+			</select>
+		</div>
+		
+		<div class="control-group">
+			<label class="control-label">{{::config.geti18n().SBPCORI0730}}</label>
+				<div class="controls">
+					<input type="text" class="full-width" data-ng-model="config.aliasForTaskSelected"/>
+				</div>
+		</div>
+		
+		<div class="control-group" data-ng-if="config.params.type=='tlm'">
+			<label class="control-label">{{::config.geti18n().SBPCORI0774}}</label>
+				<div class="controls">
+					<input type="text" class="full-width" data-ng-model="config.params.customTaskName"/>
+				</div>
+		</div>
+		
+		<div class="control-group" data-ng-if="config.params.type=='tlm'">
+			<label class="control-label">{{::config.geti18n().SBPCORI0763}}</label>
+				<div class="controls">
+					<select	class="full-width"  data-ng-model="config.params.defaultSearch" ng-options="savedSearches.displayName for savedSearches in config.savedSearches"></select>
+				</div>
+		</div>
+		
+		<div class="control-group" data-ng-if="config.params.type=='tlm' || config.params.type == 'clm'">
+			<label class="control-label" for="action-menu-orientation">{{::config.geti18n().SBPCORI1146}}</label>
+			<div class="controls">
+				<select	class="full-width"  data-ng-model="config.params.actionMenuOrientation" id="action-menu-orientation">
+					<option value="left">{{::config.geti18n().SBPCORI1147}}</option>
+					<option value="right">{{::config.geti18n().SBPCORI1148}}</option>
+				</select>
+			</div>
+		</div>
+		
+		<div class="control-group">
+			<div class="controls">
+				<span> <input type="checkbox"
+					data-ng-model="config.params.showDetailsModal"
+					data-ng-checked="config.params.showDetailsModal"/></span> <label
+					class="control-label hint--top" style="vertical-align: sub">{{::config.geti18n().SBPCORI0658}}</label>
+			</div>
+		</div>
+		
+		<div class="control-group" data-ng-if="config.params.type=='tlm'">
+			<div class="controls">
+				<span> <input type="checkbox"
+					data-ng-model="config.params.showOnlyMyTask"/></span> <label
+					class="control-label hint--top" style="vertical-align: sub">{{::config.geti18n().SBPCORI0736}}</label>
+			</div>
+		</div>
+		
+		<div class="control-group" data-ng-if="config.params.type=='tlm'">
+			<div class="controls">
+				<span> <input type="checkbox"
+					data-ng-model="config.params.showCompletedTaskInKeywordSearch"/></span> <label
+					class="control-label hint--top" style="vertical-align: sub">{{::config.geti18n().SBPCORI0767}}</label>
+			</div>
+		</div>
+		
+		<div class="control-group" data-ng-if="config.params.type=='tlm'">
+			<div class="controls">
+				<span> <input type="checkbox" id="show-lm-header"
+					data-ng-model="config.params.showLMHeader" ng-true-value="'true'" ng-false-value="'false'" /></span> <label for="show-lm-header"
+					class="control-label hint--top" style="vertical-align: sub">{{::config.geti18n().SBPCORI1194}}</label>
+			</div>
+		</div>
+	</div>
+	
+	<div data-ng-if="config.taskSelected!=undefined &amp;&amp; config.params.type=='tlm'" style="padding-top: 80px;padding-left: 170px;padding-bottom: 150px;">
+			<button type="button" class="btn btn-primary btn-lg" data-dismiss="modal" data-ng-click="config.configureColumns(config)">Configure columns</button>
+	</div>
+	
+	<!-- Customize column settings -->
+	
+		<div class="modal fade bs-modal-lg tlm-column-selections" id="tlm-column-selections"
+			tabindex="-1" aria-labelledby="myModalLabel" uuid="{{config.uuid}}">
+			<div class="modal-dialog" style="width:500px">
+				<div class="modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">{{::config.geti18n().SBPCORI0620}}</div>
+					<div class="modal-alert-header">
+						<div class="pad-all-5">
+							<button type="button" class="bc-button" id="tlm-column-selections-select-all">{{::config.geti18n().SBPCORI0671}}</button>
+							<button type="button" class="bc-button" id="tlm-column-selections-deselect-all">{{::config.geti18n().SBPCORI0672}}</button>
+						</div>
+						<div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0621}} {{config.getListManagementMaxColumns()}} {{::config.geti18n().SBPCORI0622}}
+							<div class="inline bold tlm-max-limit-holder hide"> {{::config.geti18n().SBPCORI0754}}</div>
+						</div>
+					</div>
+					<div class="modal-body" style="padding-top: 0px;max-height: 430px;">
+						<div class="row">
+							<div class="col-sm-12 col-md-12 col-xs-12">
+							<!-- <div data-ng-if="!columnConfigForCase"> -->
+							<div>
+								<ul class="list-group move" lmlistorder="lmlistorder" > <!-- data-ng-init="config.lmSettingsService.getSelectedColumns(config);config.lmSettingsService.getNonSelectedColumns()"  -->
+										<li class="list-group-item tlm-columns" 
+											data-ng-repeat="key in config.params.selectedColumns">
+											<div style="padding-right: 10px">
+												<input type="checkbox"  class="fl" checked="checked" elementVal="{{key}}" data-ng-disabled="key == 'TASK ID' || key =='STATUS'"></input>
+												<span class="column-config-text">{{key}}</span>
+											</div>
+										</li>
+										
+										<li class="list-group-item tlm-columns"
+											data-ng-repeat="key in config.params.businessSelectedColumns" >
+											<div style="padding-right: 10px">
+												<input type="checkbox" class="fl" businessDataElementVal="{{key}}"></input> 
+												<span class="column-config-text">{{key}}</span> 
+												<span class="badge badge-business-data fr">{{::config.geti18n().SBPCORI0160}}</span>
+											</div>
+										</li>
+										
+										<li class="list-group-item tlm-columns"
+											data-ng-repeat="key in config.params.businessNonSelectedColumns" >
+											<div style="padding-right: 10px">
+												<input type="checkbox" class="fl" businessDataElementVal="{{key}}"></input> 
+												<span class="column-config-text">{{key}}</span> 
+												<span class="badge badge-business-data fr">{{::config.geti18n().SBPCORI0160}}</span>
+											</div>
+										</li>
+										<li class="list-group-item tlm-columns"
+											data-ng-repeat="key in config.params.nonSelectedColumns">
+											<div style="padding-right: 10px">
+												<input type="checkbox" class="fl" elementVal="{{key}}"></input>
+												<span class="column-config-text">{{key}}</span>
+											</div>
+										</li>
+									   
+								</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="modal-footer bc-gray-bg">
+						<button type="button" class="bc-button" data-dismiss="modal"
+							id="apply-column-selections">{{::config.geti18n().SBPCORI0253}}</button>
+						<button type="button" class="bc-button bc-button-link" data-dismiss="modal">{{::config.geti18n().SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+					
+	<!-- END Customize column settings -->			
+	
+</form>

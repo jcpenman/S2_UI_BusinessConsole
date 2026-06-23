@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>{{::config.geti18n().SBPCORI0537}}</title>
+</head>
+<body>	
+  <div class="saved-search-container">	
+	<div class="criteria" lmsearch="lmsearch">
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldname">
+					<select class="criteria-combo-box">
+						<option value="acceptedByList" enabled="enabled">{{::config.geti18n().SBPCORI0343}}</option>
+						<option value="lastAcceptedDate" enabled="enabled">{{::config.geti18n().SBPCORI0344}}</option>
+						<option value="assignedToList" enabled="enabled">{{::config.geti18n().SBPCORI0345}}</option>
+						<option value="collaborationProcessID" enabled="enabled">{{::config.geti18n().SBPCORI0346}}</option>
+						<option value="createdBy" enabled="enabled">{{::config.geti18n().SBPCORI0347}}</option>
+						<option value="createdDate" enabled="enabled">{{::config.geti18n().SBPCORI0348}}</option>
+						<option value="customTaskID" enabled="enabled">{{::config.geti18n().SBPCORI0589}}</option>
+						<option value="expireDate" enabled="enabled">{{::config.geti18n().SBPCORI0354}}</option>
+						<option value="lastAcceptedBy" enabled="enabled">{{::config.geti18n().SBPCORI0351}}</option>
+						<option value="lastModifiedDate" enabled="enabled">{{::config.geti18n().SBPCORI0352}}</option>
+						<option value="lastModifiedBy" enabled="enabled">{{::config.geti18n().SBPCORI0353}}</option>
+						<option value="priority" enabled="enabled">{{::config.geti18n().SBPCORI0326}}</option>
+						<option value="processInstanceID" enabled="enabled">{{::config.geti18n().SBPCORI0650}}</option>
+						<option value="status" enabled="enabled" selected="selected">{{::config.geti18n().SBPCORI0005}}</option>
+						<option value="taskID" enabled="enabled">{{::config.geti18n().SBPCORI0643}}</option>
+						<option value="name" enabled="enabled">{{::config.geti18n().SBPCORI0196}}</option>
+						<option value="tags" enabled="enabled">{{::config.geti18n().SBPCORI0355}}</option>
+						<option datatype="indexfields" termname="{{i.displayFieldName}}" value="{{i.fieldName}}"  data-bdtype="{{i.type}}"
+							data-ng-repeat="i in sharedService.getTLMIndexedFieldsPerTaskType(config.params.typeId)" enabled="enabled">{{i.displayFieldName}}{{::config.geti18n().SBPCORI0659}}</option>
+					</select>
+				</div>
+				
+				<div class="col-sm-2 col-md-2 col-xs-3 remove-paddings pull-left-10">
+					<img class="lm-saved-search-plus-icon"   src="" alt=""  id=""></img>
+					<img class="lm-saved-search-minus-icon"  src="" alt=""  id="" ></img>
+				</div>
+			</div>	
+
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue acceptedByList whn-peoplepicker criteriaValue" style="display: none">
+					<select class="criteria-acceptedBy-pp" size="3" multiple="multiple"></select>
+					<button type="button" class="bc-button acceptedByBrowse browsePeoplePicker" id="acceptedByBrowse">{{::config.geti18n().SBPCORI0356}}</button>
+				</div>
+			</div>	
+	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastAcceptedDate criteriaValue" style="display: none">
+					<select id="criteria-acceptedDate-combo">
+						<option value="0">{{::config.geti18n().SBPCORI0006}}</option>
+						<option value="THIS_DAY">{{::config.geti18n().SBPCORI0007}}</option>
+						<option value="THIS_WEEK">{{::config.geti18n().SBPCORI0008}}</option>
+						<option value="THIS_MONTH">{{::config.geti18n().SBPCORI0009}}</option>
+						<option value="THIS_YEAR">{{::config.geti18n().SBPCORI0010}}</option>
+						<option value="PREVIOUS_DAY">{{::config.geti18n().SBPCORI0011}}</option>
+						<option value="PREVIOUS_WEEK">{{::config.geti18n().SBPCORI0012}}</option>
+						<option value="PREVIOUS_MONTH">{{::config.geti18n().SBPCORI0013}}</option>
+						<option value="PREVIOUS_YEAR">{{::config.geti18n().SBPCORI0014}}</option>
+		
+						<option value="-3600000">{{::config.geti18n().SBPCORI0015}}</option>
+						<option value="-14400000">{{::config.geti18n().SBPCORI0016}}</option>
+						<option value="-86400000">{{::config.geti18n().SBPCORI0017}}</option>
+						<option value="-172800000">{{::config.geti18n().SBPCORI0018}}</option>
+						<option value="-604800000">{{::config.geti18n().SBPCORI0019}}</option>
+						<option value="-1209600000">{{::config.geti18n().SBPCORI0020}}</option>
+						<option value="-2592000000">{{::config.geti18n().SBPCORI0021}}</option>
+						<option value="-5184000000">{{::config.geti18n().SBPCORI0022}}</option>
+						<option value="-7776000000">{{::config.geti18n().SBPCORI0023}}</option>
+						<option value="-31536000000">{{::config.geti18n().SBPCORI0024}}</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue assignedToList whn-peoplepicker criteriaValue" style="display: none">
+					<select class="criteria-assignedTo-pp" size="3" multiple="multiple"></select>
+					<button type="button" class="bc-button browsePeoplePicker">{{::config.geti18n().SBPCORI0356}}</button>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue collaborationProcessID criteriaValue" style="display: none">
+					<select id="criteria-collaborationTask-combo">
+						<option value="">{{::config.geti18n().SBPCORI0454}}</option>
+						<option value="is null">{{::config.geti18n().SBPCORI0584}}</option>
+						<option value="is not null">{{::config.geti18n().SBPCORI0330}}</option>
+					</select> 
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue createdBy whn-peoplepicker criteriaValue"
+					style="display: none">
+					<select class="criteria-createdBy-pp" size="3" multiple="multiple">
+					</select>
+					<button type="button" class="bc-button createdByBrowse browsePeoplePicker">{{::config.geti18n().SBPCORI0356}}</button>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue createdDate criteriaValue"
+					style="display: none">
+					<select class="criteria-createdDate-combo">
+						<option value="0">{{::config.geti18n().SBPCORI0006}}</option>
+						<option value="THIS_DAY">{{::config.geti18n().SBPCORI0007}}</option>
+						<option value="THIS_WEEK">{{::config.geti18n().SBPCORI0008}}</option>
+						<option value="THIS_MONTH">{{::config.geti18n().SBPCORI0009}}</option>
+						<option value="THIS_YEAR">{{::config.geti18n().SBPCORI0010}}</option>
+						<option value="PREVIOUS_DAY">{{::config.geti18n().SBPCORI0011}}</option>
+						<option value="PREVIOUS_WEEK">{{::config.geti18n().SBPCORI0012}}</option>
+						<option value="PREVIOUS_MONTH">{{::config.geti18n().SBPCORI0013}}</option>
+						<option value="PREVIOUS_YEAR">{{::config.geti18n().SBPCORI0014}}</option>
+		
+						<option value="-3600000">{{::config.geti18n().SBPCORI0015}}</option>
+						<option value="-14400000">{{::config.geti18n().SBPCORI0016}}</option>
+						<option value="-86400000">{{::config.geti18n().SBPCORI0017}}</option>
+						<option value="-172800000">{{::config.geti18n().SBPCORI0018}}</option>
+						<option value="-604800000">{{::config.geti18n().SBPCORI0019}}</option>
+						<option value="-1209600000">{{::config.geti18n().SBPCORI0020}}</option>
+						<option value="-2592000000">{{::config.geti18n().SBPCORI0021}}</option>
+						<option value="-5184000000">{{::config.geti18n().SBPCORI0022}}</option>
+						<option value="-7776000000">{{::config.geti18n().SBPCORI0023}}</option>
+						<option value="-31536000000">{{::config.geti18n().SBPCORI0024}}</option>
+					</select> 
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue customTaskID criteriaValue"
+					style="display: none">
+					<input type="text" class="criteria-customId-text"
+						id="criteria-customId-text" placeholder="{{::config.geti18n().SBPCORI0847}}"></input>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue expireDate criteriaValue" style="display: none">
+					<select class="criteria-expirationDate-combo">
+						<option value="0">{{::config.geti18n().SBPCORI0006}}</option>
+						<option value="THIS_DAY">{{::config.geti18n().SBPCORI0007}}</option>
+						<option value="THIS_WEEK">{{::config.geti18n().SBPCORI0008}}</option>
+						<option value="THIS_MONTH">{{::config.geti18n().SBPCORI0009}}</option>
+						<option value="THIS_YEAR">{{::config.geti18n().SBPCORI0010}}</option>
+						<option value="PREVIOUS_DAY">{{::config.geti18n().SBPCORI0011}}</option>
+						<option value="PREVIOUS_WEEK">{{::config.geti18n().SBPCORI0012}}</option>
+						<option value="PREVIOUS_MONTH">{{::config.geti18n().SBPCORI0013}}</option>
+						<option value="PREVIOUS_YEAR">{{::config.geti18n().SBPCORI0014}}</option>
+		
+						<option value="-3600000">{{::config.geti18n().SBPCORI0015}}</option>
+						<option value="-14400000">{{::config.geti18n().SBPCORI0016}}</option>
+						<option value="-86400000">{{::config.geti18n().SBPCORI0017}}</option>
+						<option value="-172800000">{{::config.geti18n().SBPCORI0018}}</option>
+						<option value="-604800000">{{::config.geti18n().SBPCORI0019}}</option>
+						<option value="-1209600000">{{::config.geti18n().SBPCORI0020}}</option>
+						<option value="-2592000000">{{::config.geti18n().SBPCORI0021}}</option>
+						<option value="-5184000000">{{::config.geti18n().SBPCORI0022}}</option>
+						<option value="-7776000000">{{::config.geti18n().SBPCORI0023}}</option>
+						<option value="-31536000000">{{::config.geti18n().SBPCORI0024}}</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastAcceptedBy whn-peoplepicker criteriaValue"
+					style="display: none">
+					<select class="criteria-lastAcceptedBy-pp" size="3" multiple="multiple">
+					</select>
+					<button type="button" class="bc-button browsePeoplePicker">{{::config.geti18n().SBPCORI0356}}</button>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastModifiedDate criteriaValue"
+					style="display: none">
+					<select class="criteria-lastUpdatedDate-combo">
+						<option value="0">{{::config.geti18n().SBPCORI0006}}</option>
+						<option value="THIS_DAY">{{::config.geti18n().SBPCORI0007}}</option>
+						<option value="THIS_WEEK">{{::config.geti18n().SBPCORI0008}}</option>
+						<option value="THIS_MONTH">{{::config.geti18n().SBPCORI0009}}</option>
+						<option value="THIS_YEAR">{{::config.geti18n().SBPCORI0010}}</option>
+						<option value="PREVIOUS_DAY">{{::config.geti18n().SBPCORI0011}}</option>
+						<option value="PREVIOUS_WEEK">{{::config.geti18n().SBPCORI0012}}</option>
+						<option value="PREVIOUS_MONTH">{{::config.geti18n().SBPCORI0013}}</option>
+						<option value="PREVIOUS_YEAR">{{::config.geti18n().SBPCORI0014}}</option>
+		
+						<option value="-3600000">{{::config.geti18n().SBPCORI0015}}</option>
+						<option value="-14400000">{{::config.geti18n().SBPCORI0016}}</option>
+						<option value="-86400000">{{::config.geti18n().SBPCORI0017}}</option>
+						<option value="-172800000">{{::config.geti18n().SBPCORI0018}}</option>
+						<option value="-604800000">{{::config.geti18n().SBPCORI0019}}</option>
+						<option value="-1209600000">{{::config.geti18n().SBPCORI0020}}</option>
+						<option value="-2592000000">{{::config.geti18n().SBPCORI0021}}</option>
+						<option value="-5184000000">{{::config.geti18n().SBPCORI0022}}</option>
+						<option value="-7776000000">{{::config.geti18n().SBPCORI0023}}</option>
+						<option value="-31536000000">{{::config.geti18n().SBPCORI0024}}</option>
+					</select>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastModifiedBy whn-peoplepicker criteriaValue"
+					style="display: none">
+					<select class="criteria-modifiedBy-pp" size="3" multiple="multiple">
+					</select>
+					<button type="button" class="bc-button browsePeoplePicker">{{::config.geti18n().SBPCORI0356}}</button>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue priority criteriaValue" style="display: none">
+					<select class="criteria-priority-combo">
+						<option value="">{{::config.geti18n().SBPCORI0454}}</option>
+						<option value="critical">{{::config.geti18n().SBPCORI0409}}</option>
+						<option value="high">{{::config.geti18n().SBPCORI0410}}</option>
+						<option value="medium">{{::config.geti18n().SBPCORI0411}}</option>
+						<option value="low">{{::config.geti18n().SBPCORI0412}}</option>
+						<option value="none">{{::config.geti18n().SBPCORI0385}}</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue processInstanceID criteriaValue" style="display: none">
+					<input type="text" class="criteria-processId-text"
+						id="criteria-processId-text" placeholder="{{::config.geti18n().SBPCORI0848}}"></input>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue status criteriaValue" style="display: block">
+					<select class="criteria-status-combo">
+						<option value="">{{::config.geti18n().SBPCORI0454}}</option>
+						<option value="active">{{::config.geti18n().SBPCORI0366}}</option>
+						<option value="cancelled">{{::config.geti18n().SBPCORI0367}}</option>
+						<option value="completed">{{::config.geti18n().SBPCORI0368}}</option>
+						<option value="error">{{::config.geti18n().SBPCORI0369}}</option>
+						<option value="expired">{{::config.geti18n().SBPCORI0370}}</option>
+						<option value="suspended">{{::config.geti18n().SBPCORI0371}}</option>
+						<option value="scheduled">{{::config.geti18n().SBPCORI0644}}</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue taskID criteriaValue" style="display: none">
+					<input type="text" class="criteria-taskId-text"
+						id="criteria-taskId-text" placeholder="{{::config.geti18n().SBPCORI0849}}"></input>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue tags criteriaValue" style="display: none">
+					<input type="text" class="criteria-tags-text"
+						id="criteria-tags-text" placeholder="{{::config.geti18n().SBPCORI0852}}"></input>
+				</div>
+			</div>
+			
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue name criteriaValue" style="display: none">
+					<input type="text" class="criteria-taskName-text"
+						id="criteria-taskName-text" placeholder="{{::config.geti18n().SBPCORI0850}}"></input>
+				</div>
+			</div>	
+			
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue {{i.fieldName}} criteriaValue" style="display: none" 
+					data-ng-repeat="i in sharedService.getTLMIndexedFieldsPerTaskType(config.params.typeId)">
+					<input data-ng-if="i.type != 'java.lang.Boolean' &amp;&amp; i.type != 'java.util.Date'" type="text" class="criteria-{{i.fieldName}}-text"
+						id="criteria-{{i.fieldName}}-text" placeholder="{{::config.geti18n().SBPCORI0851}} {{i.displayFieldName}} {{::config.geti18n().SBPCORI0940}}"></input>
+					<!-- For Boolean field (SBP-2044)-->
+					<select data-ng-if="i.type == 'java.lang.Boolean'" class="criteria-{{i.fieldName}}-text"
+						id="criteria-{{i.fieldName}}-text">
+						<option value="">-{{::config.geti18n().SBPCORI0851}} {{i.displayFieldName}} {{::config.geti18n().SBPCORI0940}}-</option>
+						<option value="1">TRUE</option>
+						<option value="0">FALSE</option>
+					</select>
+					<select data-ng-if="i.type == 'java.util.Date'" class="criteria-{{i.fieldName}}-text">
+						<option value="">{{::config.geti18n().SBPCORI0006}}</option>
+						<option value="THIS_DAY">{{::config.geti18n().SBPCORI0007}}</option>
+						<option value="THIS_WEEK">{{::config.geti18n().SBPCORI0008}}</option>
+						<option value="THIS_MONTH">{{::config.geti18n().SBPCORI0009}}</option>
+						<option value="THIS_YEAR">{{::config.geti18n().SBPCORI0010}}</option>
+						<option value="PREVIOUS_DAY">{{::config.geti18n().SBPCORI0011}}</option>
+						<option value="PREVIOUS_WEEK">{{::config.geti18n().SBPCORI0012}}</option>
+						<option value="PREVIOUS_MONTH">{{::config.geti18n().SBPCORI0013}}</option>
+						<option value="PREVIOUS_YEAR">{{::config.geti18n().SBPCORI0014}}</option>
+		
+						<option value="-3600000">{{::config.geti18n().SBPCORI0015}}</option>
+						<option value="-14400000">{{::config.geti18n().SBPCORI0016}}</option>
+						<option value="-86400000">{{::config.geti18n().SBPCORI0017}}</option>
+						<option value="-172800000">{{::config.geti18n().SBPCORI0018}}</option>
+						<option value="-604800000">{{::config.geti18n().SBPCORI0019}}</option>
+						<option value="-1209600000">{{::config.geti18n().SBPCORI0020}}</option>
+						<option value="-2592000000">{{::config.geti18n().SBPCORI0021}}</option>
+						<option value="-5184000000">{{::config.geti18n().SBPCORI0022}}</option>
+						<option value="-7776000000">{{::config.geti18n().SBPCORI0023}}</option>
+						<option value="-31536000000">{{::config.geti18n().SBPCORI0024}}</option>
+					</select>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+
+</body>
+ </html>	

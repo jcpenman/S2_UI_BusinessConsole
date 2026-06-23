@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+
+	<!--  CLM Table -->
+		<div class="row clm-container remove-horizontal-margins bc-gray-bg search-box-row{{sourceClass}}" source="{{source}}" taskTypeId="{{caseTypeId}}" data-ng-init="caseTypeId=selectedCaseTypeId;source='CLM_CASETYPE'">
+			<div class="col-sm-12 col-md-12 col-xs-12 search-box{{sourceClass}}" tlmbasicsearchinput="tlmbasicsearchinput">
+				
+				<div class="row search-box-container-row">
+					<div class="col-sm-12 col-md-12 col-xs-12">
+					    <div class="input-group">
+					     <input type="text" id="search-text-lm-{{uuid}}" class="search-text-tlm tlm-search-box-width{{sourceClass}}" 	placeholder="{{::config.geti18n().SBPCORI0839}}" 
+					     ng-keypress="executeCLMCustomSearch($event.keyCode,uuid,'CLM_CUSTOM_SEARCH',1)"/> 
+					     <img class="search-caret lm-custom-search-dd-caret task-search-caret-bidi {{tlmSearchFilter}}" uuid="{{uuid}}" lmsearch="lmsearch" style=""
+							taskTypeId="{{caseTypeId}}" id="clm-search" source="{{source}}" src="" alt="" />
+					      <span class="input-group-btn" style="padding-top: 3px;">
+					        <div class="hint--left inline" data-hint="{{sharedService.showTooltip('SEARCH')}}">
+								<span class="search-icon-task-stream search-icon-whn-basic remove-paddings" data-ng-click="executeCLMSearch(uuid,'CLM_CUSTOM_SEARCH',1)">
+									<img src="" alt=""  />
+								</span>
+							</div>
+					      </span>
+					      
+					      			<span dropdown="dropdown" class="pull-right tlm-setting{{sourceClass}}"> 
+						
+							<span dropdown-toggle="dropdown-toggle" data-ng-show="permissionService.globalPermissions.canViewCaseListActions"
+								class="tlm-settings-icon-whn hint--left" data-hint="{{sharedService.showTooltip('SETTINGS')}}"
+								id="tlm-settings"  data-container="clm-container" data-ng-click="hideActionMenuIfOpen();"> 
+								<img class="settings-icon" alt="settings"  src="/socialBPMCommon/images/blank.gif"  /> 
+							</span>
+							
+							<span class="hint--left" data-hint="{{sharedService.showTooltip('EXPAND_VIEW')}}">
+									<img class="tlm-expand" src="" alt=""  data-ng-click="toggleCandybarExpanded()" data-ng-if="showExpand"></img>
+							</span>
+							
+							<ul dropdown-menu="dropdown-menu" class="dropdown-menu-right dropdown-menu-tlm dropdown-menu" role="menu"
+								aria-labelledby="tlm-settings" origin="global-clm-menu">
+								<li role="presentation"><a role="menuitem" tabindex="-1"
+									 taskTypeId="{{caseTypeId}}"
+									class="clm-configure-columns clm-configure-columns-{{uuid}} cp" source="{{source}}"
+									data-ng-click="getCaseColumns();">{{::config.geti18n().SBPCORI0358}}</a></li>
+								<li role="presentation"><a role="menuitem" tabindex="-1"
+									class="claim cp" source="{{source}}" caseTypeId="{{caseTypeId}}">{{::config.geti18n().SBPCORI0539}}</a></li>
+								<li role="presentation"><a role="menuitem" tabindex="-1"
+									class="assignedToCLM cp" source="{{source}}" caseTypeId="{{caseTypeId}}">{{::config.geti18n().SBPCORI0345}}</a></li>		
+							</ul>
+							
+						</span>
+					    </div>
+					</div>
+				
+				
+				<!--  Search Box Ends -->
+					<div class="col-lg-1 remove-paddings">
+					
+			
+					</div>
+				</div>
+			</div>	
+		</div>
+		
+		<!-- TLM Search Container -->
+		<div class="row remove-horizontal-margins tlm-custom-search-row{{sourceClass}}">
+			<div class="col-sm-12 col-md-12 col-xs-12">
+				<div class="tlm-search tlm-custom-search-panel{{sourceClass}}" id="tlm-search-panel-{{uuid}}" role="tab-panel">
+				
+					<div class="bc-tab-panel">
+					
+					 <tabset>
+					    <tab heading="{{::config.geti18n().SBPCORI0864}}">
+					    	<div class="ss-tab-bars existing-saved-search-container">
+								<div class="saved-search-body existing-ss-tab-saved-search-body">
+									<div class="row remove-margins">
+										<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+											<label>{{::config.geti18n().SBPCORI0379}}</label>
+										</div>
+									</div>
+									<div class="row remove-margins">
+										<div class="col-sm-12 col-md-9 col-xs-12 remove-paddings">
+												<select id="savedSearch-selection-{{uuid}}" uuid="{{uuid}}" lmsearch="lmsearch" class="chart-dropdown lm-saved-search-dropdown" data-ng-model="caseSavedSearchId" source="{{source}}" caseTypeId="{{caseTypeId}}" taskTypeName="{{caseTypeName}}">
+													<option selected="selected" value="select">{{::config.geti18n().SBPCORI0380}}</option>
+													<optgroup data-ng-repeat= "(savedSearchKey, savedSearchValues) in caseSavedSearches" label="{{savedSearchKey}}">
+														<option  data-ng-selected="caseSavedSearchId == savedSearch.savedSearchMetaData.content" data-ng-repeat="savedSearch in savedSearchValues" value="{{savedSearch.savedSearchMetaData.content}}" searchid="{{savedSearch.savedSearchId}}">{{savedSearch.savedSearchMetaData.displayValue}}</option>
+													</optgroup>	
+												</select>
+										</div>
+									</div>
+								</div>
+							 	<hr></hr>
+						    	<div class="saved-search-footer">
+									<button
+										class="search-icon-whn bc-button existing-case-saved-search"
+										caseTypeId="{{caseTypeId}}" id="execute-case-saved-search-{{uuid}}"
+										source="{{source}}"
+										uuid="{{uuid}}" data-ng-click="executeCaseSavedSearch(uuid)">{{::config.geti18n().SBPCORI0378}}</button>
+									<button  class="saved-search-cancel bc-button bc-button-link2 bc-white-bg">{{::config.geti18n().SBPCORI0205}}</button>
+								</div>
+							</div>
+						</tab>	
+					</tabset>
+					</div>	
+				</div>
+
+			</div>
+		</div>
+	 <!-- CLM Table Ends -->
+  <!-- CLM Column Configuration Modal Ends -->
+</body>
+</html>

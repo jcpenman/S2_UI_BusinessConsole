@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<body>
+		<a class="dropdown-toggle cp" data-toggle="dropdown">	
+			<div data-ng-init="getUserProfilePicURL(currentUser);">
+				<img height="40" width="40" id="navBarProfilePic"
+					class="avatar-bg" data-ng-src="{{profilePicMap[currentUser]}}?{{currentTimeMills}}" />
+			</div>
+		</a>
+		<ul class="dropdown-menu">
+			<li><div class="arrow-bottom"></div></li>
+			<li>
+				<div class="avatar">
+					<img height="24" width="24" id="navBarProfilePic" class="avatar-bg" data-ng-src="{{profilePicMap[currentUser]}}?{{currentTimeMills}}" />
+					<span id="bc-label-mastheader-currentUser" class="hint--left" data-ng-cloak="" data-hint="{{sharedService.getCurrentUserDisplayName()}}">{{utilService.smartTrunc(sharedService.getCurrentUserDisplayName(),32,'END')}}</span>
+				</div>
+			</li>
+			<li class="divider"></li>										
+			<li ng-show="userPreferences.hasAdminRole" id = "bc-label-mastheader–bcdmin" data-ng-click="setTabInActive();" taskdetailsmodalclose="taskdetailsmodalclose"><a href="#admin/">{{::i18n.SBPCORI0309}}</a></li>
+			<li ng-show="userPreferences.hasAdminRole &amp;&amp; !sharedService.bcAppsOnly" id = "bc-label-mastheader–taskadmin" data-ng-click="isHomeActive=false;"><a href="/webm.apps.config.ws.mgmt.task.engine" target="_blank">{{::i18n.SBPCORI0310}}</a></li>
+			<li id = "bc-label-mastheader–customizebusnessconsole" data-ng-click="setTabInActive();"><a href="#customize/" taskdetailsmodalclose="taskdetailsmodalclose">{{::i18n.SBPCORI0311}}</a></li>
+			<li id = "bc-label-mastheader–profilesettings" data-ng-click="setTabInActive();"><a href="#myProfile/" taskdetailsmodalclose="taskdetailsmodalclose">{{::i18n.SBPCORI0312}}</a></li>
+			<li class="divider"></li>
+			<li class="dropdown-header"></li>
+			<li id = "bc-label-mastheader–help"><a target="_blank" href="/BusinessConsoleHelp/#page/business-console-onlinehelp/BC_Overview.html">{{::i18n.SBPCORI0313}}</a></li>						
+			<li id = "bc-label-mastheader–logout" data-ng-click="bcLogout();"><a class="cp">{{::i18n.SBPCORI0314}}</a></li>
+		</ul>
+	</body>				
+</html>					

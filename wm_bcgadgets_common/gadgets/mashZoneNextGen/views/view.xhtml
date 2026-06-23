@@ -1,0 +1,41 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+	<!--@auto-generate-gadget-root-div-start-->
+	<div class="gadget-container-mashZoneNextGen-n9ajqb">
+		<div class="panel panel-default" data-ng-class="config.params.showBorder=='true'?'':'borderless'">
+			<div class="panel-header">{{config.params.gadgetTitle}}</div>
+			<div class="panel-body">
+				<div class="gadget-body">
+					<div class="row"
+						data-ng-show="utilService.isEmpty(config.params.dashboardURL)">
+						<div class="col-xs-12 col-sm-1 col-md-1 col-lg-12 text-center">
+							<label class="label-error">{{::sharedService.i18n.SBPCORI0656}}</label>
+						</div>
+					</div>
+		
+					<!-- Load gadget only if gadget settings configured -->
+					<div
+						data-ng-if="!utilService.isEmpty(config.params.dashboardURL)">
+		
+						<!-- Mashzone gadget embed -->
+						<div class="row">
+							<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12 remove-paddings">
+								<div data-ng-if="mashzoneURL">
+									<iframe src="{{trustMashzoneURL(mashzoneURL)}}" class="mzloader"
+										height="{{config.params.height}}"></iframe>
+								</div>
+							</div>
+						</div>
+		
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

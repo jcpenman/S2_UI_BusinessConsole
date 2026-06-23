@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+	<div class="plm_search_control plm-container  bc-gray-bg" plmSearch="plmSearch" uuid="{{uuid}}" pKey="{{config.params.typeId}}">
+		<div class="row remove-horizontal-margins" style="">
+			<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+				<input type="text" id="search-text-plm" class="search-text-plm search-text-plm-{{uuid}}"
+					placeholder="{{::config.geti18n().SBPCORI0839}}"></input> 
+					<span data-ng-click="showSearchModal(config.params.typeId,savedSearchPLMUpdateCallback,uuid,$event);" class="search-caret-holder-bidi">
+					<img
+					class="process-stream-search-caret plm-custom-search search-caret-bidi" id="plm-search"
+					src="" alt="" >
+				</img> 
+				</span>
+				<div class="hint--left inline search-icon-stream-holder-bidi" data-hint="{{rootService.showTooltip('SEARCH')}}">
+					<span class="search-icon-task-stream search-icon-basic-plm"
+						data-ng-click="executePLMSearch(config.params.typeId,false,uuid,$index)"> <img
+						src="" alt="" ></img></span>
+				</div>
+				
+				<span>
+				</span>
+				
+				
+				<span dropdown="dropdown" class="pull-right tlm-setting-standalone" style="padding-top:3px;">
+					<span data-ng-show="permissionService.globalPermissions.canViewProcessListActions" dropdown-toggle="dropdown-toggle" class="tlm-settings-icon-whn hint--left" style="padding-right:5px;" data-hint="{{rootService.showTooltip('SETTINGS')}}"
+							id="plm-settings" data-container="plm-container" data-ng-click="hideActionMenuIfOpen();"> 
+							<img class="settings-icon" alt="settings" src="/socialBPMCommon/images/blank.gif" /> 
+					</span>
+					<!-- <div class="inline hintleft" data-hint="{{rootService.showTooltip('EXPAND_VIEW')}}">
+						<img class="tlm-expand pull-right"  src="" alt=""  data-ng-click="toggleCandybarExpanded()"></img>
+					</div> -->
+					
+					<ul dropdown-menu="dropdown-menu" dropdown-menu-right="dropdown-menu-right" class="dropdown-menu-tlm" role="menu" aria-labelledby="plm-settings" origin="global-plm-menu">
+						<li role="presentation">
+							<a role="menuitem" tabindex="-1"  uuid="{{uuid}}" class="plm-configure-columns cp" source="{{source}}">{{::config.geti18n().SBPCORI0358}}</a>
+						</li>
+					</ul>
+				</span>
+				
+				
+				
+					
+			</div>
+		</div>
+		<div class="row remove-horizontal-margins custom-search-bidi">
+			<div class="col-sm-12 col-md-12 col-xs-12">
+				<div class="plm-search">
+				
+					<div class="bc-tab-panel">
+						<tabset>
+							<tab heading="{{::config.geti18n().SBPCORI0864}}" data-ng-click="getSavedSearchPerProcess(config.params.typeId,savedSearchPLMUpdateCallback,uuid);">
+								<div class="ss-tab-bars existing-saved-search-container" data-ng-init="initTabEvent()">
+										<div class="saved-search-body existing-ss-tab-saved-search-body tlm-ss-min-height{{sourceClass}}">
+											<div class="row remove-margins">
+												<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+													<label>{{::config.geti18n().SBPCORI0379}}</label>
+												</div>
+											</div>
+											<div class="row remove-margins">
+												<div class="col-sm-12 col-md-9 col-xs-12 remove-paddings">
+														<select id="savedSearch-selection-plm-{{uuid}}" uuid="{{uuid}}" class="chart-dropdown saved-search-dropdown-plm" source="{{source}}" pKey="{{config.params.typeId}}">
+															<option selected="selected" value="select">{{::config.geti18n().SBPCORI0380}}</option>
+															<optgroup label="{{::config.geti18n().SBPCORI0868}}" id="publicSavedSearchPlm" class="publicSavedSearchPlm">
+															</optgroup>
+															<optgroup label="{{::config.geti18n().SBPCORI0869}}" id="privateSavedSearchPlm" class="privateSavedSearchPlm">
+															</optgroup>
+														</select>
+												</div>
+												<div class="col-sm-12 col-md-3 col-xs-12 remove-paddings pull-top-2">
+													<button
+														class="bc-button bc-button-link2 bc-white-bg pull-right disable-content showHideBtn"
+														id="show-detail-plm-{{uuid}}">{{::config.geti18n().SBPCORI0487}}</button>
+												</div>
+											</div>
+											<hr></hr>
+											
+											<div id="existing-saved-search-details-container-plm-{{uuid}}" class="hidden">
+												<ui:include src="PLMSearchFields.xhtml" />
+											</div>
+										</div>
+									 	<hr></hr>
+								    	<div class="saved-search-footer">
+											<button
+												class="search-icon-whn bc-button existing-saved-search-plm bc-button-disabled"
+												pKey="{{config.params.typeId}}" id="execute-saved-search-plm-{{uuid}}"
+												isCustomSearch="true" source="PLM_PROCESSTYPE"
+												uuid="{{uuid}}" index="{{$index}}"
+												data-ng-click="performProcessSearch(config.params.typeId,uuid,index,$event)">{{::config.geti18n().SBPCORI0378}}</button>
+											<button  class="bc-button bc-button-link2 bc-white-bg" data-ng-click="clearPLMSearch(config.params.typeId,'true',uuid,$index)">{{::config.geti18n().SBPCORI0205}}</button>
+											<button
+												class="search-icon-whn bc-button bc-button-link2 bc-white-bg pull-right update-saved-search-plm disable-content" 
+												id="save-existing-saved-search-plm-{{uuid}}">{{::config.geti18n().SBPCORI0381}}</button>
+											<button
+												class="bc-button bc-button-link2 bc-white-bg pull-right disable-content delete-btn-saved-search-plm" id="delete-saved-search-{{uuid}}"
+												data-ng-click="deleteSavedSearchPlm(config.geti18n().SBPCORI1023,config.params.typeId,uuid)">{{::config.geti18n().SBPCORI0372}}</button>
+										</div>
+								</div>
+							</tab>
+							
+							<tab heading="{{::config.geti18n().SBPCORI0865}}">
+						    	<div class="saved-search new-saved-search-container">
+						    		<ui:include src="PLMSearchFields.xhtml"/>
+									
+									<!-- Custom Search Footer Starts -->
+									<div class="saved-search-footer">
+										<button  class="bc-button" uuid="{{uuid}}" isCustomSearch="true" source="{{PLM_PROCESSTYPE}}" data-ng-click="executePLMSearch(config.params.typeId,'true',uuid,$index,true)">{{::config.geti18n().SBPCORI0378}}</button>
+										<button  class="bc-button bc-button-link bc-white-bg" data-ng-click="clearPLMSearch(config.params.typeId,'true',uuid,$index)">{{::config.geti18n().SBPCORI0205}}</button>
+										<button
+												class="saved-search-save bc-button bc-button-link bc-white-bg pull-right"
+												data-ng-click="launchCreateSaveSearchPlmDialog(savedSearchOkCallbackPlm,savedSearchCancelCallbackPlm,config.params.typeId,uuid)">{{::config.geti18n().SBPCORI0382}}</button>
+										</div>
+									<!-- Custom Search footer Ends -->
+									
+								</div>
+						    </tab>
+						</tabset>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

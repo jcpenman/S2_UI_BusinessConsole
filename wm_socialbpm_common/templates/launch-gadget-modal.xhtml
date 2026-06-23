@@ -1,0 +1,42 @@
+<div>
+	<style>
+.embed-appspace-container .modal-header {
+	padding: 10px 0px 5px 10px;
+}
+
+.embed-appspace-container .modal-title {
+	font-size: 20px;
+}
+</style>
+	<div class="embed-appspace-container">
+		<div class="modal-header" ng-show="showHeader">
+			<h3 class="modal-title" id="modal-title">{{headerTitle}}
+				<span data-ng-if="showHeaderIcons" style="padding-right:10px;" class="pull-right">
+					<img src="" alt="" class="close-icon bc-img-close-icon-std-14px" id="bc-td-mob-close-btn" data-ng-click="cancel();" />
+					<span style="margin-top:-3px;padding-right:10px;display:inline-block;">
+						<img data-ng-if="showRefreshIcon" class="refresh-icon pull-right" src="" alt="" data-ng-click="refreshModal();" />
+					</span>
+				</span>
+			</h3>
+		</div>
+		<div class="modal-body" id="modal-body" data-ng-class="{'remove-paddings':removeBodyPaddings==true}">
+			<div data-ng-if="!showHeader">
+				<span data-ng-if="showHeaderIcons" style="padding-right:10px;" class="pull-right" data-ng-class="{'pad-top-10':removeBodyPaddings==true}">
+					<img src="" alt="" class="close-icon bc-img-close-icon-std-14px" id="bc-td-mob-close-btn" data-ng-click="cancel();" />
+					<span style="margin-top:-3px;padding-right:10px;display:inline-block;">
+						<img data-ng-if="showRefreshIcon" class="refresh-icon pull-right" src="" alt="" data-ng-click="refreshModal();" />
+					</span>
+				</span>
+			</div>
+			<bc-gadget gadgetid="{{gadgetId}}"
+				editable="false" embed="true" params="{{params|normalizeJSObject}}"></bc-gadget>
+		</div>
+		<div class="modal-footer" data-ng-if="showFooter">
+			<button type="button" class="btn btn-primary bc-button"
+				ng-click="ok()">{{okText}}</button>
+			<button type="button"
+				class="btn btn-primary bc-button bc-button-link "
+				ng-click="cancel()">{{cancelText}}</button>
+		</div>
+	</div>
+</div>

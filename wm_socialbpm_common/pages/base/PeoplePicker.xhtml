@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:mws_h="http://webmethods.com/jsf/mws/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+<body>
+	<caf_f:view pageManagedBean="DefaultView">
+		<caf_h:form defaultFocus="_first" id="defaultForm">
+			<mws_h:peoplePickerDialog id="peoplePickerDialog"
+				refineSearchButtonAvailable="false"
+				targetValue="#{DefaultView.selectedValue}"
+				refreshOnApply="peoplePickerHiddenPanel">
+				<f:facet name="popupPanel" />
+			</mws_h:peoplePickerDialog>
+			<caf_h:panelHideable visible="false" id="peoplePickerHiddenPanel">
+				<input type="hidden" id="selectedHidden"
+					value="#{DefaultView.selectedValue}"
+					onchange="alert('#{DefaultView.selectedValue}')" />
+			</caf_h:panelHideable>
+		</caf_h:form>
+	</caf_f:view>
+
+	<caf_f:view pageManagedBean="DefaultView">
+		<caf_h:form defaultFocus="_first" id="acceptForDefaultForm">
+			<mws_h:peoplePickerDialog defaultCommand="_none"
+				groupSearchAllowed="false" id="acceptForPeoplePickerDialog"
+				refreshOnApply="acceptForHiddenPanel"
+				refineSearchButtonAvailable="false" roleSearchAllowed="false"
+				targetValue="#{DefaultView.selectedAcceptFor}">
+				<f:facet name="popupPanel" />
+			</mws_h:peoplePickerDialog>
+			<caf_h:panelHideable visible="false" id="acceptForHiddenPanel">
+				<input type="hidden" id="acceptForSelectedHidden"
+					value="#{DefaultView.selectedAcceptFor}"
+					onchange="alert('#{DefaultView.selectedAcceptFor}')" />
+			</caf_h:panelHideable>
+		</caf_h:form>
+	</caf_f:view>
+
+
+	<caf_f:view pageManagedBean="DefaultView">
+		<caf_h:form defaultFocus="_first" id="basicDelegateDefaultForm">
+			<mws_h:peoplePickerDialog defaultCommand="_none"
+				groupSearchAllowed="false" id="basicDelegatePeoplePickerDialog"
+				refreshOnApply="basicDelegateHiddenPanel"
+				refineSearchButtonAvailable="false" roleSearchAllowed="false"
+				targetValue="#{DefaultView.selectedBasicDelegate}">
+				<f:facet name="popupPanel" />
+			</mws_h:peoplePickerDialog>
+			<caf_h:panelHideable visible="false" id="basicDelegateHiddenPanel">
+				<input type="hidden" id="basicDelegateSelectedHidden"
+					value="#{DefaultView.selectedBasicDelegate}"
+					onchange="alert('#{DefaultView.selectedBasicDelegate}')" />
+			</caf_h:panelHideable>
+		</caf_h:form>
+	</caf_f:view>
+	<caf_f:view pageManagedBean="DefaultView">
+		<caf_h:form defaultFocus="_first" id="resetForm">
+			<caf_h:asyncCommandHidden id="peoplePickerClean"
+				action="#{DefaultView.clean}" refresh="defaultForm:peoplePickerDialog:peopleSwapBox"></caf_h:asyncCommandHidden>
+		</caf_h:form>
+		<caf_h:form defaultFocus="_first" id="acceptForResetForm">
+            <caf_h:asyncCommandHidden id="peoplePickerClean"
+                action="#{DefaultView.clean}" refresh="acceptForDefaultForm:acceptForPeoplePickerDialog:peopleSwapBox"></caf_h:asyncCommandHidden>
+        </caf_h:form>
+        <caf_h:form defaultFocus="_first" id="basicDelegateResetForm">
+            <caf_h:asyncCommandHidden id="peoplePickerClean"
+                action="#{DefaultView.clean}" refresh="basicDelegateDefaultForm:basicDelegatePeoplePickerDialog:peopleSwapBox"></caf_h:asyncCommandHidden>
+        </caf_h:form>
+	</caf_f:view>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskExperts</gadgetName>
+  <gadgetTitle>Task Experts</gadgetTitle>
+  <gadgetSettingsTitle>Task Experts Settings</gadgetSettingsTitle>
+  <gadgetDescription>List of experts identified by tags (skills)</gadgetDescription>
+  <gadgetID>4C99F025_0098_1034_B712_1</gadgetID>
+  <gadgetModules>
+    <module>taskExperts_4C99F025_0098_1034_B712_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/taskExperts/scripts/config.js</script><script>/gadgets/taskExperts/scripts/controller.js</script><script>/gadgets/taskExperts/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskExperts/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskExperts/images/experts_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/taskExperts</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish/>
+      <subscribe><event>TASK_DETAILS_DASHBOARD_LOADED</event><event>TASK_ENDORSE_SUCCESSFUL</event><event>LOAD_EXPERTSPANEL</event></subscribe>
+    </events>
+    
+    
+    <configParams type="dependencies">
+      
+    </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskExperts</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+    </configParams>
+  <parameter><name>taskTypeName</name><value></value></parameter><parameter><name>expertType</name><value></value></parameter><parameter><name>tagList</name><value></value></parameter><parameter><name>taskId</name><value></value></parameter></parameters>
+</gadgetDefinition>

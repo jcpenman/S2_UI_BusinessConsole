@@ -1,0 +1,112 @@
+.people-picker-panel{
+	/* border : 1px solid black; */
+}
+
+.people-picker-panel .active{
+	background-color: #e4e3e3 !important;
+}
+
+.people-picker-panel .people-picker-body-panel {
+	padding : 10px 10px 10px 10px;
+	cursor: pointer;
+}
+
+.people-picker-panel .people-picker-basic-search-panel {
+	padding : 10px 0px;
+}
+
+.people-picker-panel .people-picker-search-result-panel{
+	/* padding : 10px;
+	border : 1px solid #e4e3e3;  */
+}
+
+.people-picker-panel .border{
+	border : 1px solid #e4e3e3;
+}
+
+.people-picker-panel .divider{
+	height: 1px;
+    margin: 10px 0px;
+    overflow: hidden;
+    background-color: #e5e5e5;
+}
+
+.people-picker-panel .people-picker-group-selection-active{
+	/* background-color : #DEDEDE !important; */
+}
+
+.people-picker-panel .search-result-holder, .selected-search-result-holder{
+	max-height : 220px !important;
+	min-height : 220px !important;
+	overflow-y: scroll !important; 
+}
+
+.people-picker-panel .search-result-footer, .selected-search-result-footer{
+	padding: 10px 0px !important;
+}
+
+.people-picker-panel label{
+	font-weight: normal;
+}
+
+.people-picker-panel input[type="checkbox"], input[type="radio"] {
+	cursor: pointer;
+    margin: 1px;
+    vertical-align: text-top;
+}
+
+.people-picker-panel .pad-right-20{
+	padding-right :20px !important;
+}
+
+.people-pickerpanel .fr{
+	float:right !important;
+}
+.people-picker-panel .footer-min-height{
+	min-height : 45px !important;
+}
+
+.people-picker-panel .message-panel{
+	text-align : center !important;
+}
+
+.people-picker-panel .bold{
+	font-weight: bold !important;
+}
+
+.people-picker-panel .selection-panel-img{
+	max-height: 35px !important;
+	max-width: 35px !important;
+}
+
+.people-picker-panel .reduce-opacity{
+	opacity : 0.5;
+}
+
+.people-picker-panel .selection-panel:hover .selection-panel-img{
+	opacity:1.0 !important;
+}
+
+.people-picker-panel .people-picker-show-more{
+	content: url(/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-show-more.png);
+	max-width :25px !important;
+	max-height:25px !important; 
+}
+
+.people-picker-panel .people-picker-show-more:hover{
+	content: url(/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-show-more-hover.png);
+	max-width :25px !important;
+	max-height:25px !important;
+}
+
+
+.people-picker-panel .cursor-not-allowed{
+	cursor : not-allowed !important;
+}
+
+.people-picker-panel .item-disable{
+	cursor: not-allowed !important;
+	pointer-events: none !important;
+	background-color: #ccc !important;
+	opacity : 0.2 !important;
+}

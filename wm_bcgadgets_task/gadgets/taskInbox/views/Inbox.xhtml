@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Business Console</title>
+</head>
+<body>
+		<div class="row remove-margins" uuid="{{uuid}}">
+			<!--  ===============================================================Content for the Column Options======================================  -->
+			<div class="column-options-popover-content" style="display:none">
+				<div class="list-group inbox-filters">
+						  <a class="list-group-item"  data-ng-repeat="key in savedSearches" dbID="{{key.dbID}}">
+						  	<div style="padding-right:10px">
+						  	<input type="checkbox" class="fl" dbID="{{key.dbID}}" ></input>
+						  	<span class="column-config-text">{{key.displayName}}</span>
+						  	</div>
+						  </a>
+				</div>
+				<button type="button" class="bc-button apply-saved-search-selections"
+							style="float:right;">{{::config.geti18n().SBPCORI0253}}</button>
+				<button type="button"  class="bc-button cancel-saved-search-selections" style="margin-bottom: 10px;float:right;">{{::config.geti18n().SBPCORI0205}}</button>
+			</div>
+		
+			<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+				<div class="row remove-margins task-inbox" >
+					<!-- LHS starts here -->
+					<div class="col-sm-3 col-md-2 col-xs-12 inbox-filter toggle-lhs-core remove-paddings" data-ng-if="permissionService.getGlobalPermissions().canViewInboxSavedSearchFilter == 'true' || permissionService.getGlobalPermissions().canViewInboxSavedSearchFilter == true">
+						<!-- =================================================LHS starts here======================================================  -->
+						<div class="row remove-margins">
+							<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+								<div class="column-inbox-lhs ng-scope" id="task-filters" taskfilterid="{{config.params.uuid}}">
+									<div class="heading-underline-inbox-sidebar bold">
+									{{::config.geti18n().SBPCORI0447}}
+										<i class="fa fa-cog fa-lg inbox-icon-sidebar" inboxsidebaroptions="inboxsidebaroptions" inboxId="{{config.params.inboxId}}"></i>
+										<i class="fa fa-caret-left fa-lg inbox-icon-sidebar" lhsinboxcollapse="lhsinboxcollapse="></i>
+									</div>
+									
+									<div class="list-group inbox-filters" id="inbox-lhs-filter">
+									  <div  class="list-group-item cp column-inbox-lhs-item"  data-ng-repeat="key in selectedSavedSearches"  ng-class="{ 'active': key.dbID == selectedDbID };"    dbID="{{key.dbID}}" data-ng-click="loadInboxFromTaskFilter(key.dbID);changeIconColor(key.name)">
+									  	<div class="inbox-filter-text" title="{{key.displayName}}" ng-switch="key.name">
+									  		<i ng-switch-when="All My Tasks" class="inbox-keylink-all-my-tasks-white lhs-icon"></i>
+									  		<i ng-switch-when="My Critical Tasks" class="inbox-keylink-my-critical-tasks-black lhs-icon"></i>
+									  		<i ng-switch-when="New Tasks This Week" class="inbox-keylink-new-tasks-this-week-black lhs-icon"></i>
+									  		<i ng-switch-when="My Accepted Tasks" class="inbox-keylink-my-accepted-tasks-black lhs-icon"></i>
+									  		
+									  		<i ng-switch-when="Tasks That Expire Today" class="inbox-keylink-tasks-that-expire-today-black lhs-icon"></i>
+									  		<i ng-switch-when="All Tasks" class="inbox-keylink-all-tasks-black lhs-icon"></i>
+									  		<i ng-switch-when="Critical Tasks" class="inbox-keylink-critical-tasks-black lhs-icon"></i>
+									  		<i ng-switch-when="This Week's Tasks" class="inbox-keylink-this-weeks-tasks-black lhs-icon"></i>
+									  		<i ng-switch-default="data-ng-switch-default" class="fa fa-search lhs-icons"></i>
+									  		
+									  		<span class="inbox-lhs-search-lable">{{key.displayName}}</span>
+									  	</div>
+									  </div>
+									</div>
+								</div>	
+							</div>
+						</div>
+					</div>
+					<!-- LHS Ends Here -->
+					
+					<div class="col-sm-1 col-md-1 col-xs-1 column-inbox-lhs toggle-centre" style="display:none;float:left;position:absolute;width:10px;margin-right: -33px;">
+						<i class="fa fa-caret-right fa-lg inbox-icon-sidebar" lhsinboxexpand="lhsinboxexpand" style="float: left;margin-left:-10px"></i>
+					</div>	
+					
+					<div class="col-xs-12 inbox-tlm column-inbox search-panel-container toggle-rhs-core" style="padding:0px;" data-ng-class="permissionService.getGlobalPermissions().canViewInboxSavedSearchFilter==true || permissionService.getGlobalPermissions().canViewInboxSavedSearchFilter == 'true' ?'col-sm-9 col-md-10':'col-sm-12 col-md-12'">
+						<div class="nested-widget" style="margin-top:-2px;" data-ng-controller="widgetController"><bc-gadget  widget-model="instanceListManagement_0EC66CE8_FFD7_1033_8C36_1" editable="false" params="{type:inbox,typeId:{{config.params.inboxId}},typeName:{{config.params.inboxName}},uuid:{{config.params.uuid}},selectedSavedSearchInGadget:{{config.params.selectedSavedSearchInGadget}},showAccept:{{config.params.showAccept}},customTaskName:{{config.params.customTaskName}},showAcceptMultipleTimes:{{config.params.showAcceptMultipleTimes}},actionMenuOrientation:{{config.params.actionMenuOrientation}},sortedColumns: {{config.params.columnsDisplay ? config.params.sortedColumnsString: ''}},customID_columnWidth:{{config.params.customID_columnWidth}}}" embed="true"></bc-gadget></div>
+					</div>
+				
+				</div>
+			</div>
+			<!-- <div>
+					<ui:include src="/pages/whn/PeoplePicker.xhtml" />
+			</div> -->
+		</div>
+</body>
+</html>

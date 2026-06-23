@@ -1,0 +1,201 @@
+
+
+<html>
+
+
+	<div class="people-picker-panel" peoplepicker="peoplepicker">
+		
+		<div class="people-picker-body-panel">
+		
+			<div class="selection-group-panel">
+				<div class="row remove-margins">
+					<div class="col-md-3 col-sm-3 col-xs-12 selection-panel" data-ng-class="{ 'people-picker-group-selection-active' : selectedPicklist == 'USERS' }" 
+							data-ng-click="peoplePickerGroupSelection('USERS');">
+						<img src="/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-user.png" alt="pp-user" class="reduce-opacity selection-panel-img" data-ng-if="selectedPicklist != 'USERS'"></img>
+						<img src="/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-user-selected.png" alt="pp-user" class="selection-panel-img" data-ng-if="selectedPicklist == 'USERS'"></img>
+						<label class="cp">{{config.geti18n().SBPCORI1036}}</label>
+					</div>
+					
+					<div data-ng-if="utilService.isFalse(disableGroupAndRoles)" class="col-md-3 col-sm-3 col-xs-12 selection-panel"  data-ng-class="{ 'people-picker-group-selection-active' : selectedPicklist == 'GROUPS' }" 
+							data-ng-click="peoplePickerGroupSelection('GROUPS');">
+						<img src="/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-groups.png" alt="pp-user" class="reduce-opacity selection-panel-img" data-ng-if="selectedPicklist != 'GROUPS'"></img>
+						<img src="/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-groups-selected.png" alt="pp-user" class="selection-panel-img" data-ng-if="selectedPicklist == 'GROUPS'"></img>
+						<label class="cp">{{config.geti18n().SBPCORI0238}}</label>
+					</div>
+					
+					<div data-ng-if="utilService.isFalse(disableGroupAndRoles)" class="col-md-3 col-sm-3 col-xs-12 selection-panel"  data-ng-class="{ 'people-picker-group-selection-active' : selectedPicklist == 'ROLES' }" 
+							data-ng-click="peoplePickerGroupSelection('ROLES');">
+						<img src="/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-roles.png" alt="pp-user" class="reduce-opacity selection-panel-img" data-ng-if="selectedPicklist != 'ROLES'"></img>
+						<img src="/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-roles-selected.png" alt="pp-user" class="selection-panel-img" data-ng-if="selectedPicklist == 'ROLES'"></img>
+						<label class="cp">{{config.geti18n().SBPCORI0239}}</label>
+					</div>
+					
+					<!--  enable once the saved search feature is implemented -->
+					<!-- <div class="col-md-3 col-sm-3 col-xs-12">
+						<i class="fa fa-caret-down pull-right" aria-hidden="true"></i>
+						<i class="fa fa-align-justify pull-right" aria-hidden="true"></i>
+						<i class="fa fa-cog pull-right" aria-hidden="true"></i>
+					</div> -->
+					
+				</div>
+			</div>
+			
+			
+			<div class="people-picker-basic-search-panel">
+					<div class="row remove-margins">
+					  <div class="col-lg-12 col-sm-12 col-md-12 col-xs-12 remove-paddings">
+					    <div class="input-group">
+					      <div class="input-group-btn" data-ng-class="{'cursor-not-allowed' : selectedPicklist == 'ROLES' }">
+					        <button data-ng-disabled="selectedPicklist == 'ROLES'" type="button" class="btn btn-default dropdown-toggle dropdown-toggle-directory-list" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">{{selectedDirectory.componentName}}<span class="caret"></span></button>
+					        <ul class="dropdown-menu">
+					          <li data-ng-repeat="directory in directories">
+					          	<a data-ng-click="$parent.selectedDirectory = directory;">{{directory.componentName}}</a>
+					          </li>
+					        </ul>
+					      </div><!-- /btn-group -->
+					      <input type="text" class="form-control peoplepickerSearchText" aria-label="..." data-ng-model="peoplePickerSearchText" placeholder="{{config.geti18n().SBPCORI1017}}"> </input>
+					    </div><!-- /input-group -->
+					  </div><!-- /.col-lg-6 -->
+					</div><!-- /.row -->
+			</div>
+			
+			<div class="message-panel" data-ng-if="principalSearchList.length == 0 &amp;&amp; selectedPrincipalSearchList.length == 0">
+				<label class="bold"> {{config.geti18n().SBPCORI1037}}</label>
+			</div>
+			
+			<div class="people-picker-search-result-panel" data-ng-if="principalSearchList.length >0 || selectedPrincipalSearchList.length>0">
+				<div class="row remove-margins">
+					<div class="col-md-6 col-sm-6 col-xs-6 remove-paddings border">
+						<div class="row remove-margins">
+						 	<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings" style="padding:10px;">
+						 		<label>{{config.geti18n().SBPCORI1038}} </label>
+						 		<div class="divider"></div>
+						 		<div class="search-result-holder" data-ng-if="selectedPicklist == 'USERS'">
+							 		<div data-ng-repeat="result in principalSearchList" onfinishrender="searchResultLoaded" class="result-row">
+							 			<input type="checkbox" id="searchbox" value="{{result.userID}}"> </input>
+								 		<label>{{result.userName}} </label>
+							 		 	<div class="divider"></div>
+							 		</div>
+							 		 
+						 		</div>
+						 		<div class="search-result-holder" data-ng-if="selectedPicklist == 'GROUPS'">
+							 		<div data-ng-repeat="result in principalSearchList" onfinishrender="searchResultLoaded" class="result-row"> 
+							 			<input type="checkbox" id="searchbox" value="{{result.groupName}}"> </input>
+								 		<label>{{result.groupName}} </label>
+							 		 	<div class="divider"></div>
+							 		</div> 
+						 		</div>
+						 		
+						 		<div class="search-result-holder" data-ng-if="selectedPicklist == 'ROLES'">
+							 		<div data-ng-repeat="result in principalSearchList" onfinishrender="searchResultLoaded" class="result-row">  
+							 			<input type="checkbox" id="searchbox" value="{{result.roleName}}"> </input>
+								 		<label>{{result.roleName}} </label>
+							 		 	<div class="divider"></div>
+							 			
+							 		</div> 
+						 		</div>
+						 		
+						 		<div class="search-result-footer footer-min-height">
+						 			<div class="row remove-margins" data-ng-if="principalSearchList.length >0">
+						 				<div class="col-sm-4 col-md-4 col-xs-12 remove-paddings">
+						 					<div data-ng-if="!utilService.isFalse(config.params.multiselect)">
+							 					<input type="checkbox" class="select-all-btn-search"> </input>
+							 					<label>{{config.geti18n().SBPCORI0671}}</label>
+						 					</div>
+						 				</div>
+						 				
+						 				<div class="col-sm-4 col-md-4 col-xs-12 remove-paddings">
+						 					<div data-hint="{{config.geti18n().SBPCORI1144}}" class="hint--right">
+							 					<img alt="" src="/bcgadgetscommon/gadgets/peoplePicker/images/people-picker-show-more.png" class="people-picker-show-more" data-ng-click="showMore()" data-ng-if="paginationLocked == false"></img>
+						 					</div>
+						 				</div>
+						 				
+						 				<div class="col-sm-4 col-md-4 col-xs-12 remove-paddings pad-right-20">
+						 					<button type="button" class="bc-button fr move-selected-item" data-ng-click="moveSelectedItem();">{{config.geti18n().SBPCORI0694}}</button>
+						 				</div>
+						 				
+						 			</div>
+						 		</div>
+						 	</div>
+						 	
+						<!--  	<div class="col-md-5 col-sm-5 col-xs-5 remove-paddings">		
+						 		<div class="control-group pull-right">
+									<div class="controls">
+										<select class="full-width form-control" data-ng-model="config.params.searchResultSelection">
+											<option value="all"> All</option>
+											<option value="expert"> Expert</option>
+										</select>
+									</div>
+								</div>
+						 	</div> -->
+						 </div>
+
+					</div>
+					
+					<div class="col-md-6 col-sm-6 col-xs-6 remove-paddings border" style="border-left:none;">
+						<div class="row remove-margins">
+							<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings" style="padding:10px;">
+									<label>{{config.geti18n().SBPCORI1039}} </label>
+									<div class="divider"></div>
+								
+								<div class="selected-search-result-holder">
+									<div data-ng-if="selectedPrincipalSearchList.length > 0">
+											<div class="" data-ng-if="selectedPicklist == 'USERS'">
+										 		<div data-ng-repeat="result in selectedPrincipalSearchList" onfinishrender="searchResultLoaded" class="selected-result-row">
+										 			<input type="checkbox" id="searchbox" value="{{result.userID}}"> </input>
+											 		<label>{{result.userName}} </label>
+										 		 	<div class="divider"></div>
+										 		</div>
+										 		 
+									 		</div>
+									 		<div class="" data-ng-if="selectedPicklist == 'GROUPS'">
+										 		<div data-ng-repeat="result in selectedPrincipalSearchList" onfinishrender="searchResultLoaded" class="selected-result-row"> 
+										 			<input type="checkbox" id="searchbox" value="{{result.groupName}}"> </input>
+											 		<label>{{result.groupName}} </label>
+										 		 	<div class="divider"></div>
+										 		</div> 
+									 		</div>
+									 		
+									 		<div class="" data-ng-if="selectedPicklist == 'ROLES'">
+										 		<div data-ng-repeat="result in selectedPrincipalSearchList" onfinishrender="searchResultLoaded" class="selected-result-row"> 
+										 			<input type="checkbox" id="searchbox" value="{{result.roleName}}"> </input>
+											 		<label>{{result.roleName}} </label>
+										 		 	<div class="divider"></div>
+										 		</div> 
+									 		</div>
+							 		</div>
+						 		</div>	
+									 
+								 	<div class="selected-search-result-footer footer-min-height" >
+								 			<div class="row remove-margins" >
+								 				<div class="col-sm-4 col-md-4 col-xs-12 remove-paddings">
+								 					<div data-ng-if="selectedPrincipalSearchList.length >0 &amp;&amp; !utilService.isFalse(config.params.multiselect)">
+								 						<input type="checkbox" class="select-all-btn-remove"> </input>
+								 						<label>{{config.geti18n().SBPCORI0671}}</label>
+								 					</div>
+								 				</div>
+								 				
+								 				<div class="col-sm-4 col-md-4 col-xs-12 remove-paddings">
+								 					
+								 				</div>
+								 				
+								 				<div class="col-sm-4 col-md-4 col-xs-12 remove-paddings pad-right-20">
+								 					<button type="button" class="bc-button fr remove-selected-item" data-ng-click="removeSelectedItem();" data-ng-if="selectedPrincipalSearchList.length >0">{{config.geti18n().SBPCORI0252}}</button>
+								 				</div>
+								 				
+								 			</div>
+								 	</div>
+							</div>
+						</div>
+				
+					</div>
+				</div>
+			</div>
+			
+		</div>
+		
+		<div class="people-picker-footer-panel">
+			
+		</div>
+	</div>
+</html>

@@ -1,0 +1,104 @@
+<div data-ng-controller="CollaborationController">
+	<div class="modal-content">
+		<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+			{{::gadgetService.sharedService.i18n.SBPCORI0541}}
+			<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="closeCollaborationTask()" id="bc-ctask-close-btn"/>	
+		</div>
+		
+		<div class="modal-body">
+			<form class="form-horizontal" role="form" ng-submit="createChildTask()" data-ng-show="gadgetService.allowedCollaborationTasks">
+				<div class="form-group">
+					<label for="input-task-type" class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0542}}</label>
+					<div class="col-md-8">
+						<select class="form-control-modal" id="input-task-type" ng-model="childTask.taskTypeId">
+								<option value=""></option>
+								<option data-ng-repeat="aCT in gadgetService.allowedCollaborationTasks" value="{{aCT.taskTypeID}}">{{aCT.taskTypeName}}</option>
+						</select>
+					</div>
+				</div>
+				
+				<div class="form-group">
+					<label for="input-child-task-name"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0295}}</label>
+					<div class="col-md-8">
+						<input type="textbox" class="form-control-modal" id="input-child-task-name" data-ng-model="childTask.name"></input>
+					</div>
+				</div>
+				
+				<div class="form-group">
+					<label for="input-child-task-desc"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0325}}</label>
+					<div class="col-md-8">
+						<textarea class="form-control-modal" id="input-child-task-desc" data-ng-model="childTask.description"></textarea>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="input-child-task-priority"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0326}}</label>
+					<div class="col-md-8">
+						<select class="form-control-modal" id="input-child-task-priority" data-ng-model="childTask.priority">
+							<option value="0"></option>
+							<option value="4">{{::gadgetService.sharedService.i18n.SBPCORI0412}}</option>
+							<option value="3">{{::gadgetService.sharedService.i18n.SBPCORI0411}}</option>
+							<option value="2">{{::gadgetService.sharedService.i18n.SBPCORI0410}}</option>
+							<option value="1">{{::gadgetService.sharedService.i18n.SBPCORI0409}}</option>
+							<option value="0">{{::gadgetService.sharedService.i18n.SBPCORI0385}}</option>
+						</select>
+					</div>
+				</div>
+				<div class="form-group">
+					<label for="input-child-task-exp-date"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0327}}</label>								
+					<div class="col-sm-6 col-md-6 remove-padding-right">								
+						<quick-datepicker id="expireDate-child" data-ng-model="childTask.expireDate" 
+						value="{{expireDate}}"></quick-datepicker>																	
+					</div>								
+				</div>
+				<div class="form-group">
+					<label for="input-child-task-assign-to"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0328}}</label>								
+					<div class="col-sm-8 col-md-8 remove-padding-right">
+						<input type="text" id="collaboration-assign-to" class="form-control-modal" data-ng-model="childTask.assignTo" style="width:60%"></input>								
+						<button type="button" class="bc-button collaborationPeoplePicker" data-ng-click="gadgetService.launchPeoplePickerForCollaborationTask(partialsLoaderService.createCollaborationModalInstance.payload.parentTaskID)">{{::gadgetService.sharedService.i18n.SBPCORI0356}}</button>																
+					</div>								
+				</div>
+	
+				<div class="form-group">
+					<label for="input-child-task-schedule-date"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0727}}</label>								
+					<div class="col-sm-6 col-md-6 remove-padding-right">								
+						<quick-datepicker id="taskScheduleDate-child" data-ng-model="childTask.taskScheduleDate" 
+						value="{{taskScheduleDate}}"></quick-datepicker>																	
+					</div>								
+				</div>
+	
+				<div class="form-group">
+					<label for="input-child-task-queueTaskImmediate" style="padding-top:0px;"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0543}}</label>		
+					<div class="col-sm-8 col-md-8 remove-padding-right">
+						<input type="checkbox" id="input-child-task-queueTaskImmediate" data-ng-model="childTask.queueTaskImmediate" checked="checked"> </input>															
+					</div>	
+				</div>
+				
+				<div class="form-group">
+					<label for="input-child-task-isMandatory" style="padding-top:0px;"
+						class="col-md-4 control-label">{{::gadgetService.sharedService.i18n.SBPCORI0329}}</label>		
+					<div class="col-sm-8 col-md-8 remove-padding-right">
+						<input type="checkbox" id="input-child-task-isMandatory" data-ng-model="childTask.isMandatory"> </input>															
+					</div>	
+				</div>
+	
+	
+				<input type="text" name="parent-task-id" id="parent-task-id" style="display: none;" value="" data-ng-model="childTask.parentTaskID"> </input>
+	
+				<div class="modal-footer bc-gray-bg child-task-modal-footer">
+					<button type="submit" class="bc-button">{{::gadgetService.sharedService.i18n.SBPCORI0544}}</button>
+					<button type="button" class="bc-button bc-button-link" data-ng-click="closeCollaborationTask()" id="new-collaboration-modal-close">{{::gadgetService.sharedService.i18n.SBPCORI0205}}</button>
+				</div>
+				
+			</form>
+			<div data-ng-show="!gadgetService.allowedCollaborationTasks">{{::gadgetService.sharedService.i18n.SBPCORI0545}}</div>
+		</div>
+	
+	</div>
+</div>

@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskChildDetails</gadgetName>
+  <gadgetTitle>Task Child Details</gadgetTitle>
+  <gadgetSettingsTitle>Task Child Details Settings</gadgetSettingsTitle>
+  <gadgetDescription>Child tasks of a task instance</gadgetDescription>
+  <gadgetID>72EC9DD1_FFE4_1034_808E_1</gadgetID>
+  <gadgetModules>
+    <module>taskChildDetails_72EC9DD1_FFE4_1034_808E_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/taskChildDetails/scripts/config.js</script><script>/gadgets/taskChildDetails/scripts/controller.js</script><script>/gadgets/taskChildDetails/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskChildDetails/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskChildDetails/images/default.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/wm_bcgadgets_task/taskChildDetails</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish/>
+      <subscribe/>
+    </events>
+    
+    <configParams type="dependencies">
+      
+    </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskChildDetails</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+      <configParam>
+        <key>frameLess</key>
+        <value>false</value>
+      </configParam>
+    </configParams>
+  </parameters>
+</gadgetDefinition>

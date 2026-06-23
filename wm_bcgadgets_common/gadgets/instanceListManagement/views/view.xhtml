@@ -1,0 +1,379 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>List Management</title>
+</head>
+<body>
+
+<div data-uuid="{{uuid}}" class="instance-list-management">
+	<div data-ng-show="isConfigEmpty == false" data-ng-include="'/bcgadgetscommon/gadgets/instanceListManagement/views/TLM.xhtml'"/>
+	<div class="no-data bold tac" data-ng-show="isConfigEmpty == true">{{::config.geti18n().SBPCORI0656}}</div>
+	
+	<!--  PLM Column Configuration Modal -->
+	<div class="modal fade bs-modal-lg plm-column-selections" id="plm-column-selections" tabindex="-1" aria-labelledby="myModalLabel" uuid="{{uuid}}">
+		<div class="modal-dialog" style="width:500px">
+			<div class="modal-content">
+				
+				<!-- Modal header -->
+				<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">{{::config.geti18n().SBPCORI0620}}</div>
+					<div class="modal-alert-header">
+						<div class="pad-all-5">
+							<button type="button" class="bc-button" id="plm-column-selections-select-all">{{::config.geti18n().SBPCORI0671}}</button>
+							<button type="button" class="bc-button" id="plm-column-selections-deselect-all">{{::config.geti18n().SBPCORI0672}}</button>
+						</div>
+						<div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0621}} {{sharedService.getListManagementMaxColumns(sharedService.getConstantValue('PREFERENCE_CONSTANTS','PROCESS_LIST_MANAGEMENT_MAX_COLUMNS'))}} {{::config.geti18n().SBPCORI0622}}
+							<div class="inline bold plm-max-limit-holder hide"> {{::config.geti18n().SBPCORI0754}}</div>
+						</div>
+				</div>
+				
+				<!-- Modal Body -->
+				<div class="modal-body" style="padding-top:0px">
+						<div class="row">
+							<div class="col-sm-12 col-md-12 col-xs-12">
+								<ul class="list-group move" listorder="listorder">
+									  <li  class="list-group-item plm-columns" data-ng-repeat="key in sharedService.getUserPreferenceByName(sharedService.getConstantValue('PREFERENCE_CONSTANTS','PROCESS_LIST_MANAGEMENT_DEFAULT_COLUMNS'))">
+									  	<div style="padding-right:10px" >
+									  	<input type="checkbox" class="fl" checked="checked" elementVal="{{key}}" data-ng-disabled="key=='CUSTOM ID PROCESS' || key=='STATUS' "></input>
+									  	<span class="column-config-text">{{sharedService.plmDefaultColumnsHeaders[key]}}</span>
+									  	</div>	
+									  </li>
+										
+										<li  class="list-group-item plm-columns" data-ng-repeat="key in sharedService.getPLMNotSelectedColumns()">
+											 <div style="padding-right:10px">
+											  	<input type="checkbox" class="fl" elementVal="{{key}}"></input>
+											  	<span class="column-config-text">{{sharedService.plmDefaultColumnsHeaders[key]}}</span>
+											 </div>	
+										</li> 
+									   
+								</ul>
+							</div>
+						</div>
+					</div>
+				
+				
+				<!-- Modal Footer -->
+				<div class="modal-footer bc-gray-bg">
+						<button type="button" class="bc-button" data-dismiss="modal"
+							id="apply-plm-column-selections">{{::config.geti18n().SBPCORI0253}}</button>
+						<button type="button" class="bc-button bc-button-link" data-dismiss="modal">{{::config.geti18n().SBPCORI0205}}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+	<!-- TLM Column Configuration Modal -->
+		<div class="modal fade bs-modal-lg tlm-column-selections" id="lm-column-selections-{{uuid}}"
+			tabindex="-1" aria-labelledby="myModalLabel" >    <!-- id="lm-column-selections-{{uuid}}" -->
+			<div class="modal-dialog" style="width:500px">
+				<div class="modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">{{::config.geti18n().SBPCORI0620}}</div>
+					<div class="modal-alert-header">
+						<div class="pad-all-5">
+							<button type="button" class="bc-button" id="tlm-column-selections-select-all">{{::config.geti18n().SBPCORI0671}}</button>
+							<button type="button" class="bc-button" id="tlm-column-selections-deselect-all">{{::config.geti18n().SBPCORI0672}}</button>
+						</div>
+						<div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0621}} {{config.getListManagementMaxColumns()}} {{::config.geti18n().SBPCORI0622}}
+							<div class="inline bold tlm-max-limit-holder hide"> {{::config.geti18n().SBPCORI0754}}</div>
+						</div>
+					</div>
+					<div class="modal-body" style="padding-top:0px">
+						<div class="row">
+							<div class="col-sm-12 col-md-12 col-xs-12">
+							<!-- <div data-ng-if="!columnConfigForCase"> -->
+							<div>
+								<ul class="list-group move" lmlistorder="lmlistorder"> <!-- data-ng-init="config.lmSettingsService.getSelectedColumns(config);config.lmSettingsService.getNonSelectedColumns(config)" -->
+										<li class="list-group-item tlm-columns" 
+											data-ng-repeat="key in config.params.selectedColumns">
+											<div style="padding-right: 10px">
+												<input type="checkbox"  class="fl" checked="checked" elementVal="{{key}}" data-ng-disabled="key == 'TASK ID' || key =='STATUS'"></input>
+												<span class="column-config-text">{{key}}</span>
+											</div>
+										</li>
+										
+										<li class="list-group-item tlm-columns"
+											data-ng-repeat="key in config.params.businessSelectedColumns" >
+											<div style="padding-right: 10px">
+												<input type="checkbox" class="fl" checked="checked" businessDataElementVal="{{key}}"></input> 
+												<span class="column-config-text">{{key}}</span> 
+												<span class="badge badge-business-data fr">{{::config.geti18n().SBPCORI0160}}</span>
+											</div>
+										</li>
+										
+										<li class="list-group-item tlm-columns"
+											data-ng-repeat="key in config.params.businessNonSelectedColumns" >
+											<div style="padding-right: 10px">
+												<input type="checkbox" class="fl" businessDataElementVal="{{key}}"></input> 
+												<span class="column-config-text">{{key}}</span> 
+												<span class="badge badge-business-data fr">{{::config.geti18n().SBPCORI0160}}</span>
+											</div>
+										</li>
+										
+										<li class="list-group-item tlm-columns"
+											data-ng-repeat="key in config.params.nonSelectedColumns">
+											<div style="padding-right: 10px">
+												<input type="checkbox" class="fl" elementVal="{{key}}"></input>
+												<span class="column-config-text">{{key}}</span>
+											</div>
+										</li>
+									   
+								</ul>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="modal-footer bc-gray-bg">
+						<button type="button" class="bc-button" data-dismiss="modal"
+							id="apply-column-selections">{{::config.geti18n().SBPCORI0253}}</button>
+						<button type="button" class="bc-button bc-button-link" data-dismiss="modal">{{::config.geti18n().SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		
+			<!-- TLM INBOX Column Configuration Modal -->
+		<div class="modal fade bs-modal-lg tlm-column-selections" id="lm-inbox-column-selections-{{uuid}}-{{config.params.type}}"
+			tabindex="-1" aria-labelledby="myModalLabel" >
+			<div class="modal-dialog" style="width:500px">
+				<div class="modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">{{::config.geti18n().SBPCORI0620}}</div>
+					<div class="modal-alert-header">
+						<div class="pad-all-5">
+							<button type="button" class="bc-button" id="tlm-column-selections-select-all">{{::config.geti18n().SBPCORI0671}}</button>
+							<button type="button" class="bc-button" id="tlm-column-selections-deselect-all">{{::config.geti18n().SBPCORI0672}}</button>
+						</div>
+						<div class="alert-sm alert-info">{{::config.geti18n().SBPCORI0621}} {{sharedService.getListManagementMaxColumns(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASK_LIST_MANAGEMENT_MAX_COLUMNS'))}} {{::config.geti18n().SBPCORI0622}}
+							<div class="inline bold tlm-max-limit-holder hide"> {{::config.geti18n().SBPCORI0754}}</div>
+						</div>
+					</div>
+					<div class="modal-body" style="padding-top:0px">
+						<div class="row">
+							<div class="col-sm-12 col-md-12 col-xs-12">
+							<!-- <div data-ng-if="!columnConfigForCase"> -->
+							<div>
+								<ul class="list-group move" listorder="listorder">
+									  <li  class="list-group-item tlm-columns" data-ng-repeat="key in sharedService.getTLMSelectedColumnsPerTaskType(config.params.typeId)">
+									  	<div style="padding-right:10px" >
+									  	<input type="checkbox" class="fl" checked="checked" elementVal="{{key}}" data-ng-disabled="key == sharedService.getTLMSelectedColumnsPerTaskType(config.params.typeId)[0] || key=='STATUS'"></input>
+									  	<span class="column-config-text">{{key}}</span>
+									  	</div>	
+									  </li>
+										<li class="list-group-item tlm-columns" data-ng-repeat="key in sharedService.getTLMSelectedBusinessDataColumnsPerTaskType(config.params.typeId)">
+											<div style="padding-right: 10px">
+												<input type="checkbox" checked="checked" class="fl" businessDataElementVal="{{key}}"></input> 
+												<span class="column-config-text">{{key}}</span> 
+												<span class="badge badge-business-data fr">{{::config.geti18n().SBPCORI0160}}</span>
+											</div>
+										</li>
+										<li class="list-group-item tlm-columns" data-ng-repeat="key in sharedService.getTLMNotSelectedBusinessDataColumnsPerTaskType(config.params.typeId)">
+											<div style="padding-right: 10px">
+												<input type="checkbox" class="fl" businessDataElementVal="{{key}}"></input>
+												 <span class="column-config-text">{{key}}</span>
+												 <span class="badge badge-business-data fr">{{::config.geti18n().SBPCORI0160}}</span>
+											</div>
+										</li>
+										<li  class="list-group-item tlm-columns" data-ng-repeat="key in sharedService.getTLMNotSelectedColumnsPerTaskType(config.params.typeId)">
+											 <div style="padding-right:10px">
+											  	<input type="checkbox" class="fl" elementVal="{{key}}"></input>
+											  	<span class="column-config-text">{{key}}</span>
+											 </div>	
+										</li> 
+									   
+								</ul>
+								</div>
+								<!-- <div data-ng-if="columnConfigForCase">
+									<ul class="list-group move" listorder="listorder">
+										 <li  class="list-group-item tlm-columns" data-ng-repeat="key in caseColumnsSelected">
+									  	<div style="padding-right:10px" >
+									  	<input type="checkbox" class="fl" checked="checked" elementVal="{{key}}" data-ng-disabled="key=='CASE ID' || key=='STATUS' "></input>
+									  	<span class="column-config-text">{{key}}</span>
+									  	</div>
+									  	<li  class="list-group-item tlm-columns" data-ng-repeat="key in caseColumnsNotSelected">
+									  	<div style="padding-right:10px">
+									  	<input type="checkbox" class="fl" elementVal="{{key}}"></input>
+									  	<span class="column-config-text">{{key}}</span>
+									  	</div>	
+									  </li>	
+									  </li>
+									</ul>
+								</div> -->
+							</div>
+						</div>
+					</div>
+					<div class="modal-footer bc-gray-bg">
+						<button type="button" class="bc-button" data-dismiss="modal"
+							id="apply-column-selections">{{::config.geti18n().SBPCORI0253}}</button>
+						<button type="button" class="bc-button bc-button-link" data-dismiss="modal">{{::config.geti18n().SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+	
+		<!--New Saved Search dialog-->
+		<div sbpdialog="sbpdialog" modal-id="createSaveSearchModallm" class="hidden" footer-button-ok-class="disable-button" footer-buttons="{{::config.geti18n().SBPCORI0201}},{{::config.geti18n().SBPCORI0205}}" footer-button-ok-id="createSaveSearchOkClicklm" footer-button-cancel-id="createSavedSearchCancelClicklm" header-text="{{::config.geti18n().SBPCORI0059}}">
+			<div class="modal-body">
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="lm-cu-saved-search-name" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0613}}</label>
+					</div>
+				</div>
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings ">
+						<input class="full-width lm-savedSearchName_class" type="text" placeholder="{{::config.geti18n().SBPCORI0845}}" id="lm-savedSearchName" data-ng-model="isShowSave" data-ng-change="isValidSavedSearchNamelm()"> </input>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="lm-cu-saved-search-desc" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0612}}</label>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<textarea class="full-width lm-savedSearchDesc_class" id="lm-savedSearchDesc"></textarea>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="lm-cu-saved-search-access" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0616}}</label>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="lm-allocSavedSearchradioGroup" id="lm-publicSavedSearch" value="true"  class="vAlign-sub lm-publicSavedSearch_class">{{::config.geti18n().SBPCORI0615}}</input>
+						</label>
+					</div>
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="lm-allocSavedSearchradioGroup" id="lm-privateSavedSearch" value="false" checked="checked" class="vAlign-sub lm-privateSavedSearch_class">{{::config.geti18n().SBPCORI0614}}</input>
+						</label>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="lm-cu-saved-search-shared" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0619}}</label>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="lm-shareSavedSearchradioGroup" id="lmSavedSearch" value="true"  class="vAlign-sub">{{::config.geti18n().SBPCORI0618}}</input>
+						</label>
+					</div>
+				</div>	
+				<div class="row remove-margins">
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="lm-shareSavedSearchradioGroup" id="tasktypelmSavedSearch" value="false" checked="checked" class="vAlign-sub">{{::config.geti18n().SBPCORI0617}}</input>
+						</label>
+					</div>	
+				</div>
+			</div>
+		</div>
+		
+		<div sbpdialog="sbpdialog" modal-id="lm-createSaveSearchModal" class="hidden" footer-button-ok-class="disable-button" footer-buttons="{{::config.geti18n().SBPCORI0201}},{{::config.geti18n().SBPCORI0205}}" footer-button-ok-id="lm-createSaveSearchOkClick" footer-button-cancel-id="lm-createSavedSearchCancelClick" header-text="{{::config.geti18n().SBPCORI0059}}">
+			<div class="modal-body">
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="lm-cu-saved-search-name" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0613}}</label>
+					</div>
+				</div>
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings ">
+						<input class="full-width lm-savedSearchName_class" type="text" placeholder="{{::config.geti18n().SBPCORI0845}}" id="lm-savedSearchName" data-ng-model="isShowSave" data-ng-change="isValidSavedSearchNamelm()"> </input>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="lm-cu-saved-search-desc" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0612}}</label>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<textarea class="full-width lm-savedSearchDesc_class" id="lm-savedSearchDesc"></textarea>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="lm-savedSearchradioGroup" id="lm-publicSavedSearch" value="true"  class="vAlign-sub publicSavedSearch_class">{{::config.geti18n().SBPCORI0611}}</input>
+						</label>
+					</div>
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="lm-savedSearchradioGroup" id="lm-privateSavedSearch" value="false" checked="checked" class="vAlign-sub lm-privateSavedSearch_class">{{::config.geti18n().SBPCORI0609}}</input>
+						</label>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		
+		<!--  New Saved search dialog for PLM Search -->
+		<div sbpdialog="sbpdialog" modal-id="createSaveSearchModalPlm-{{uuid}}" class="hidden" footer-button-ok-class="disable-button" footer-buttons="{{::config.geti18n().SBPCORI0201}},{{::config.geti18n().SBPCORI0205}}" footer-button-ok-id="createSaveSearchOkClickPlm-{{uuid}}" footer-button-cancel-id="createSavedSearchCancelClickPlm-{{uuid}}" header-text="{{::config.geti18n().SBPCORI0059}}">
+			<div class="modal-body" data-ng-init="initOrClearPLMSavedSearchModel()">
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="bc-cu-saved-search-name-plm" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0613}}</label>
+					</div>
+				</div>
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings ">
+						<input class="full-width savedSearchName_class" type="text" placeholder="{{::config.geti18n().SBPCORI0845}}" id="savedSearchNamePlm-{{uuid}}" data-ng-model="savedSearchNamePlmText" data-ng-change="isValidSavedSearchNameInPlm(uuid)"> </input>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="bc-cu-saved-search-name-plm" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0612}}</label>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<textarea class="full-width savedSearchDesc_class" id="savedSearchDescPlm" data-ng-model="savedSearchDescPlmText"></textarea>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<label id="bc-cu-saved-search-name-plm" class="col-sm-12 col-md-12 col-xs-12 remove-paddings">{{::config.geti18n().SBPCORI0616}}</label>
+					</div>
+				</div>
+				
+				<div class="row remove-margins">
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="allocSavedSearchradioGroup" id="publicSavedSearchPlm" data-ng-model="plmSavedSearchType" value="true" data-ng-checked="plmSavedSearchType == 'true'" class="vAlign-sub publicSavedSearch_class">{{::config.geti18n().SBPCORI0615}}</input>
+						</label>
+					</div>
+					<div class="col-sm-6 col-md-6 col-xs-6 remove-paddings">
+						<label>
+							<input type="radio" name="allocSavedSearchradioGroup" id="privateSavedSearchPlm" data-ng-model="plmSavedSearchType" value="false" data-ng-checked="plmSavedSearchType == 'false'" class="vAlign-sub privateSavedSearch_class">{{::config.geti18n().SBPCORI0614}}</input>
+						</label>
+					</div>
+				</div>
+			
+			</div>
+		</div>
+	
+	<!-- For clm configuration modal -->
+	<div data-ng-if="config.params.type=='clm'" >
+		<div listorder="listorder" type="clm"></div>
+	</div>
+</div>
+</body>
+</html>
+

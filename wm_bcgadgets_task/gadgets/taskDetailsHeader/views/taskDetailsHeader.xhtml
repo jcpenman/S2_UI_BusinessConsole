@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Task Details</title>
+</head>
+<body>
+	
+	<div class="row" data-ng-class="isGadgetLoadingError ? 'disable-actions' :''">
+		<div class="col-md-5 col-sm-6 col-xs-6 remove-paddings">
+			<div class="row remove-margins">
+				<div class="col-md-6 col-sm-11 col-xs-11 task-details-t1">
+					{{taskDetails.taskType.taskTypeName}}
+				</div>
+				<div class="col-md-12 col-sm-12 col-xs-12 task-details-t2">
+					<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskId'">{{::config.geti18n().SBPCORI0303}} {{taskDetails.id}}</div>
+					<div data-ng-if="userPreferences.taskTypeDefaultId == 'customId'">{{::config.geti18n().SBPCORI0406}} {{taskDetails.customTaskID}}</div>
+					<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskName'">{{::config.geti18n().SBPCORI0407}} {{taskDetails.name}}</div>
+					
+					<span ng-show="taskDetails.m_parentTaskID !='0'">{{::config.geti18n().SBPCORI0408}}
+						<div class="inline parent-link" data-ng-click="gadgetService.launchTaskDetailsModal(taskDetails.m_parentTaskID,taskDetails.taskTypeId)"> {{taskDetails.m_parentTaskID}})
+						</div>
+					</span>
+				</div>
+			</div> 
+		</div>
+
+		<!-- Div for the actions,priority and status -->
+		<div class="col-md-6 col-sm-7 col-xs-7 remove-paddings no-wrap fr">
+			<div class="fr" style="padding-right : 100px;">
+			<!-- Div for actions -->
+			<div class="btn-group" data-ng-if="utilService.isTrue(permissionService.globalPermissions.canViewTaskDetailActions)">
+				<button id = "bc-td-actions-dropdown"
+					class="btn btn-default  btn-sm  actionsMenu"
+					type="button" data-toggle="dropdown" source="{{taskDetailsSource}}">{{::config.geti18n().SBPCORI0359}} </button>
+				<button type="button" class="btn btn-default btn-sm dropdown-toggle bc-split-button bc-split-gray-button" data-toggle="dropdown">
+  							<span class="caret white-caret"></span>
+  							<span class="sr-only">{{::config.geti18n().SBPCORI0383}}</span>
+						</button>
+					 
+				<ul class="dropdown-menu" role="menu" id = "bc-td-actions-dropdown-list">
+
+					<li ng-show="suspendPermission"><a href=""
+						ng-click="invokeTaskAction(taskDetails.id,'suspend','',true)">{{::config.geti18n().SBPCORI0361}}</a></li>
+
+					<li ng-show="resumePermission"><a href=""
+						ng-click="invokeTaskAction(taskDetails.id,'resume','',true)">{{::config.geti18n().SBPCORI0360}}</a></li>
+
+					<li ng-show="assignPermission" data-ng-click="assignTask()"><a href="">{{::config.geti18n().SBPCORI0362}}</a></li>
+
+					<li ng-show="viewAcceptButton"><a href="" data-ng-click="acceptTaskConfirmDialog(taskDetails.id)">{{::config.geti18n().SBPCORI0306}}</a></li>
+
+					<li ng-show="viewAcceptButton"><a href="" data-ng-click="acceptFor()">{{::config.geti18n().SBPCORI0363}}</a></li>
+
+					<li ng-show="resubmitPermission"><a href=""
+						data-ng-click="invokeTaskAction(taskDetails.id,'resubmit','',true)">{{::config.geti18n().SBPCORI0364}}</a></li>
+
+					<li ng-show="setStatusPermission" class="dropdown-submenu"><a
+						href="">{{::config.geti18n().SBPCORI0365}}</a>
+
+						<ul class="dropdown-menu" role="menu">
+
+							<li ng-show="activePermission"><a href=""
+								data-ng-click="invokeTaskAction(taskDetails.id,'setStatus','active',true)">{{::config.geti18n().SBPCORI0366}}</a></li>
+
+
+							<li ng-show="cancelPermission"><a href=""
+								data-ng-click="invokeTaskAction(taskDetails.id,'setStatus','cancelled',true)">{{::config.geti18n().SBPCORI0367}}</a></li>
+
+
+							<li ng-show="completePermission"><a href=""
+								data-ng-click="invokeTaskAction(taskDetails.id,'setStatus','completed',true)">{{::config.geti18n().SBPCORI0368}}</a></li>
+
+
+
+							<li ng-show="errorPermission"><a href=""
+								data-ng-click="invokeTaskAction(taskDetails.id,'setStatus','error',true)">{{::config.geti18n().SBPCORI0369}}</a></li>
+
+
+
+							<li ng-show="expiredPermission"><a href=""
+								data-ng-click="invokeTaskAction(taskDetails.id,'setStatus','expired',true)">{{::config.geti18n().SBPCORI0370}}</a></li>
+
+
+
+							<li ng-show="suspendPermission"><a href=""
+								data-ng-click="invokeTaskAction(taskDetails.id,'setStatus','suspended',true)">{{::config.geti18n().SBPCORI0371}}</a></li>
+
+						</ul></li>
+
+					<li ng-show="deletePermission"><a href=""
+						data-ng-click="invokeTaskAction(taskDetails.id,'delete')">{{::config.geti18n().SBPCORI0372}}</a></li>
+
+					
+					<li ng-show="delegatePermission"><a href="" data-ng-click="delegateTask()">{{::config.geti18n().SBPCORI0373}}</a></li>
+
+
+					<li ng-show="removeDelegatePermission"><a href="" data-ng-click="invokeTaskAction(taskDetails.id,'removeDelegate','',true)">{{::config.geti18n().SBPCORI0374}}</a></li>
+					
+					<li ng-show="createCollaborationPermission"><a href="" data-ng-click="gadgetService.createNewCollaborationTask(taskDetails.id);">{{::config.geti18n().SBPCORI0375}}</a></li>
+					<li ng-show="createGroupTaskPermission"><a class="cp" data-ng-click="gadgetService.launchCreateGroupTaskModal({'taskId':taskDetails.id,'defaultColumnValue':defaultColumnValue},false,'TASK_DETAILS');">{{::config.geti18n().SBPCORI0376}}</a></li>	
+						
+
+				</ul>
+			</div>
+			<!-- ########################Div for actions ENDS HERE######################## -->
+
+			<!-- Div for priority -->
+			<div class="btn-group" data-ng-if="utilService.isTrue(permissionService.globalPermissions.canViewTaskDetailPriority)">
+				<button class="btn  {{taskDetails.priorityColor}} btn-sm"
+					id="bc-td-priority-dropdown" type="button" data-toggle="dropdown">
+					{{::config.geti18n().SBPCORI0384}} {{sharedService.getPriorityLocalizedString(taskDetails.priorityName)}}
+				</button>
+				<button type="button"
+					class="btn {{taskDetails.priorityColor}} {{isDefaultColor(taskDetails.priorityColor) }} btn-sm dropdown-toggle bc-split-button bc-split-gray-button"
+					data-toggle="dropdown">
+					<span class="caret white-caret"></span> <span class="sr-only">{{::config.geti18n().SBPCORI0383}}</span>
+				</button>
+				<ul class="dropdown-menu pull-right" id = "bc-td-priority-dropdown-list">
+					<li><a href="" data-ng-click="setPriority(0);updatePriority('none');">{{::config.geti18n().SBPCORI0385}}</a></li>
+						<li><a href="" data-ng-click="setPriority(1);updatePriority('critical');">{{::config.geti18n().SBPCORI0409}}</a></li>
+						<li><a href="" data-ng-click="setPriority(2);updatePriority('high');">{{::config.geti18n().SBPCORI0410}}</a></li>
+						<li><a href="" data-ng-click="setPriority(3);updatePriority('medium');">{{::config.geti18n().SBPCORI0411}}</a></li>
+						<li><a href="" data-ng-click="setPriority(4);updatePriority('low');">{{::config.geti18n().SBPCORI0412}}</a></li>
+				</ul>
+			</div>
+			<!-- Div for priority ENDS HERE-->
+
+			<!-- Div for status -->
+			<div class="btn-group task-details-status-panel">
+				<span class="status" id = "bc-td-task-status"><label class="pull-right-5 remove-margins" data-ng-class="!isInstanceDetails ? 'task-details-status' : ''">{{::config.geti18n().SBPCORI0389}}</label>{{sharedService.getStatusLocalizedString(taskDetails.status)}}</span><span><img
+				    class="{{taskDetails.statusIconSrc}}" src="" alt=""  style="padding-left: 5px;"/></span>
+			</div>
+			<!-- Div for status ENDS HERE-->
+			
+			<!-- Div for duration -->
+			<div class="btn-group task-details-status-panel" data-hint="{{taskDetails.duration.hoverString}}" data-ng-class="!isInstanceDetails ? 'hint--right' : 'hint--top'">
+				<span class="status" id = "bc-td-task-duration"><label class="pull-right-5 remove-margins" data-ng-class="!isInstanceDetails ? 'task-details-status' : ''">{{::config.geti18n().SBPCORI0413}} </label>
+				<i class="fa fa-clock-o" style="color : rgb(186, 183, 183) ; font-size : 20px ; vertical-align : middle"></i>
+				<span class="durationValue remove-margins">{{taskDetails.duration.durationValue}}</span>
+				<span class="durationSuffix pull-right-5 remove-margins">{{taskDetails.duration.durationSuffix}}</span>
+				</span>
+			</div>
+			<!-- Div for duration ENDS HERE-->
+		</div>
+		</div>
+				<!-- ########################Div for the actions,priority and status ENDS HERE######################## -->
+	</div>
+	
+	<div class="row remove-margins">
+		<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+			<div class="no-data bold tac" data-ng-show="isGadgetLoadingError == true">{{::config.geti18n().SBPCORI0656}}</div>
+		</div>
+	</div>
+</body>
+</html>

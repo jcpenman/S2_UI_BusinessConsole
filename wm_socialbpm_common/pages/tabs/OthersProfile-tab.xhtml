@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Business Console</title>
+</head>
+<body>
+	<div class="row tab-content" data-ng-controller="ProfileController">
+
+		<div class="row">
+			<div class="col-sm-8">
+				<div class="panel panel-default">
+					<div class="panel-heading cp">
+						<div class="row">
+							<div class="col-md-2">
+								<div id="profile-edit" class="profile-menu" data-toggle="modal"
+									data-ng-init="getUserProfilePicURL(userProfile.userID)">
+									<img height="50" width="50" id="profileTabProfilePic"
+										data-ng-model="userProfile.profilePic"
+										data-ng-src="{{profilePicMap[userProfile.userID]}}?{{currentTimeMills}}" />
+								</div>
+							</div>
+							<div class="col-md-9 col-sm-9 col-xs-9" data-toggle="collapse"
+								data-target="#acr-profile">
+								<div class="row">
+									<label for="profile-username" id="bc-profile-user-label"
+										class="col-sm-12 col-md-12 col-xs-12 bc-label profile-header">{{::i18n.SBPCORI0206}}
+										{{userProfile.firstName}} {{userProfile.lastName}}</label>
+								</div>
+
+								<div class="row">
+									<label for="profile-email" id="bc-profile-email-label"
+										class="col-sm-12 col-md-12 col-xs-12 bc-label">{{::i18n.SBPCORI0207}}
+										<u class="cp icon-clor-blue">{{userProfile.email}}</u>
+									</label>
+								</div>
+
+								<div class="row">
+									<label for="profile-phonenumber"
+										id="bc-profile-phonenumber-label"
+										class="col-sm-12 col-md-12 col-xs-12 bc-label">{{::i18n.SBPCORI0208}}{{getAlignedPhoneNumber(userProfile.phone1AreaCode,
+										userProfile.phone1Number)}} </label>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div id="acr-profile" class="panel-collapse collapse in">
+						<div class="panel-body">
+							<div class="col-sm-12 col-md-12 col-xs-12">
+								<div class="stream_content" id="loader-container">
+									<img src="/socialBPM/images/common/ajax-loader.gif"
+										class="loader-img" style="display: none" />
+									<form class="form-horizontal" role="form">
+
+										<div class="form-group">
+											<label id="bc-userid-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0209}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label id="bc-loggedin-userid-label" class="bc-label">{{userProfile.userID}}</label>
+											</div>
+										</div>
+
+
+										<div class="form-group">
+											<label id="bc-firstName-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0210}}
+												 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder"
+												id="bc-firstName-text">
+												<label class="bc-label">{{userProfile.firstName}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label id="bc-middleName-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0211}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder"
+												id="bc-middleName-text">
+												<label class="bc-label">{{userProfile.middleName}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label id="bc-lastName-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0212}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder"
+												id="bc-lastName-text">
+												<label class="bc-label">{{userProfile.lastName}}</label>
+											</div>
+										</div>
+
+										<div class="form-group">
+											<label id="bc-email-add-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">E-{{::i18n.SBPCORI0213}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder"
+												id="bc-email-text">
+												<label class="bc-label">{{userProfile.email}}</label>
+											</div>
+										</div>
+
+										<div class="form-group">
+											<label for="title" id="bc-title-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0214}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label id="bc-title-dropdown" class="bc-label">{{userProfile.title}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="nameSuffix" id="bc-nameSuffix-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0215}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label id="bc-nameSuffix-dropdown" class="bc-label">{{userProfile.nameSuffix}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="lang" id="bc-locale-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0216}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label id="bc-locale-dropdown" class="bc-label">{{userProfile.locale}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="address1" id="bc-address-label1"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0217}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.address1}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="address2" id="bc-address2-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0218}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.address2}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="customAddress" id="bc-customAddress-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0219}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.customAddress}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="city" id="bc-city-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0220}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.city}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="province" id="bc-province-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0221}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.province}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="territory" id="bc-PostalCode-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0222}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.postalCode}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="regionid" id="bc-regionid-dropdown-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0223}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.regionId}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1AreaCode" id="bc-phone1AreaCode-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0224}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.phone1AreaCode}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1Number" id="bc-phone1Number-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0225}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.phone1Number}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1Extension" id="bc-phone1Extension-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0226}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.phone1Extension}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="phone1CountryCode"
+												id="bc-phone1CountryCode-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0227}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.phone1CountryCode}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id="bc-dateFormats-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0228}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.defaultDateFormat}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id="bc-timeFormats-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0229}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.defaultTimeFormat}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id="bc-timeZones-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0230}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.defaultTimeZone}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id="bc-numberFormats-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0231}}
+											 </label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.defaultNumberFormat}}</label>
+											</div>
+										</div>
+										<div class="form-group">
+											<label for="" id="bc-currencyFormats-label"
+												class="col-sm-4 col-md-4 col-xs-4 control-label normal">{{::i18n.SBPCORI0232}}
+											</label>
+											<div class="col-sm-8 col-md-8 col-xs-8 bc-label-holder">
+												<label class="bc-label">{{userProfile.defaultCurrencyFormat}}</label>
+											</div>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-sm-4">
+				<div class="well no-border no-bgcolor" style="margin-bottom:45px;">
+					<button class="bc-button bc-button-back" data-ng-click="sharedService.routeToPreviousPage()">{{::i18n.SBPCORI1056}}</button>
+				</div>
+				<div class="panel panel-default">
+					<div class="panel-heading cp" data-target="#acr-groups"
+						data-toggle="collapse">
+						<h4 id="bc-panel-title-groups" class="panel-title">{{::i18n.SBPCORI0238}}</h4>
+					</div>
+
+					<div id="acr-groups" class="panel-collapse collapse in">
+						<div class="panel-body">
+							<label data-ng-show="isGroupsAvailable"> {{::i18n.SBPCORI0234}} 
+							</label>
+							<div class="col-sm-12 col-md-12 col-xs-12"
+								data-ng-repeat="group in groups">
+								<ul>
+									<li>{{group}}</li>
+								</ul>
+							</div>
+
+						</div>
+					</div>
+				</div>
+
+				<div class="panel panel-default">
+					<div class="panel-heading cp" data-target="#acr-members"
+						data-toggle="collapse">
+						<h4 id="bc-panel-title-roles" class="panel-title">{{::i18n.SBPCORI0239}}</h4>
+					</div>
+
+					<div id="acr-members" class="panel-collapse collapse in">
+						<div class="panel-body">
+							<label data-ng-show="isRolesAvailable"> {{::i18n.SBPCORI0236}}
+								</label>
+							<div class="col-sm-12 col-md-12 col-xs-12"
+								data-ng-repeat="role in roles">
+								<ul>
+									<li>{{role}}</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

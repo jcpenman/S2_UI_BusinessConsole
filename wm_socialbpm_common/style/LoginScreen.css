@@ -1,0 +1,118 @@
+@CHARSET "ISO-8859-1";
+
+.LoginScreenDialog {
+    bottom: 33px;
+    min-height: 446px;
+    top: 73px;
+    width: 100%;
+}
+.login-view {
+    background-color: #F0F0F0;
+    border: 1px solid #D9D9D9;
+    border-radius: 11px 0 11px 0;
+    display: inline-block;
+    min-width: 350px;
+    padding: 40px 28px;
+    width: 400px;
+}
+.product-image {
+    margin-bottom: 40px;
+}
+.input-view {
+    background-color: #FFFFFF;
+    background-position: 15px center;
+    background-repeat: no-repeat;
+    border: 1px solid #BBBBBB;
+    height: 45px;
+}
+#pw-input-view {
+    background-image: url("images/UserPassword.png");
+}
+#user-input-view {
+    background-image: url("images/UserName.png");
+}
+.input-label {
+    border: 0 none;
+    color: #999999;
+    cursor: text;
+    font-size: 18px;
+    font-weight: normal;
+    margin-left: 50px;
+    margin-top: 10px;
+    outline: 0 none;
+    position: absolute;
+    width: 340px;
+}
+.login-input {
+    border: 0 none;
+    color: #000000;
+    font-family: Roboto,Arial;
+    font-size: 18px;
+    margin-left: 50px;
+    margin-right: 10px;
+    margin-top: 10px;
+    outline: 0 none;
+    width: 340px;
+}
+input.login-input[type="text"]:focus, input.login-input[type="password"]:focus {
+    background-color: #FFFFFF;
+}
+.input-focus {
+    border: 1px solid #007096;
+    box-shadow: 0 0 2px #000000;
+}
+.input-error {
+    border: 1px solid #AF272F;
+    box-shadow: 0 0 2px #000000;
+}
+.login-error-msg {
+    color: #AF272F;
+    font-family: Roboto,Arial;
+    font-size: 12px;
+    height: auto;
+    margin-top: 4px;
+    min-height: 21px;
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.login-button-panel {
+    height: 45px;
+}
+.login-button {
+    background: -moz-linear-gradient(center bottom , #233356 0%, #007096 100%) repeat scroll 0 0 #233356;
+    border: 0 none;
+    color: #FFFFFF;
+    font-family: Roboto,Arial;
+    font-size: 20px;
+    font-weight: bold;
+    height: 100%;
+    margin-left: 0;
+    text-align: center;
+    width: 100%;
+}
+.login-button:hover {
+    background: -moz-linear-gradient(center bottom , #007096 0%, #233356 100%) repeat scroll 0 0 #007096;
+    cursor: pointer;
+    outline: 0 none;
+}
+.login-link {
+    color: #007096;
+    font-family: Roboto,Arial;
+    font-size: 12px;
+    margin-left: 4px;
+    text-decoration: none;
+    text-shadow: 0 0 1px rgba(0, 0, 0, 0.3);
+}
+.login-link a:link, .login-link a:hover, .login-link a:visited, .login-link a:active {
+    color: #007096;
+    text-decoration: none;
+}
+.login-link label {
+    font-weight: normal;
+}
+.LoginScreenFooter {
+    background-color: #FFFFFF;
+    bottom: 0;
+    height: 36px;
+    position: absolute;
+    width: 100%;
+}

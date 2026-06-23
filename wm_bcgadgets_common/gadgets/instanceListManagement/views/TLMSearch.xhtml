@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>{{::config.geti18n().SBPCORI0537}}</title>
+</head>
+<body>	
+	
+	<div class="row remove-horizontal-margins task-custom-search-bidi tlm-custom-search-row{{sourceClass}}">
+			<div class="col-sm-12 col-md-12 col-xs-12">
+				<div class="tlm-search tlm-custom-search-panel{{sourceClass}}" id="tlm-search-panel-{{uuid}}" role="tab-panel">
+				
+					<div class="bc-tab-panel">
+					
+					 <tabset>
+					    <tab heading="{{::config.geti18n().SBPCORI0864}}" data-ng-click="getSavedSearchesPerTask(config.params.typeId,savedSearchUpdateCallback,uuid,source, null);setShowDetailsHidden();">
+					    	<div class="ss-tab-bars existing-saved-search-container">
+								<div class="saved-search-body existing-ss-tab-saved-search-body tlm-ss-min-height{{sourceClass}}">
+									<div class="row remove-margins">
+										<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+											<label>{{::config.geti18n().SBPCORI0379}}</label>
+										</div>
+									</div>
+									<div class="row remove-margins">
+										<div class="col-sm-12 col-md-9 col-xs-12 remove-paddings">
+												<select id="savedSearch-selection-{{uuid}}" uuid="{{uuid}}" class="chart-dropdown lm-saved-search-dropdown" source="{{source}}" taskTypeId="{{config.params.typeId}}" taskTypeName="{{config.params.typeName}}" lmsearch="lmsearch">
+													<option selected="selected" value="select">{{::config.geti18n().SBPCORI0380}}</option>
+													<optgroup label="{{::config.geti18n().SBPCORI0868}}" id="publicSavedSearch">
+													</optgroup>
+													<optgroup label="{{::config.geti18n().SBPCORI0869}}" id="privateSavedSearch">
+													</optgroup>
+												</select>
+										</div>
+										<div class="col-sm-12 col-md-3 col-xs-12 remove-paddings pull-top-2">
+									<button
+										class="bc-button bc-button-link2 bc-white-bg pull-right disable-content"
+										id="show-detail-{{uuid}}"
+										data-ng-click="toggleIsShowDetailsHidden();switchShowHideText();">{{savedSearchShowHideText}}</button>
+								</div>
+									</div>
+									<hr></hr>
+									<div id="existing-saved-searh-details-container-{{uuid}}" data-ng-class="{'hidden' :getIsShowDetailsHidden()}">
+										<ui:include src="savedSearchFields.xhtml" />
+									</div>
+								</div>
+							 	<hr></hr>
+						    	<div class="saved-search-footer">
+							<button
+								class="search-icon-whn bc-button existing-saved-search bc-button-disabled"
+								taskTypeId="{{config.params.typeId}}" id="execute-saved-search-{{uuid}}"
+								isCustomSearch="true" source="{{source}}"
+								uuid="{{uuid}}" >{{::config.geti18n().SBPCORI0378}}</button>
+							<button  class="saved-search-cancel bc-button bc-button-link2 bc-white-bg">{{::config.geti18n().SBPCORI0205}}</button>
+							<button data-ng-class="{'bc-button-disabled disable-content' :isShowDetailsHidden}"
+								class="saved-search-update search-icon-whn bc-button bc-button-link2 bc-white-bg pull-right "
+								id="save-existing-saved-search-{{uuid}}">{{::config.geti18n().SBPCORI0381}}</button>
+							<button
+								class="bc-button bc-button-link2 bc-white-bg pull-right disable-content saved-search-delete" tasktypename="{{config.params.typeName}}" 
+								id="delete-saved-search-{{uuid}}">{{::config.geti18n().SBPCORI0372}}</button>
+						</div>
+							</div>
+						</tab>	
+					    <tab heading="{{::config.geti18n().SBPCORI0865}}">
+					    	<div class="saved-search ss-tab-bars new-saved-search-container" lmsearch="lmsearch" uuid="{{uuid}}" tasktypeid="{{config.params.typeId}}" source="{{source}}">
+								<div class="saved-search-body" id="search-criteria-{{config.params.typeId}}-{{source}}">
+							    <div ng-switch="{{isMyInbox}}">
+							    	<div ng-switch-when="false" ><ui:include src="savedSearchFields.xhtml" /></div>
+							    	<div ng-switch-when="true" ><ui:include src="savedSearchFieldsinbox.xhtml" /></div>
+							    	<div ng-switch-default="false" ><ui:include src="savedSearchFields.xhtml" /></div>
+							    </div>
+							    	
+								</div>
+
+							  
+						    	<div class="saved-search-footer">
+									<button  class="search-icon-whn bc-button search-icon-whn-custom" uuid="{{uuid}}" taskTypeId="{{config.params.typeId}}" taskTypeName="{{config.params.typeName}}" isCustomSearch="true" source="{{source}}">{{::config.geti18n().SBPCORI0378}}</button>
+									<button  class="saved-search-cancel bc-button bc-button-link bc-white-bg" data-ng-click="clearTLMSearch(taskTypeId,true,source)">{{::config.geti18n().SBPCORI0205}}</button>
+							<button
+								class="saved-search-save bc-button bc-button-link bc-white-bg pull-right" tasktypename="{{config.params.typeName}}" source="{{source}}">{{::config.geti18n().SBPCORI0382}}</button>
+						</div>
+							</div>
+					    </tab>
+					  </tabset>
+					
+					</div>	
+				</div>
+
+			</div>
+		</div>
+	</body>
+ </html>			

@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+
+<div id="taskDetailsTabContainer" class="row remove-margins">
+		<div class="row remove-margins">
+			<div class="col-xs-12 col-sm-12 col-md-12 remove-paddings">
+			
+				<div id="taskDetailsTabPanel" class="tab-container">
+					<ul class="nav nav-tabs task-details-tab-container" id="myTab">
+						<li id="businessDataTab" ng-class="(taskdetailsactivetab==2 || !utilService.isTrue(permissionService.globalPermissions.canViewTaskSummaryTab))? 'active':'' " 
+							data-ng-if="sharedService.userPreferences.TESource == 'MWS'" data-ng-click="switchTab(2)"><a
+							data-toggle="tab" class="cp">{{config.params.businessDataTabLabel}}</a></li>
+						<li id="detailsTab" ng-class="(taskdetailsactivetab==1)? 'active':'' " data-ng-click="switchTab(1);" data-ng-if="utilService.isTrue(permissionService.globalPermissions.canViewTaskSummaryTab)"><a
+							data-toggle="tab" class="cp">{{config.params.summaryTabLabel}}</a></li>
+					</ul>
+				</div>
+				
+				<div class="animate-switch-container pull-padding-bottom-5" data-ng-switch="taskdetailsactivetab">
+					<div data-ng-if="utilService.isTrue(permissionService.globalPermissions.canViewTaskSummaryTab);">
+						<div class="animate-switch" ng-switch-when="1">
+							<div class="tab-content remove-paddings" style="min-height:350px; overflow:auto;">
+								<div class="task-details" data-ng-include="'/bcgadgetstask/gadgets/taskSummary/views/taskdetailsDataViewTab.xhtml'"></div>
+							</div>
+						</div>
+					</div>
+					<div class="animate-switch" ng-switch-when="2">
+						<div class="tab-content remove-paddings" style="margin-top:-20px;" ng-if="taskDetails.taskTypeId &amp;&amp; taskDetails.id &amp;&amp; taskDetails.taskType.taskTypeName &amp;&amp; taskDetails.taskType.taskAppName">
+							<bc-gadget  widget-model="taskBusinessData_4C99F021_0098_1034_9061_1" editable="false" params="{taskID:{{taskDetails.id}},taskTypeId:{{taskDetails.taskTypeId}},taskTypeName:{{taskDetails.taskType.taskTypeName}},taskAppName:{{taskDetails.taskType.taskAppName}},showBusinessDataGadget:{{config.params.showBusinessDataGadget}},businessDataGadgetURL:{{config.params.businessDataGadgetURL}}}" embed="true"></bc-gadget>
+						</div>
+					</div>
+					<div class="animate-switch" ng-switch-default="">
+						<div class="tab-content remove-paddings" style="margin-top:-20px;" ng-if="taskDetails.taskTypeId &amp;&amp; taskDetails.id &amp;&amp; taskDetails.taskType.taskTypeName &amp;&amp; taskDetails.taskType.taskAppName">
+							<bc-gadget  widget-model="taskBusinessData_4C99F021_0098_1034_9061_1" editable="false" params="{taskID:{{taskDetails.id}},taskTypeId:{{taskDetails.taskTypeId}},taskTypeName:{{taskDetails.taskType.taskTypeName}},taskAppName:{{taskDetails.taskType.taskAppName}},showBusinessDataGadget:{{config.params.showBusinessDataGadget}},businessDataGadgetURL:{{config.params.businessDataGadgetURL}}}" embed="true"></bc-gadget>
+						</div>
+					</div>
+				</div>	
+	
+			</div>
+		</div>
+</div>	
+
+			
+	<div class="modal fade" id="endorseModal" tabindex="-1"
+		aria-labelledby="endorseModalLabel">
+		<div class="modal-dialog">
+			<div class="modal-content">
+				<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+						<img class="close-icon pull-right bc-img-close-icon-std-14px" data-ng-click="closeEndorseModal()" src="" alt="" />
+					{{::config.geti18n().SBPCORI0434}}
+				</div>
+				<div class="modal-body dy-height">
+
+					<div>
+
+						<div style="float:left">
+						<h4>{{::config.geti18n().SBPCORI0587}}</h4>
+						<div style="float:left;height:auto;max-height:75%;overflow:scroll;">
+						<div
+							ng-repeat="contributedUser in taskDetails.contributedByDisplayList track by $index">
+							<input type="checkbox" checklist-model="contributedUsers.name"
+								checklist-value="$index"> </input>
+								<label class="bc-label" style="vertical-align:sub">{{contributedUser}}</label>
+						</div>
+						</div>
+						</div>
+						<div>
+						<div style="float:right">
+							<fieldset class="rating">
+								<h4>{{::config.geti18n().SBPCORI0430}}</h4>
+								<input type="radio" id="star5" name="rating" value="5"
+									ng-model="contributedUsers.rating" /><label for="star5">{{::config.geti18n().SBPCORI0435}}
+									</label> <input type="radio" id="star4" name="rating" value="4"
+									ng-model="contributedUsers.rating" /><label for="star4">{{::config.geti18n().SBPCORI0436}}
+									</label> <input type="radio" id="star3" name="rating" value="3"
+									ng-model="contributedUsers.rating" /><label for="star3">{{::config.geti18n().SBPCORI0437}}
+									</label> <input type="radio" id="star2" name="rating" value="2"
+									ng-model="contributedUsers.rating" /><label for="star2">{{::config.geti18n().SBPCORI0438}}
+									</label> <input type="radio" id="star1" name="rating" value="1"
+									ng-model="contributedUsers.rating" /><label for="star1">{{::config.geti18n().SBPCORI0439}}
+									</label>
+							</fieldset>
+						</div>
+						</div>
+					</div>
+
+				</div>
+				<div class="modal-footer bc-gray-bg">
+					
+					<button type="button" class="bc-button"
+						data-ng-click="endorseUserByRating();closeEndorseModal()">{{::config.geti18n().SBPCORI0440}}</button>					
+				
+					<button type="button" class="bc-button bc-button-link"
+						data-ng-click="closeEndorseModal()">{{::config.geti18n().SBPCORI0205}}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	
+</body>
+</html>
+

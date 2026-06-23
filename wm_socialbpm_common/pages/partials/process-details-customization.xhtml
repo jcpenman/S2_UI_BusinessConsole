@@ -1,0 +1,17 @@
+<!-- Process Detail Customization Modal  -->
+<div class="modal-content bc-taskdetails-modal" data-ng-controller="ProcessDetailsDashboardController">
+	<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+		<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="partialsLoaderService.closeProcessDetailsCustomizationModal()" id="bc-cprocess-close-btn"/>
+		{{::sharedService.i18n.SBPCORI0603}}
+	</div>
+	<div class="modal-body" data-ng-style="{'height':partialsLoaderService.handleDetailsModalHeight()}">
+		<div class="row remove-margins">
+			<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+				<bc-gadget widget-model="dashboardConfig" show-title="true" editable="true" collapsible="true" maximizable="true" structure="12/3-6-3" adf-widget-filter="widgetFilter"></bc-gadget>
+			</div>
+		</div>
+	</div>
+	<div class="modal-footer bc-gray-bg">
+		<button type="button" class="bc-button bc-button-link ng-scope" data-ng-click="partialsLoaderService.closeProcessDetailsCustomizationModal()" data-dismiss="modal">{{::sharedService.i18n.SBPCORI0110}}</button>
+	</div>
+</div>

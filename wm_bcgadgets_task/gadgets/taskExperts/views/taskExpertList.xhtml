@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:caf_f="http://webmethods.com/jsf/caf/core"
+	xmlns:caf_h="http://webmethods.com/jsf/caf/html"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui" 
+	xmlns:mws_h="http://webmethods.com/jsf/mws/html" >
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Task Experts Widget</title>
+</head>
+<body>
+		<div class="w_panel" id="participant1" style="padding-bottom:50px;display:table-row;"
+			data-ng-repeat="i in taskTypeExpertList">
+			<div class="artifact" data-ng-init="getUserProfilePicURL(i.userId)" style="float: left;display:table-cell;">
+				<img height="32" width="32" data-ng-src="{{profilePicMap[i.userId]}}?{{currentTimeMills}}" />
+			</div>
+				<div class="w_panel-body inline experts-menu" style="display:table-cell;">
+						<span class="w_panel-heading vCard-header"  id="{{i.userId}}"> <a class="cp">{{i.displayName}} </a></span> <a
+						class="dropdown-toggle" data-toggle="dropdown">
+						<span>
+							<img class="bc-img-ratingcaret" src="" alt="" ></img>
+						</span>
+						</a>
+					<ul class="dropdown-menu expertBlockActions">
+						<li><a href="/business.console#profile/{{i.userId}}" target="_blank">{{::config.geti18n().SBPCORI0424}}</a></li>
+						<li><a href="" data-toggle="modal" data-target="#sendEmail"
+							data-ng-click="partialsLoaderService.loadEmailDialog(i.userId,'','')">{{::config.geti18n().SBPCORI0425}}</a></li>
+						<li class="divider" data-ng-show="permissions.canAssign &amp;&amp; fromTaskDetailsPage"></li>
+						<li data-ng-show="permissions.canAssign &amp;&amp; fromTaskDetailsPage">
+							<a href="" data-toggle="modal" data-target="_blank"	data-ng-click="assignTo(config.params.taskId,i.userId)">{{::config.geti18n().SBPCORI0426}}</a></li>
+						<li data-ng-show="permissions.canDelegate &amp;&amp; fromTaskDetailsPage">
+							<a href="" data-toggle="modal" data-target="_blank"	data-ng-click="delegateTaskToExpert(config.params.taskId,i.userId)">{{::config.geti18n().SBPCORI0373}}</a></li>						
+					</ul>
+				</div>
+				<div id="rating" class="rating-panel w_panel-body" data-ng-show="{{showRating}}" style="display:table-cell;float:right;">
+				<!-- the widthVal calculated below is dependent on the width of the image(5stars rating image.)  -->
+					<div data-ng-init="widthVal=150*i.rating/highestRatingVal" style="overflow:hidden;width:{{widthVal}}px;">
+						<img class="bc-img-fullrating" src="" alt=""  />
+					</div>
+				</div>
+		</div>
+		<button type="button" id="whn_showMoreExperts"
+				class="bc-button" data-ng-show="expertCount > taskTypeExpertList.length"
+				data-ng-click="getMoreExperts()" style="display:table-row;margin:5px;">{{::config.geti18n().SBPCORI0417}}</button>
+		
+		<div class="no-data-text no-data-text-align" data-ng-hide="expertCount !=0">
+							<label >{{::config.geti18n().SBPCORI0418}}</label>
+		</div>
+	
+	
+	
+</body>
+</html>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+
+	<div data-ng-controller="StartTaskDashboardController" id="startTaskDashboardModalDialog"> 
+		<div>
+			<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+				<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="partialsLoaderService.closeStartTaskModal()" id="bc-ctask-close-btn"/>	
+				{{::sharedService.i18n.SBPCORI0567}}
+			</div>
+		
+			<div class="modal-body" data-ng-style="{'height':partialsLoaderService.handleDetailsModalHeight()}">
+				<div class="row remove-margins">
+					<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+						<bc-gadget widget-model="dashboardConfig" editable="false" show-title="false" collapsible="true" maximizable="true" adf-widget-filter="widgetFilter"></bc-gadget>
+					</div>
+				</div>
+			</div>
+		
+			<div class="modal-footer bc-gray-bg">
+				<button type="button" class="bc-button bc-button-link ng-scope" data-ng-click="partialsLoaderService.closeStartTaskModal()" data-dismiss="modal">{{::sharedService.i18n.SBPCORI0110}}</button>
+			</div>
+		</div>
+	</div>
+
+</body>
+</html>

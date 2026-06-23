@@ -1,0 +1,43 @@
+ <!-- Lookup Assign To User dialog -->
+ <div class="modal-content">
+   <div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+      <span class="">{{::i18n.SBPCORI0607?i18n.SBPCORI0607:config.geti18n().SBPCORI0607;}}</span>
+      <img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="partialsLoaderService.closeCaseAssignToUserModalInstance();" data-dismiss="modal"/>
+   </div>
+   <div class="modal-body remove-paddings">
+      <div class="row remove-margins">
+         <div class="col-sm-12 col-md-12 col-xs-12">
+            <div class="control-group">
+               <label class="control-label">
+               {{::i18n.SBPCORI0606?i18n.SBPCORI0606:config.geti18n().SBPCORI0606;}}
+               </label>
+               <div class="controls">
+                  <div class="input-group">
+                     <input type="text" class="form-control bc-newci-loopUp" placeholder="Search" id="" data-ng-model="assignToSearchText['name']" data-ng-init="assignToSearchText={}"></input>
+                     <span class="input-group-addon cp" lookup-modal="assignToSearchText" type="USER" params="name,id">
+                     <i class="fa fa-search"></i>
+                     </span>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </div>
+      <div class="row remove-margins">
+         <div class="col-sm-12 col-md-12 col-xs-12">
+            <div class="control-group">
+               <label class="control-label">
+               {{::i18n.SBPCORI0605?i18n.SBPCORI0605:config.geti18n().SBPCORI0605;}}
+               </label>
+               <div class="controls">
+                  <textarea class="bc-newci-textarea form-control" data-ng-model="comment"/>
+               </div>
+            </div>
+         </div>
+      </div>
+   </div>
+   <div class="modal-footer bc-gray-bg">
+      <button type="button" class="bc-button"
+         id="lookupOkClick" data-dismiss="modal" data-ng-click="okClickCallback(assignToSearchText.id,comment);">{{::i18n.SBPCORI0426?i18n.SBPCORI0426:config.geti18n().SBPCORI0426;}}</button>
+      <button type="button" data-ng-click="partialsLoaderService.closeCaseAssignToUserModalInstance();" class="bc-button bc-button-link"  data-dismiss="modal"> {{::i18n.SBPCORI0205?i18n.SBPCORI0205:config.geti18n().SBPCORI0205;}}</button>	
+   </div>
+</div>

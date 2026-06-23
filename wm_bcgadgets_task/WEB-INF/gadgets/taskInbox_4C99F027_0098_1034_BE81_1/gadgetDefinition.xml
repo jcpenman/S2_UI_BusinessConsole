@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskInbox</gadgetName>
+  <gadgetTitle>Task Inbox</gadgetTitle>
+  <gadgetSettingsTitle>Task Inbox Settings</gadgetSettingsTitle>
+  <gadgetDescription>MyInbox or other task inbox</gadgetDescription>
+  <gadgetID>4C99F027_0098_1034_BE81_1</gadgetID>
+  <gadgetModules>
+    <module>taskInbox_4C99F027_0098_1034_BE81_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/taskInbox/scripts/config.js</script><script>/gadgets/taskInbox/scripts/controller.js</script><script>/gadgets/taskInbox/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskInbox/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskInbox/images/inbox_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/taskInbox</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish/>
+      <subscribe><event>ACCEPT_TASK_SUCCESSFUL</event><event>GLOBAL_PERMISSION_LOADED</event></subscribe>
+    </events>
+    
+    
+    
+    
+    
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskInbox</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+      <configParam>
+        <key>frameLess</key>
+        <value>true</value>
+      </configParam>
+    </configParams>
+  <parameter><name>inboxId</name><value></value></parameter><parameter><name>inboxName</name><value></value></parameter><parameter><name>selectedSavedSearchInGadget</name><value></value></parameter><parameter><name>showAccept</name><value>true</value></parameter><parameter><name>customTaskName</name><value></value></parameter><parameter><name>actionMenuOrientation</name><value>left</value></parameter></parameters>
+</gadgetDefinition>

@@ -1,0 +1,46 @@
+<form class="form-horizontal">
+	<div class="control-group">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0531}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0195}}" id="taskBusinessDataTaskId" type="text" data-ng-model="config.params.taskID"></input>
+		</div>
+	</div>
+	
+	<div class="control-group">
+		<label class="control-label" >{{::config.geti18n().SBPCORI1139}}</label>
+		<div class="controls">
+			 <input class="full-width" placeholder="{{::config.geti18n().SBPCORI1140}}" id="taskBusinessDataTaskTypeId" type="text" data-ng-model="config.params.taskTypeId"></input>
+		</div>
+	</div>
+	
+	<div class="control-group">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0663}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0930}}" id="taskBusinessDataTasktypeName" type="text" data-ng-model="config.params.taskTypeName"></input>
+		</div>
+	</div>
+	
+	<div class="control-group">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0664}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0931}}" id="taskBusinessDataTaskAppName" type="text" data-ng-model="config.params.taskAppName"></input>
+		</div>
+	</div>
+	
+	<div class="control-group">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0665}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0932}}" id="taskBusinessDataFinishUrl" type="text" data-ng-model="finishUrl" data-ng-init="finishUrl=config.params.finishUrl" data-ng-change="config.params.finishUrl=config.getValidatedUrl(finishUrl)"></input>
+		</div>
+	</div>
+	
+	<div class="control-group">
+		<div class="controls">
+			<span> 
+				<input type="checkbox" data-ng-model="config.params.showBusinessDataGadget" data-ng-checked="config.params.showBusinessDataGadget"/>
+			</span> 
+			<label class="control-label hint--top" style="vertical-align: sub">{{::config.geti18n().SBPCORI1003}}</label>
+		</div>
+	</div>
+	
+</form>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Calendar Search Fields</title>
+</head>
+<body>	
+
+	<div class="calendar-filter-field-container">
+		<div class="criteria remove-horizontal-padding-imp no-border">
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-12 remove-paddings fieldname">
+					<select class="criteria-combo-box calendar-filter-fields">
+						<option value="lastAcceptedDate" enabled="enabled" selected="selected">{{::i18n.SBPCORI0344}}</option>
+						<option value="createdDate" enabled="enabled">{{::i18n.SBPCORI0348}}</option>
+						<option value="expireDate" enabled="enabled">{{::i18n.SBPCORI0354}}</option>
+						<option value="lastModifiedDate" enabled="enabled">{{::i18n.SBPCORI0352}}</option>
+						<option value="taskScheduledDate" enabled="enabled">{{::i18n.SBPCORI0727}}</option>
+					</select>
+				</div>
+				
+				<!-- <div class="col-sm-2 col-md-2 col-xs-12 remove-paddings pull-left-10">
+					<img class="bc-saved-search-plus-icon"  src="" alt="" id=""></img>
+					<img class="bc-saved-search-minus-icon"  src="" alt=""  id="" ></img>
+				</div> -->
+			</div>
+		</div>
+	</div>
+
+</body>
+</html>

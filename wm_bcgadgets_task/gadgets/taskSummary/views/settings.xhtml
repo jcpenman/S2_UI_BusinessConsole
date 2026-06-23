@@ -1,0 +1,24 @@
+<form class="form-horizontal">
+	<div class="control-group">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0531}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0195}}" id="taskSummaryTaskId" type="text" data-ng-model="config.params.taskId"></input>
+		</div>
+		<label class="control-label" >{{::config.geti18n().SBPCORI0265}}</label>
+		<div class="controls">
+			<input class="full-width" type="text" data-ng-model="config.params.summaryTabLabel"></input>
+		</div>
+		<label class="control-label" >{{::config.geti18n().SBPCORI0266}}</label>
+		<div class="controls">
+			<input class="full-width" type="text" data-ng-model="config.params.businessDataTabLabel"></input>
+		</div>
+		
+		<div class="controls">
+			<span> 
+				<input type="checkbox" data-ng-model="config.params.showBusinessDataGadget" data-ng-checked="config.params.showBusinessDataGadget"/>
+			</span> 
+			<label class="control-label hint--top" style="vertical-align: sub">{{::config.geti18n().SBPCORI1003}}</label>
+		</div>
+		
+	</div>
+</form>

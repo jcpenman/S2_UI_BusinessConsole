@@ -1,0 +1,283 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Saved Search</title>
+</head>
+<body>	
+  <div class="saved-search-container">	
+	<div class="criteria" tlmsearch="tlmsearch">
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldname">
+					<select class="criteria-combo-box">
+						<option value="acceptedByList" enabled="enabled">Accepted By</option>
+						<option value="lastAcceptedDate" enabled="enabled">Accepted Date</option>
+						<option value="assignedToList" enabled="enabled">Assigned To</option>
+						<option value="collaborationProcessID" enabled="enabled">Collaboration Task</option>
+						<option value="createdBy" enabled="enabled">Created By</option>
+						<option value="createdDate" enabled="enabled">Created Date</option>
+						<option value="customTaskID" enabled="enabled">Custom ID</option>
+						<option value="expireDate" enabled="enabled">Expiration	Date</option>
+						<option value="lastAcceptedBy" enabled="enabled">Last Accepted By</option>
+						<option value="lastModifiedDate" enabled="enabled">Last Updated Date</option>
+						<option value="lastModifiedBy" enabled="enabled">Modified By</option>
+						<option value="priority" enabled="enabled">Priority</option>
+						<option value="processInstanceID" enabled="enabled">Process Id</option>
+						<option value="status" enabled="enabled" selected="selected">Status</option>
+						<option value="taskID" enabled="enabled">Task ID</option>
+						<option value="name" enabled="enabled">Task Name</option>
+						<option value="tags" enabled="enabled">Tags</option>
+						<option datatype="indexfields" termname="{{i.displayFieldName}}" value="{{i.fieldName}}" 
+							data-ng-repeat="i in sharedService.getTLMIndexedFieldsPerTaskType(taskTypeId)" enabled="enabled">{{i.displayFieldName}}(Business Data)</option>
+					</select>
+				</div>
+				
+				<div class="col-sm-2 col-md-2 col-xs-3 remove-paddings pull-left-10">
+					<img class="bc-saved-search-plus-icon"  src="" alt=""  id=""></img>
+					<img class="bc-saved-search-minus-icon"  src="" alt=""  id="" ></img>
+				</div>
+			</div>	
+
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue acceptedByList whn-peoplepicker criteriaValue" style="display: none">
+					<select class="criteria-acceptedBy-pp" size="3" multiple="multiple"></select>
+					<button type="button" class="bc-button acceptedByBrowse browsePeoplePicker" id="acceptedByBrowse">Browse..</button>
+				</div>
+			</div>	
+	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastAcceptedDate criteriaValue" style="display: none">
+					<select id="criteria-acceptedDate-combo">
+						<option value="0">All</option>
+						<option value="THIS_DAY">This Day</option>
+						<option value="THIS_WEEK">This Week</option>
+						<option value="THIS_MONTH">This Month</option>
+						<option value="THIS_YEAR">This Year</option>
+						<option value="PREVIOUS_DAY">Previous Day</option>
+						<option value="PREVIOUS_WEEK">Previous Week</option>
+						<option value="PREVIOUS_MONTH">Previous Month</option>
+						<option value="PREVIOUS_YEAR">Previous Year</option>
+						
+						<option value="-3600000">Last Hour</option>
+						<option value="-14400000">Last Four Hours</option>
+						<option value="-86400000">Last Twenty-Four Hours</option>
+						<option value="-172800000">Last Two Days</option>
+						<option value="-604800000">Last Seven Days</option>
+						<option value="-1209600000">Last Fourteen Days</option>
+						<option value="-2592000000">Last Thirty Days</option>
+						<option value="-5184000000">Last Sixty Days</option>
+						<option value="-7776000000">Last Ninety Days</option>
+						<option value="-31536000000">Last 365 Days</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue assignedToList whn-peoplepicker criteriaValue" style="display: none">
+					<select class="criteria-assignedTo-pp" size="3" multiple="multiple"></select>
+					<button type="button" class="bc-button browsePeoplePicker">Browse..</button>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue collaborationProcessID criteriaValue" style="display: none">
+					<select id="criteria-collaborationTask-combo">
+						<option value="">--Select--</option>
+						<option value="is null">No</option>
+						<option value="is not null">Yes</option>
+					</select> 
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue createdBy whn-peoplepicker criteriaValue"
+					style="display: none">
+					<select class="criteria-createdBy-pp" size="3" multiple="multiple">
+					</select>
+					<button type="button" class="bc-button createdByBrowse browsePeoplePicker">Browse..</button>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue createdDate criteriaValue"
+					style="display: none">
+					<select class="criteria-createdDate-combo">
+						<option value="0">All</option>
+						<option value="THIS_DAY">This Day</option>
+						<option value="THIS_WEEK">This Week</option>
+						<option value="THIS_MONTH">This Month</option>
+						<option value="THIS_YEAR">This Year</option>
+						<option value="PREVIOUS_DAY">Previous Day</option>
+						<option value="PREVIOUS_WEEK">Previous Week</option>
+						<option value="PREVIOUS_MONTH">Previous Month</option>
+						<option value="PREVIOUS_YEAR">Previous Year</option>
+		
+						<option value="-3600000">Last Hour</option>
+						<option value="-14400000">Last Four Hours</option>
+						<option value="-86400000">Last Twenty-Four Hours</option>
+						<option value="-172800000">Last Two Days</option>
+						<option value="-604800000">Last Seven Days</option>
+						<option value="-1209600000">Last Fourteen Days</option>
+						<option value="-2592000000">Last Thirty Days</option>
+						<option value="-5184000000">Last Sixty Days</option>
+						<option value="-7776000000">Last Ninety Days</option>
+						<option value="-31536000000">Last 365 Days</option>
+					</select> 
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue customTaskID criteriaValue"
+					style="display: none">
+					<input type="text" class="criteria-customId-text"
+						id="criteria-customId-text" placeholder="{{::config.geti18n().SBPCORI0847}}"></input>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue expireDate criteriaValue" style="display: none">
+					<select class="criteria-expirationDate-combo">
+						<option value="0">All</option>
+						<option value="THIS_DAY">This Day</option>
+						<option value="THIS_WEEK">This Week</option>
+						<option value="THIS_MONTH">This Month</option>
+						<option value="THIS_YEAR">This Year</option>
+						<option value="PREVIOUS_DAY">Previous Day</option>
+						<option value="PREVIOUS_WEEK">Previous Week</option>
+						<option value="PREVIOUS_MONTH">Previous Month</option>
+						<option value="PREVIOUS_YEAR">Previous Year</option>
+		
+						<option value="-3600000">Last Hour</option>
+						<option value="-14400000">Last Four Hours</option>
+						<option value="-86400000">Last Twenty-Four Hours</option>
+						<option value="-172800000">Last Two Days</option>
+						<option value="-604800000">Last Seven Days</option>
+						<option value="-1209600000">Last Fourteen Days</option>
+						<option value="-2592000000">Last Thirty Days</option>
+						<option value="-5184000000">Last Sixty Days</option>
+						<option value="-7776000000">Last Ninety Days</option>
+						<option value="-31536000000">Last 365 Days</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastAcceptedBy whn-peoplepicker criteriaValue"
+					style="display: none">
+					<select class="criteria-lastAcceptedBy-pp" size="3" multiple="multiple">
+					</select>
+					<button type="button" class="bc-button browsePeoplePicker">Browse..</button>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastModifiedDate criteriaValue"
+					style="display: none">
+					<select class="criteria-lastUpdatedDate-combo">
+						<option value="0">All</option>
+						<option value="THIS_DAY">This Day</option>
+						<option value="THIS_WEEK">This Week</option>
+						<option value="THIS_MONTH">This Month</option>
+						<option value="THIS_YEAR">This Year</option>
+						<option value="PREVIOUS_DAY">Previous Day</option>
+						<option value="PREVIOUS_WEEK">Previous Week</option>
+						<option value="PREVIOUS_MONTH">Previous Month</option>
+						<option value="PREVIOUS_YEAR">Previous Year</option>
+		
+						<option value="-3600000">Last Hour</option>
+						<option value="-14400000">Last Four Hours</option>
+						<option value="-86400000">Last Twenty-Four Hours</option>
+						<option value="-172800000">Last Two Days</option>
+						<option value="-604800000">Last Seven Days</option>
+						<option value="-1209600000">Last Fourteen Days</option>
+						<option value="-2592000000">Last Thirty Days</option>
+						<option value="-5184000000">Last Sixty Days</option>
+						<option value="-7776000000">Last Ninety Days</option>
+						<option value="-31536000000">Last 365 Days</option>
+					</select>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue lastModifiedBy whn-peoplepicker criteriaValue"
+					style="display: none">
+					<select class="criteria-modifiedBy-pp" size="3" multiple="multiple">
+					</select>
+					<button type="button" class="bc-button browsePeoplePicker">Browse..</button>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue priority criteriaValue" style="display: none">
+					<select class="criteria-priority-combo">
+						<option value="">--Select--</option>
+						<option value="critical">1-Critical</option>
+						<option value="high">2-High</option>
+						<option value="medium">3-Medium</option>
+						<option value="low">4-Low</option>
+						<option value="none">None</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue processInstanceID criteriaValue" style="display: none">
+					<input type="text" class="criteria-processId-text"
+						id="criteria-processId-text" placeholder="{{::config.geti18n().SBPCORI0848}}"></input>
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue status criteriaValue" style="display: block">
+					<select class="criteria-status-combo">
+						<option value="">--Select--</option>
+						<option value="active">Active</option>
+						<option value="cancelled">Cancelled</option>
+						<option value="completed">Completed</option>
+						<option value="error">Error</option>
+						<option value="expired">Expired</option>
+						<option value="suspended">Suspended</option>
+						<option value="scheduled">Scheduled</option>
+					</select> 
+				</div>
+			</div>	
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue taskID criteriaValue" style="display: none">
+					<input type="text" class="criteria-taskId-text"
+						id="criteria-taskId-text" placeholder="{{::config.geti18n().SBPCORI0849}}"></input>
+				</div>
+			</div>
+	
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue tags criteriaValue" style="display: none">
+					<input type="text" class="criteria-tags-text"
+						id="criteria-tags-text" placeholder="{{::config.geti18n().SBPCORI0852}}"></input>
+				</div>
+			</div>
+			
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue name criteriaValue" style="display: none">
+					<input type="text" class="criteria-taskName-text"
+						id="criteria-taskName-text" placeholder="{{::config.geti18n().SBPCORI0850}}"></input>
+				</div>
+			</div>	
+			
+			<div class="row remove-margins">
+				<div class="col-sm-10 col-md-10 col-xs-9 remove-paddings fieldvalue {{i.fieldName}} criteriaValue" style="display: none" 
+					data-ng-repeat="i in sharedService.getTLMIndexedFieldsPerTaskType(taskTypeId)">
+					<input type="text" class="criteria-{{i.fieldName}}-text"
+						id="criteria-{{i.fieldName}}-text" placeholder="{{::config.geti18n().SBPCORI0851}} {{i.displayFieldName}} {{::config.geti18n().SBPCORI0940}}"></input>
+				</div>
+			</div>
+			
+		</div>
+	</div>
+
+</body>
+ </html>	

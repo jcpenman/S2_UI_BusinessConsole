@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>taskComments</gadgetName>
+  <gadgetTitle>Task Comments</gadgetTitle>
+  <gadgetSettingsTitle>Task Comments Settings</gadgetSettingsTitle>
+  <gadgetDescription>Comments of a task instance</gadgetDescription>
+  <gadgetID>4C99F023_0098_1034_ABFD_1</gadgetID>
+  <gadgetModules>
+    <module>taskComments_4C99F023_0098_1034_ABFD_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+  <script>/gadgets/taskComments/scripts/config.js</script><script>/gadgets/taskComments/scripts/controller.js</script><script>/gadgets/taskComments/scripts/custom.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+  <style>/gadgets/taskComments/styles/gadget.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/taskComments/images/task_comments_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Tasks</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/taskComments</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish><event><name>TASK_COMMENTS_PREFERENCE_LOADED</name><payLoad></payLoad></event></publish>
+      <subscribe><event>TASK_DETAILS_DASHBOARD_LOADED</event><event>TASK_COMMENTS_PREFERENCE_LOADED</event></subscribe>
+    </events>
+    
+    <configParams type="dependencies">
+      
+    </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/taskComments</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+    </configParams>
+  <parameter><name>taskId</name><value></value></parameter></parameters>
+</gadgetDefinition>

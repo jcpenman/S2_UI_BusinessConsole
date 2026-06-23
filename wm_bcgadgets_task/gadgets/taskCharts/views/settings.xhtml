@@ -1,0 +1,70 @@
+<form class="form-horizontal">
+	<div class="control-group">
+		<label class="control-label hint--top"
+			data-hint="{{::config.geti18n().SBPCORI0126}}"
+			for="savedSearch-selection">{{::config.geti18n().SBPCORI0575}}</label>
+		<div class="controls">
+			<select id="savedSearch-selection" class="chart-dropdown"
+				ng-model="config.params.selectedSavedSearch"
+				ng-options="savedSearch as savedSearch.displayName + ' (' + savedSearch.rootDisplayName + ')'  group by savedSearch.publicOrPrivate for savedSearch in config.savedSearchList">
+				<option value="">{{::config.geti18n().SBPCORI0666}}</option>
+			</select>
+		</div>
+	</div>
+
+
+	<div class="control-group">
+		<label class="control-label hint--top"
+			data-hint="{{::config.geti18n().SBPCORI0127}}"
+			for="chart-selection">{{::config.geti18n().SBPCORI0576}}</label>
+		<div class="controls">
+			<select id="chart-selection" class="chart-dropdown"
+				ng-model="config.params.chartType">
+				<option value="barChart">{{::config.geti18n().SBPCORI0577}}</option>
+				<option value="pieChart">{{::config.geti18n().SBPCORI0578}}</option>
+				<option value="donutChart">{{::config.geti18n().SBPCORI0579}}</option>
+				<option value="bubbleChart">{{::config.geti18n().SBPCORI0580}}</option>
+				<option value="treeChart">{{::config.geti18n().SBPCORI0581}}</option>
+			</select>
+		</div>
+	</div>
+
+	<div class="control-group">
+		<label class="control-label hint--top"
+			data-hint="{{::config.geti18n().SBPCORI0128}}"
+			for="groupByField">{{::config.geti18n().SBPCORI0582}}</label>
+		<div class="controls">
+			<select id="groupByField" class="chart-dropdown"
+				data-ng-model="config.params.taskParam">
+				<option value="acceptedByList">{{::config.geti18n().SBPCORI0343}}</option>
+				<option value="assignedToList">{{::config.geti18n().SBPCORI0345}}</option>
+				<option value="createdBy">{{::config.geti18n().SBPCORI0347}}</option>
+				<option value="priority">{{::config.geti18n().SBPCORI0326}}</option>
+				<option value="status" selected="selected">{{::config.geti18n().SBPCORI0005}}</option>
+				<option value="processModelID">{{::config.geti18n().SBPCORI0294}}</option>
+			</select>
+		</div>
+	</div>
+
+	<div class="control-group">
+		<label class="control-label hint--top"
+			data-hint="{{::config.geti18n().SBPCORI1002}}"
+			>{{::config.geti18n().SBPCORI0996}}</label>
+		<div class="controls">
+			<input type="number" class="full-width" ng-model="config.params.maxLegends"> </input>
+		</div>
+	</div>
+	
+	<div class="control-group">
+		<div class="controls">
+			<span> <input type="checkbox" id="groupByTaskType"
+				value="groupByTaskType" checked="checked"
+				data-ng-model="config.params.isGroupBy"
+				data-ng-checked="config.params.isGroupBy"></input>
+			</span> <label class="control-label hint--top"
+				data-hint="{{::config.geti18n().SBPCORI0129}}"
+				for="groupByTaskType" id="groupByTaskTypeLabel"
+				style="vertical-align: sub">{{::config.geti18n().SBPCORI0583}}</label>
+		</div>
+	</div>
+</form>

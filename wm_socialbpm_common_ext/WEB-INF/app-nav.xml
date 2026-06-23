@@ -1,0 +1,8 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<app-nav xmlns="http://www.webmethods.com/schema/appNavRule.xsd" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.webmethods.com/schema/appNavRule.xsd http://www.webmethods.com/schema/appNavRule.xsd">
+	<resource-bundle>caf.war.wm_socialbpm_common_ext.AppResource</resource-bundle>
+	<page>
+		<id>/wm_socialbpm_common_ext</id>
+		<title>Home</title>
+		<url>/wm_socialbpm_common_ext</url>
+	</page></app-nav>

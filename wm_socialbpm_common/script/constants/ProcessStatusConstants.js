@@ -1,0 +1,28 @@
+// Copyright (c) 2006-2017 Software AG, Darmstadt, Germany and/or Software AG USA Inc., Reston, VA, USA, and/or its subsidiaries and/or its affiliates and/or their licensors.
+
+/* Monitor Instance Status */
+	var STATUS_STARTED = 0x0001; // 1
+	var STATUS_COMPLETED = 0x0002; // 2
+	var STATUS_FAILED = 0x0004; // 4
+	var STATUS_SUSPENDED = 0x0008; // 8
+	var STATUS_WAITING = 0x0010; // 16
+	var STATUS_CACHED = 0x0020; // 32
+	var STATUS_EXPIRED = 0x0040; // 64
+	var STATUS_MESSAGE = 0x0080; // 128
+	var STATUS_USER_DATA = 0x0100; // 256
+	var STATUS_RETRIES_EXCEEDED = 0x0200; // 512
+	var STATUS_UNSATISFIED_JOIN = 0x0300; // 768
+	var STATUS_INTERRUPTED = 0x0308; // 776
+
+	var STATUS_CANCELLED = 0x0400; // 1024
+	var STATUS_RESUMED = 0x0800; // 2048
+	var STATUS_ACTIVATED = 0x1000; // 4096
+	var STATUS_REQUEUED = 0x2000; // 8192
+	var STATUS_REVISED = 0x3000; // 12288
+	var STATUS_REASSIGNED = 0x4000; // 16384
+	var STATUS_RESUBMITTED = 0x8000; // 32768
+	
+	var TYPE_STARTED = STATUS_STARTED;
+	var TYPE_COMPLETED = STATUS_COMPLETED;
+	var TYPE_FAILED= STATUS_FAILED;
+	var TYPE_OTHERS = STATUS_WAITING;

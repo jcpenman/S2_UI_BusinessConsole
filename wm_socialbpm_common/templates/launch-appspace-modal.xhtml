@@ -1,0 +1,66 @@
+<div>
+	<style>
+	.embed-appspace-container .modal-header{
+	 	padding: 10px 0px 5px 10px;
+	}
+	
+	.embed-appspace-container .modal-title{
+	 	font-size:20px;
+	}
+	
+	.embed-appspace-container .icon-margin{
+		margin-bottom: 5px;
+    	padding-bottom: 5px;
+    	padding-top: 5px;
+    	margin-right: 2px;
+    	border-radius: 2px;
+    	cursor: pointer
+	}
+	
+	.embed-appspace-container .icon:hover{
+		background-color: rgb(6,122,163);	
+	}
+	
+	</style>
+	<div class="embed-appspace-container">
+		<div class="modal-header" ng-if="showHeader">
+			<h3 class="modal-title" id="modal-title">{{headerTitle}}</h3>
+		</div>
+		<div class="modal-body" id="modal-body" style="padding-left:0px;padding-bottom:0px;">
+			
+			<!-- Display Table -->
+			<div class="instance-detail-table" style="display: table;width: 100%;height: 100%;margin-top: -20px;margin-left: -1px;box-sizing: border-box;">
+				<div class="row remove-margins" style="display:table-row">
+					<div data-ng-if="showSideBar" style="background-color: #7093c5;height: 100%;width: 38px;display: table-cell; vertical-align: top;">
+				 		<div id="instanceDetailsSideBar" class="instanceDetails-column instanceDetails-sideBar" data-ng-include="'/socialBPMCommon/templates/AppspaceSidebar.xhtml?t=#{IndexView.currentBuildNumber}'"></div>	
+					</div>
+					
+					<div class="col-md-12 col-sm-12 col-xs-12" style="display: table-cell;">
+						<div class="dashboard-panel">
+							
+							<div class="refresh-bar pull-right inline" style="padding-top: 10px;" data-ng-if="showRefreshIcon == true || showCloseIcon == true">
+								<div style="padding-right:10px;" data-hint="Close" class="pull-right" data-ng-if="showCloseIcon">
+									<img src="" alt="" class="close-icon bc-img-close-icon-std-14px" id="bc-td-mob-close-btn" data-ng-click="cancel()"> </img>
+								</div>
+								<div class="inline hint--left pull-right" data-hint="Refresh" style="padding-right:10px; margin-top:-3px;" data-ng-if="showRefreshIcon">	
+									<img class="cp bc-img-ico-refresh-std-24 pull-right" src="" alt="" data-ng-click="refreshAppspace()"> </img>
+								</div>
+						   </div>
+						   
+							<bc-gadget widget-model="appspaceMetadata" editable="false"
+								deletable="false" collapsible="true" maximizable="true"
+								structure="4-8" show-title="true" adf-widget-filter="widgetFilter"  params="{{params | normalizeJSObject}}">
+							</bc-gadget>
+						</div> 
+					</div>		
+				</div>
+			</div>
+		</div>
+			
+		<div class="modal-footer" data-ng-if="showFooter">
+			<button type="button" class="btn btn-primary bc-button" ng-click="ok()">Ok</button>
+			<button type="button" class="btn btn-primary bc-button bc-button-link " ng-click="cancel()">Cancel</button>	
+		</div>
+		
+	</div>
+</div>

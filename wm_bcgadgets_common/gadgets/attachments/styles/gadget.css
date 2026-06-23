@@ -1,0 +1,45 @@
+.accordian-expand {
+	cursor: pointer;
+	margin-top: -19px;
+	background-position: -249px -1306px !important; width: 20px !important; height: 20px !important;
+}
+
+.accordian-expand:hover {
+	cursor: pointer;
+	background-position: -274px -1306px !important; width: 20px !important; height: 20px !important;
+}
+
+.accordian-collapse {
+	cursor: pointer;
+	margin-top: -19px;
+	background-position: -280px -1254px !important; width: 20px !important; height: 20px !important;
+}
+
+.accordian-collapse:hover {
+	cursor: pointer;
+	background-position: -224px -1289px !important; width: 20px !important; height: 20px !important;
+}
+
+.accordian-attachment {
+	margin-top: -20px;
+}
+
+.header_attachment_panel{
+	background-position: -253px -1016px !important; width: 24px !important; height: 24px !important;
+	padding-left: 3px;
+}
+
+.header_attachment_panel:after{
+	background-position: -253px -1016px !important; width: 24px !important; height: 24px !important;
+	padding-left: 3px;
+}
+
+.header_attachment_panel:hover{
+	cursor: pointer;
+	background-position: -224px -994px !important; width: 24px !important; height: 24px !important;
+}
+
+.header_attachment_panel:hover:after{
+	cursor: pointer;
+	background-position: -224px -994px !important; width: 24px !important; height: 24px !important;
+}

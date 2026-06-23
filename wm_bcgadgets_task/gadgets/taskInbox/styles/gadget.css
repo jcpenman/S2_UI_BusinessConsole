@@ -1,0 +1,21 @@
+.inbox-tlm div[widgettreetable="widgettreetable"] {
+	min-height: 320px !important;
+}
+
+.sort-group-wrapper .sort-group {
+	list-style: none;
+	padding: 0;
+	min-height: 300px;
+	border: 1px dashed #ccc;
+}
+
+.sort-group-wrapper h3 {
+	font-size: 18px;
+    text-align: center;
+}
+
+.sort-group-wrapper .sort-group li {
+	background-color: #fff;
+	border: 1px solid #ddd;
+	padding: 2px 4px;
+}

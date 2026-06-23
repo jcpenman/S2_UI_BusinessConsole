@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+
+</head>
+<body>
+
+				<div class="content-sep">
+				  <div class="row remove-margins">
+					<div class="col-md-12 col-sm-12 col-xs-12 remove-horizontal-padding" style="z-index:999 !important">
+						<div class="panel panel-default" data-ng-if="noParentTaskId">
+							<div class="panel-heading cp"  data-toggle="collapse">
+								<div class="row remove-margins">
+									<div>
+										<div class="inline-block">
+											<h4 class="panel-title">To-Do Tasks
+												<img class="refresh-icon pull-right" alt="refresh" src="" data-ng-click="getTaskChildrenStatus()"></img>
+											</h4>
+										</div>
+									</div>
+								</div>
+							</div> 
+							<div class="panel-collapse" style="padding:7px">
+								<div class="row child-task-container">
+									<div class="col-md-12 task-details-group-lhs-table-row">
+										<table border="0" width="100%" class="task-details-group-lhs-table">
+											<tr class="bc-white-bg">
+												<th class="col-md-4 col-sm-4 col-xs-12 remove-paddings padding-lt-2">
+													<div data-ng-if="sharedService.getUserPreferenceByName('taskTypeDefaultId') == 'taskId'">{{::config.geti18n().SBPCORI0133}}</div>
+													<div data-ng-if="sharedService.getUserPreferenceByName('taskTypeDefaultId') == 'customId'">{{::config.geti18n().SBPCORI0194}}</div>
+													<div data-ng-if="sharedService.getUserPreferenceByName('taskTypeDefaultId') == 'taskName'">{{::config.geti18n().SBPCORI0196}}</div>
+												</th>
+												<th class="col-md-4 col-sm-4 col-xs-12 remove-paddings padding-rt-2">
+													{{::config.geti18n().SBPCORI0005}}
+												</th>
+												
+												<th class="col-md-4 col-sm-4 col-xs-12 remove-paddings padding-rt-2">
+													{{::config.geti18n().SBPCORI0131}}
+												</th>
+											</tr>
+											
+											<tr data-ng-repeat="childTask in visibleChildTaskList" class="cp actions-icon-parent-holder">
+												<td data-ng-class="childTask.id==route.current.params.selectedChildTask?'active':''" data-ng-click="gadgetService.launchTaskDetailsModal(childTask.id,childTask.taskTypeId,childTask.id)">
+													<div data-ng-if="sharedService.getUserPreferenceByName('taskTypeDefaultId') == 'taskId'">{{childTask.id}}</div>
+													<div data-ng-if="sharedService.getUserPreferenceByName('taskTypeDefaultId') == 'customId'">{{childTask.customTaskID}}</div>
+													<div data-ng-if="sharedService.getUserPreferenceByName('taskTypeDefaultId') == 'taskName'">{{childTask.name}}</div>
+												</td>
+												<td data-ng-class="childTask.id==config.params.taskId?'active':''" data-ng-click="gadgetService.launchTaskDetailsModal(childTask.id,childTask.taskTypeId,childTask.id)">
+													<img class="{{gadgetService.getTaskStatusIconByName(childTask.status)}}" src="" alt="" ></img>
+												</td>
+												
+												<td data-ng-if="permissionService.globalPermissions.canViewTaskListActions">
+													<div class="dropdown" style="position:fixed">
+														  <img class="caret-lg bc-img-drawer-actions-arrowhead-12x12 dropdown-toggle actions-icon" src="" alt="" id="dropdownMenu_actions" 
+														  data-toggle="dropdown" data-ng-click="initTaskTypePermission(childTask.taskTypeId,childTask.status,childTask.id)"  style="margin-top:-6px;text-align:center"> </img>
+														  <ul class="dropdown-menu">
+														  		<li data-ng-if="suspendPermission"><a href=""
+																	ng-click="invokeTaskAction(childTask.id,'suspend','',true)">{{::config.geti18n().SBPCORI0361}}</a></li>
+											
+																<li data-ng-if="resumePermission"><a href=""
+																	ng-click="invokeTaskAction(childTask.id,'resume','',true)">{{::config.geti18n().SBPCORI0360}}</a></li>
+											
+																<li data-ng-if="assignPermission" data-ng-click="assignTask(childTask.id)"><a href="">{{::config.geti18n().SBPCORI0362}}</a></li>
+											
+																<li data-ng-if="acceptForPermission"><a href="" data-ng-click="acceptTaskConfirmDialog(childTask.id)">{{::config.geti18n().SBPCORI0306}}</a></li>
+											
+																<li data-ng-if="acceptForPermission"><a href="" data-ng-click="acceptFor(childTask.id)">{{::config.geti18n().SBPCORI0363}}</a></li>
+											
+																<li data-ng-if="resubmitPermission"><a href=""
+																	data-ng-click="invokeTaskAction(childTask.id,'resubmit','',true)">{{::config.geti18n().SBPCORI0364}}</a></li>
+											
+																<li data-ng-if="setStatusPermission" class="dropdown-submenu"><a
+																	href="">{{::config.geti18n().SBPCORI0365}}</a>
+											
+																	<ul class="dropdown-menu" role="menu">
+											
+																		<li data-ng-if="activePermission"><a href=""
+																			data-ng-click="invokeTaskAction(childTask.id,'setStatus','active',true)">{{::config.geti18n().SBPCORI0366}}</a></li>
+											
+											
+																		<li data-ng-if="cancelPermission"><a href=""
+																			data-ng-click="invokeTaskAction(childTask.id,'setStatus','cancelled',true)">{{::config.geti18n().SBPCORI0367}}</a></li>
+											
+											
+																		<li data-ng-if="completePermission"><a href=""
+																			data-ng-click="invokeTaskAction(childTask.id,'setStatus','completed',true)">{{::config.geti18n().SBPCORI0368}}</a></li>
+											
+											
+											
+																		<li data-ng-if="errorPermission"><a href=""
+																			data-ng-click="invokeTaskAction(childTask.id,'setStatus','error',true)">{{::config.geti18n().SBPCORI0369}}</a></li>
+											
+											
+											
+																		<li data-ng-if="expiredPermission"><a href=""
+																			data-ng-click="invokeTaskAction(childTask.id,'setStatus','expired',true)">{{::config.geti18n().SBPCORI0370}}</a></li>
+											
+											
+											
+																		<li data-ng-if="suspendPermission"><a href=""
+																			data-ng-click="invokeTaskAction(childTask.id,'setStatus','suspended',true)">{{::config.geti18n().SBPCORI0371}}</a></li>
+											
+																	</ul></li>
+											
+																<li data-ng-if="deletePermission"><a href=""
+																	data-ng-click="invokeTaskAction(childTask.id,'delete')">{{::config.geti18n().SBPCORI0372}}</a></li>
+											
+																
+																<li data-ng-if="delegatePermission"><a href="" data-ng-click="delegateTask(childTask.id)">{{::config.geti18n().SBPCORI0373}}</a></li>
+											
+											
+																<li data-ng-if="removeDelegatePermission"><a href="" data-ng-click="invokeTaskAction(childTask.id,'removeDelegate','',true)">{{::config.geti18n().SBPCORI0374}}</a></li>
+																
+																<li role="presentation" class="divider cp" data-ng-if="createCollaborationPermission || createGroupTaskPermission"></li>
+																
+																<li data-ng-if="createCollaborationPermission"><a href="" data-ng-click="gadgetService.createNewCollaborationTask(childTask.id);">{{::config.geti18n().SBPCORI0375}}</a></li>
+																<li data-ng-if="createGroupTaskPermission &amp;&amp; canCreateGroupTask"><a class="cp" data-ng-click="launchCreateGroupTaskModal(childTask,false,'TASK_DETAILS');">{{::config.geti18n().SBPCORI0376}}</a></li>	
+																	
+											
+															</ul>
+													</div>
+												</td>
+											</tr>		
+										</table>
+										<button type="button" class="bc-button margin-tp-10" ng-show="visibleChildTaskList.length &lt; visibleChildTasks.length" data-ng-click="showAllTasks();">More</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					</div>
+				</div>
+</body>
+</html>

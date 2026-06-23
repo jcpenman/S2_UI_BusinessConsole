@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>queueTask</gadgetName>
+  <gadgetTitle>Start Task</gadgetTitle>
+  <gadgetSettingsTitle/>
+  <gadgetDescription/>
+  <gadgetID>B21AB120_7E07_1036_A1DE_1</gadgetID>
+  <gadgetModules>
+    <module>queueTask_B21AB120_7E07_1036_A1DE_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    <script>/gadgets/queueTask/scripts/config.js</script>
+    <script>/gadgets/queueTask/scripts/controller.js</script>
+    <script>/gadgets/queueTask/scripts/custom.js</script>
+  </gadgetScripts>
+  <gadgetCSS>
+    <style>/gadgets/queueTask/styles/custom.scss</style>
+    <style>/gadgets/queueTask/styles/gadget.scss</style>
+  </gadgetCSS>
+  <gadgetIcon>/gadgets/queueTask/images/default.png</gadgetIcon>
+  <gadgetGroup>wm_bcgadgets_task</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/wm_bcgadgets_task/queueTask</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish/>
+      <subscribe/>
+    </events>
+    <parameter/>
+    <configParams type="dependencies">
+      <configParam/>
+    </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/queueTask</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_task</value>
+      </configParam>
+      <configParam>
+        <key>frameLess</key>
+        <value>true</value>
+      </configParam>
+      <configParam>
+        <key>shortID</key>
+        <value>V7ezhL</value>
+      </configParam>
+    </configParams>
+  </parameters>
+</gadgetDefinition>

@@ -1,0 +1,268 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:p="http://webmethods.com/jsf/mws_ui">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>To-Do List</title>
+</head>
+<body>	
+
+	<div data-ng-controller="ToDoController" todo-task="todo-task">
+		
+		<div class="modal-content">
+			<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+				{{::sharedService.i18n.SBPCORI0315}}
+				<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="closeGroupTaskModal()" id="bc-gt-close-btn"/>	
+			</div>
+		
+			<div class="modal-body">
+				<div class="row remove-margins">
+					<div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+						<!-- Progress bar container -->
+						<div class="gt-progress-container">
+							<div class="progress" >
+								<div class="progress-bar" role="progressbar"></div>
+							</div>
+							<div class="stop-button hide">
+								<button type="button" class="bc-button fr" data-ng-click="stopPolling();" executionId="" id="gtStopPollingButton">
+									<div class="refresh_panel hint--top" data-hint="{{rootService.showTooltip('STOP_POLLING')}}">
+										<i class="fa fa-times"	alt="stop Polling"></i>
+									</div>
+								</button>
+							</div>
+							<div class="refresh-button hide">
+								<button type="button" class="bc-button fr" data-ng-click="getCurrentStatus();" executionId="" id="gtRefreshButton">
+									<div class="refresh_panel hint--top" data-hint="{{rootService.showTooltip('REFRESH')}}">
+										<i class="fa fa-refresh"	alt="refresh"></i>
+									</div>
+								</button>
+							</div>
+						</div>
+						<!-- Progress bar container ends -->
+						
+						<!-- Tab Panel container -->
+						<div class="bc-tab-panel"  taskTypeId="{{taskType.taskTypeID}}" taskId="{{taskId}}" fromTaskTypePanel="{{fromTaskTypePanel}}">
+							
+							<!-- Show the text box if it's launched from Tasktype  -->
+							<div data-ng-if="fromTaskTypePanel" id="parentTaskEntry" style="margin:15px;margin-left:25px;">
+								<label>{{::sharedService.i18n.SBPCORI0319}} &nbsp;</label><input type="text" class="bc-gt-name gt-inputbox" ></input>
+							</div>
+							
+							<!-- Show the associated parent task instance details -->
+							<div data-ng-if="!fromTaskTypePanel" style="margin:15px;margin-left:25px;">
+								<label>{{::sharedService.i18n.SBPCORI0320}} {{defaultColumnValue}}</label>
+							</div>
+							
+							<!-- Execute the To-Do sequentially -->
+							<div class="gt-seq-gen">
+								<label>{{::sharedService.i18n.SBPCORI0661}}
+									    <input type="checkbox" data-ng-model="isSequential" ></input>
+								</label>
+							</div>
+							
+							 <tabset>  	
+							    <tab heading="{{::sharedService.i18n.SBPCORI0322}}" select="getAllGroupTaskTemplate();clearExistingTemplateEntries();setSelectedTab('savedTemplates');">
+				
+						        	<div class="ss-tab-bars new-group-task-container" data-ng-if="!canReadPublicGroupTaskTemplate">
+							        	<span>{{::sharedService.i18n.SBPCORI0321}}</span>
+							        </div>
+				
+								   	 <div class="ss-tab-bars new-group-task-container" data-ng-if="canReadPublicGroupTaskTemplate">
+									 	<div class="form-group" id="existingTemplateInfo">
+											<div style="margin:10px;">
+												<label for="groupTasktemplateID" >{{::sharedService.i18n.SBPCORI0322}}</label>
+												<select   class="gt-inputbox" id="groupTasktemplateID" style="margin-left:16px;min-width:250px;" data-ng-options="j as j.groupName group by j.optGroupName for j in groupTaskTemplates" data-ng-model="selectedTemplate" data-ng-change="showSelectedTemplateEntries(selectedTemplate)" >
+													<option value="">----</option>
+												</select>
+												<div id="groupTasktemplateValidation" class="hint--right hint--error hint--always"></div>
+											</div>
+												 
+											<!-- Existing Template Entries Starts Here -->
+											<div  class="scrollableTable" scrollableTable="scrollableTable">
+												<form name="savedTemplateForm" class="form-inline savedTemplateForm">
+												<table class="group-task-table responsive-tables" id="existingTemplateEntriesTableGroupTask" style="width: 100%;">
+													<thead>
+														<tr>
+													    	<th width="50"></th>
+															<th width="200">{{::sharedService.i18n.SBPCORI0324}}</th>
+															<th width="200">{{::sharedService.i18n.SBPCORI0295}}</th>
+															<th width="200">{{::sharedService.i18n.SBPCORI0325}}</th>
+															<th width="150">{{::sharedService.i18n.SBPCORI0326}}</th>
+															<th width="200">{{::sharedService.i18n.SBPCORI0327}}</th>
+															<th width="250">{{::sharedService.i18n.SBPCORI0328}}</th>
+															<th width="250">{{::sharedService.i18n.SBPCORI0727}}</th>
+															<th width="150">{{::sharedService.i18n.SBPCORI0329}}</th>										
+															<th width="100"></th>
+													    </tr>
+													  </thead>
+													  <tbody sortabletodolist="true" class="move">
+													  	<tr class="bc-gt-taskInfo-tr" data-ng-repeat="i in selectedTemplateEntries.taskTemplateEntryList">
+													    	<td data-title="" class="gt-tick-box-align">
+										   						<i data-ng-show="i.isChecked == true" class="fa fa-2x fa-check-circle-o green-tick"></i>
+										 	  					<i data-ng-show="i.isFailed == true" class="fa fa-2x fa-times-circle-o red-cross"></i>
+										 	  				</td>
+													     	<td data-title="Task Type Name" class="todoTaskTypeHolder" >
+														      <select class="bc-gt-taskType gt-inputbox">
+														      	<option data-ng-repeat="k in standaloneProcessTaskData" value="{{k.taskTypeID}}" ng-selected="k.taskTypeID==i.taskTypeId">{{k.taskTypeName}}</option>	
+														      </select>			      
+													     	</td>
+														    <td data-title="Name" >
+																<!--<input type="text" value="{{i.name}}" taskEntryIndex="{{$index}}" class="bc-gt-name" ></input> -->
+														      	<textarea class="bc-gt-name gt-inputbox" value="{{i.name}}" taskEntryIndex="{{$index}}" cols="12" rows="1" data-ng-model="i.name"></textarea>
+														    </td>
+														    <td data-title="Description" >
+														    	<textarea class="bc-gt-description gt-inputbox" value="{{i.description}}" cols="15" rows="1" data-ng-model="i.description"></textarea>
+														     </td>
+														    <td data-title="Priority" data-ng-init="i.priority= i.priority.toString()">
+															      <select class="bc-gt-priority gt-inputbox" value="{{i.priority}}" data-ng-model="i.priority" >
+															      	  	<option value="0">{{::sharedService.i18n.SBPCORI0385}}</option>
+																		<option value="1">{{::sharedService.i18n.SBPCORI0409}}</option>
+																		<option value="2">{{::sharedService.i18n.SBPCORI0410}}</option>
+																		<option value="3">{{::sharedService.i18n.SBPCORI0411}}</option>
+																		<option value="4">{{::sharedService.i18n.SBPCORI0412}}</option>
+															      </select>
+														     </td>
+														     <td data-title="Expiry Date"  >
+														      	<quick-datepicker class="bc-gt-expiryDate" value="{{i.expireDate}}" label-format="MM/dd/yyyy h:mma" data-ng-model="i.expireDate" ></quick-datepicker>
+														     </td>
+														     <td data-title="Assign To" class="bc-gt-assignTo aaa"  style="white-space:nowrap;">
+														      	<input type="text" class="gt-inputbox" value="{{i.assignTo | arraytostring}}"></input><span class="fa-icon" todo-people-picker="todo-people-picker"><i class="fa fa-user " ></i></span>
+														     </td>
+														     <td data-title="Task Schedule Date"  >
+														      	<quick-datepicker class="bc-gt-taskScheduleDate" value="{{i.taskScheduleDate}}" label-format="MM/dd/yyyy h:mma" data-ng-model="i.taskScheduleDate" ></quick-datepicker>
+														     </td>								      
+														      <td data-title="Mandatory">
+														      	<input type="checkbox"  class="bc-gt-isMandatory" data-ng-checked="{{i.isMandatory}}" value="{{i.isMandatory}}" ng-model="checked" >{{::sharedService.i18n.SBPCORI0330}}</input>
+														     </td>
+														      
+														     <td data-title="Add/Remove Row">
+														      	<div style="white-space:nowrap;">
+														      	<button type="button" class="bc-button"  data-ng-click="addRowExistingTemplate()"><i class="fa fa-plus"></i></button>
+														      	<button type="button" class="bc-button"  data-ng-click="removeRowExistingTemplate($index)"><i class="fa fa-minus"></i></button>								      	
+														      	</div>
+														     </td>
+													    </tr>
+													  </tbody>
+													</table>
+													</form>
+												 	</div>
+												 <!-- Existing Template Entries Ends Here -->
+											</div>
+										</div>
+								    	
+								    	<div data-ng-if="fromTaskTypePanel">
+											<button type="button" class="bc-button fr start-task-btn action-btn" id="bc-todo-create-WithTT-fromTemp" data-ng-show="canCreateGroupTaskFromTemplate" data-ng-click="createGroupTaskFromTaskType();">{{::sharedService.i18n.SBPCORI0331}}</button>
+										</div>
+										
+										<div data-ng-if="!fromTaskTypePanel">
+											<button type="button" class="bc-button fr start-task-btn action-btn" id="bc-todo-create-WithTask-fromTemp" data-ng-show="canCreateGroupTaskFromTemplate" data-ng-click="createGroupTaskFromTaskId();">{{::sharedService.i18n.SBPCORI0331}}</button>
+										</div>
+									
+										<button type="button" class="bc-button fr action-btn"  data-ng-click="deleteTemplate();" id="bc-todo-delete-template" data-ng-show="canCreateGroupTaskTemplate">{{::sharedService.i18n.SBPCORI0332}}</button>
+										<button type="button" class="bc-button fr action-btn"  data-ng-click="updateTemplate();" id="bc-todo-update-template" data-ng-show="canCreateGroupTaskTemplate">{{::sharedService.i18n.SBPCORI0336}}</button>
+							    </tab> <!-- Tab1 Ends -->
+							    
+							    <tab heading="{{tab2Header}}" select="setSelectedTab('newTemplate');">
+								    <div class="ss-tab-bars new-group-task-container" data-ng-hide="canCreateGroupTaskORTemplate">
+								    	<span>{{::sharedService.i18n.SBPCORI0333}}</span>
+								    </div>
+								   	
+								   	<div class="ss-tab-bars new-group-task-container" data-ng-show="canCreateGroupTaskORTemplate">
+						    			<div class="ss-tab-bars new-group-task-container">
+											<div class="scrollableTable" scrollableTable="scrollableTable">
+											<table class="group-task-table responsive-tables" id="newGroupTaskTemplate" style="width:100%">
+											  <thead>
+											    <tr>
+											      	<th width="50"></th>
+													<th width="200">{{::sharedService.i18n.SBPCORI0324}}</th>
+													<th width="200">{{::sharedService.i18n.SBPCORI0295}}</th>
+													<th width="200">{{::sharedService.i18n.SBPCORI0325}}</th>
+													<th width="150">{{::sharedService.i18n.SBPCORI0326}}</th>
+													<th width="200">{{::sharedService.i18n.SBPCORI0327}}</th>
+													<th width="250">{{::sharedService.i18n.SBPCORI0328}}</th>
+													<th width="250">{{::sharedService.i18n.SBPCORI0727}}</th>
+													<th width="150">{{::sharedService.i18n.SBPCORI0329}}</th>								
+													<th width="100"></th>
+											    </tr>
+											  </thead>
+											  <tbody sortabletodolist="true" class="move">
+											    <tr class="bc-gt-taskInfo-tr" data-ng-repeat="rowContent in rows">
+											    <!-- -data-ng-repeat="rowContent in rows" -->
+											      <td data-title="" class="gt-tick-box-align">
+											   		<i data-ng-show="rowContent.isChecked == true" class="fa fa-2x fa-check-circle-o green-tick"></i>
+											 	  	<i data-ng-show="rowContent.isFailed == true" class="fa fa-2x fa-times-circle-o red-cross"></i>
+											 	  </td>
+											      <td data-title="Task Type Id" class="todoTaskTypeHolder">
+											      <select class="bc-gt-taskType gt-inputbox">
+												      <option data-ng-repeat="i in standaloneProcessTaskData" value="{{i.taskTypeID}}">{{i.taskTypeName}}</option>
+											      </select>
+											      </td>
+											      <td data-title="Name">
+											      	<!-- <input type="text" class="bc-gt-name" taskEntryIndex="{{$index}}"></input>-->
+											      	<textarea class="bc-gt-name gt-inputbox" taskEntryIndex="{{$index}}" cols="12" rows="1" ></textarea>
+											      </td>
+											      <td data-title="Description">
+											      	<textarea class="bc-gt-description gt-inputbox" cols="15" rows="1" ></textarea>
+											      </td>
+											      <td data-title="Priority">
+												      <select class="bc-gt-priority gt-inputbox" >
+												      	  	<option value="0">{{::sharedService.i18n.SBPCORI0385}}</option>
+															<option value="1">{{::sharedService.i18n.SBPCORI0409}}</option>
+															<option value="2">{{::sharedService.i18n.SBPCORI0410}}</option>
+															<option value="3">{{::sharedService.i18n.SBPCORI0411}}</option>
+															<option value="4">{{::sharedService.i18n.SBPCORI0412}}</option>
+												      </select>
+											      </td>
+											      <td data-title="Expiry Date" >
+											      	<quick-datepicker class="bc-gt-expiryDate" data-ng-model="expireDate" value="{{expireDate}}"></quick-datepicker>
+											      </td>
+											      <td data-title="Assign To" class="bc-gt-assignTo gt-inputbox" style="white-space:nowrap;">
+											      	<input type="text" class="gt-inputbox"></input><span class="fa-icon" todo-people-picker="todo-people-picker" ><i class="fa fa-user " ></i></span>
+											      </td>
+											      <td data-title="Task Schedule Date" >
+											      	<quick-datepicker class="bc-gt-taskScheduleDate" data-ng-model="taskScheduleDate" value="{{taskScheduleDate}}"></quick-datepicker>
+											      </td>
+												  <td data-title="Mandatory">
+													<input type="checkbox"  class="bc-gt-isMandatory" ng-model="checked" >{{::sharedService.i18n.SBPCORI0330}}</input>
+												  </td>					      
+					
+					
+											       <td data-title="Add/Remove Row">
+											      	<div style="white-space:nowrap;">
+											      	 <!-- remove button should not be shown if it is a first entry -->
+											      	 <button type="button" class="bc-button"  data-ng-click="addRow()"><i class="fa fa-plus"></i></button>
+											      	 <button type="button" class="bc-button"  data-ng-click="removeRow(rowContent)"><i class="fa fa-minus"></i></button>
+											      	</div>
+											      </td>
+											    </tr>
+											  </tbody>
+											</table> 
+											</div>   
+										</div>
+									</div>
+							    	
+							    	<div data-ng-if="fromTaskTypePanel">
+										<button type="button" class="bc-button fr start-task-btn action-btn"  id="bc-todo-create-WithTT" data-ng-show="canCreateGroupTask" data-ng-click="createGroupTaskWithoutTemplateFromTaskType();">{{::sharedService.i18n.SBPCORI0331}}</button>
+									</div>
+									
+									<div data-ng-if="!fromTaskTypePanel">
+										<button type="button" class="bc-button fr start-task-btn action-btn" id="bc-todo-create-WithTask"  data-ng-show="canCreateGroupTask" data-ng-click="createGroupTaskWithoutTemplateFromTaskId();">{{::sharedService.i18n.SBPCORI0331}}</button>
+									</div>				
+									
+									<button type="button" class="bc-button fr action-btn"  id="bc-todo-create-template" data-ng-click="saveGroupTaskTemplate();" data-ng-show="canCreateGroupTaskTemplate" >{{::sharedService.i18n.SBPCORI0334}}</button>
+									<button type="button" class="bc-button fr action-btn left-button" id="bc-todo-clear-templateEntries" data-ng-click="clearNewTemplateEntries();" >{{::sharedService.i18n.SBPCORI0335}}</button>
+								</tab>	<!-- Tab2 Ends -->
+							   
+							  </tabset> <!-- TabSet Ends -->
+							
+							</div>	<!-- Tab panel Ends -->
+						</div>
+					</div>
+				</div>
+			</div> <!-- Modal content Ends -->
+		</div> <!-- Controller ends -->
+	</body>
+ </html>			

@@ -1,0 +1,16 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<!-- Alert Box -->
+<div data-ng-controller="AlertBoxController">
+	<div class="modal-content">
+		<div class="modal-header bc-gray-bg" style="color: orangered;height: 45px;">
+		<span class=""><i class="fa fa-exclamation-triangle fa-2x"></i> &nbsp;&nbsp; {{::sharedService.i18n.SBPCORI0608}}</span>
+		</div>
+		<div class="modal-body" style="height: 65%;overflow: auto;">
+			<p id="alertMsg">{{partialsLoaderService.alertModalInstance.payload.errorMessage}}</p>
+		</div>
+		<div class="modal-footer bc-gray-bg">
+			<button type="button" class="bc-button" data-ng-click="closeAlertBox();"
+				id="alertOkClick">{{::sharedService.i18n.SBPCORI0419}}</button>
+		</div>
+	</div>
+</div>

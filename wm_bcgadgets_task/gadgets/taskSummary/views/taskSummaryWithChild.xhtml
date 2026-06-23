@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<body>
+
+	<div class="panel-group task-details-lhs">
+		<div class="panel panel-default">
+			<div class="panel-collapse" style="padding:7px">
+			
+				<div class="row">
+					<div class="col-md-12">
+						<label class="whn_panel_heading ">{{::config.geti18n().SBPCORI0442}}</label>
+					</div>
+				</div>
+		
+				<div class="row"> <!-- Badges Starts -->
+					<div class="col-md-12 col-sm-12 col-xs-12 badges-row">
+						<div class="badges">
+							<div class="hint--top cp badge-running badges-default" data-ng-class="{'badges-running' : filteredChildTaskStatus == 'active'}" data-hint="{{rootService.showTooltip('ACTIVE')}} : {{activeCount}}" data-ng-click="filterChildTasks('active')">
+								<span><img style="max-height: 20px"
+									class="bc-img-icon-running"  src="" alt="" ></img></span>
+								<span ng-bind="rootService.computedCount(activeCount)"></span>
+							</div>
+							
+							<div class="hint--top cp badge-errored badges-default" data-ng-class="{'badges-errored' : filteredChildTaskStatus == 'cancelled'}" data-hint="{{rootService.showTooltip('CANCELLED')}} : {{cancelledCount}}" data-ng-click="filterChildTasks('cancelled')">
+								<span><img style="max-height: 20px"
+									class="bc-img-icon-failed" src="" alt="" ></img></span>
+								<span ng-bind="rootService.computedCount(cancelledCount)"></span>
+							</div>
+		
+							<div class="hint--top cp badge-others badges-default" data-ng-class="{'badges-others' : filteredChildTaskStatus == 'others'}" data-hint="{{rootService.showTooltip('OTHERS')}} : {{othersCount}}" data-ng-click="filterChildTasks('others')">
+								<span><img style="max-height: 20px"
+									class="bc-img-icon-others" src="" alt="" ></img></span>
+								<span ng-bind="rootService.computedCount(othersCount)"></span>
+							</div>
+							
+							<div class="hint--top cp badge-completed badges-default"  data-ng-class="{'badges-completed' : filteredChildTaskStatus == 'completed'}" data-hint="{{rootService.showTooltip('COMPLETED')}} : {{completedCount}}" data-ng-click="filterChildTasks('completed')">
+								<span><img style="max-height: 20px"
+									class="bc-img-icon-completed" src="" alt="" ></img></span>
+								<span ng-bind="rootService.computedCount(completedCount)"></span>
+							</div>
+							
+							<div class="hint--top cp badge-all badges-default" data-ng-class="{'badges-all' : filteredChildTaskStatus == 'All'}" data-hint="{{rootService.showTooltip('TOTAL')}} : {{activeCount+completedCount+cancelledCount+othersCount}}" data-ng-click="filterChildTasks('All')">
+								<span><img style="max-height: 20px"
+									class="bc-img-icon-all" src="" alt="" ></img></span>
+								<span ng-bind="rootService.computedCount(activeCount+completedCount+cancelledCount+othersCount)"></span>
+							</div>
+						</div>
+					</div>
+				</div> <!-- Badges Ends -->
+				
+				
+				<div class="content-sep">
+					<div class="col-md-3 col-sm-3 col-xs-3 remove-horizontal-padding">
+						<div class="panel panel-default">
+							<div class="panel-heading cp"  data-toggle="collapse">
+								<div class="row remove-margins">
+									<div>
+										<div class="inline-block">
+											<h4 class="panel-title">{{::config.geti18n().SBPCORI0443}}</h4>
+										</div>
+									</div>
+								</div>
+							</div> 
+							<div class="panel-collapse" style="padding:7px">
+								<div class="row child-task-container">
+									<div class="col-md-12 task-details-group-lhs-table-row">
+										<table border="0" width="100%" class="task-details-group-lhs-table">
+											<tr class="bc-white-bg">
+												<th class="col-md-10 col-sm-10 col-xs-10 remove-paddings padding-lt-2">
+													<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskId'">{{::config.geti18n().SBPCORI0195}}</div>
+													<div data-ng-if="userPreferences.taskTypeDefaultId == 'customId'">{{::config.geti18n().SBPCORI0194}}</div>
+													<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskName'">{{::config.geti18n().SBPCORI0196}}</div>
+												</th>
+												<th class="col-md-10 col-sm-10 col-xs-10 remove-paddings padding-rt-2">
+													{{::config.geti18n().SBPCORI0005}}
+												</th>
+											</tr>
+											
+											<tr data-ng-repeat="childTask in visibleChildTaskList" class="cp" data-ng-click="gadgetService.launchTaskDetailsModal(childTask.id,childTask.taskTypeId,childTask.id)">
+												<td data-ng-class="childTask.id==route.current.params.selectedChildTask?'active':''">
+													<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskId'">{{childTask.id}}</div>
+													<div data-ng-if="userPreferences.taskTypeDefaultId == 'customId'">{{childTask.customTaskID}}</div>
+													<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskName'">{{childTask.name}}</div>
+												</td>
+												<td data-ng-class="childTask.id==config.params.taskId?'active':''"><img class="{{gadgetService.getTaskStatusIconByName(childTask.status)}}" src="" alt="" ></img></td>
+											</tr>		
+										</table>
+										<button type="button" class="bc-button margin-tp-10" ng-show="visibleChildTaskList.length &lt; visibleChildTasks.length" data-ng-click="showAllTasks();">{{::config.geti18n().SBPCORI0307}}</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="col-md-9 col-sm-9 col-xs-9 remove-horizontal-padding" style="padding-left: 5px">
+						<!-- Original Tabbed Interface Starts Here -->
+							<div class="task-details" data-ng-include="'/bcgadgetstask/gadgets/taskSummary/views/taskSummaryWithoutChild.xhtml'"></div>		
+					</div>
+				</div>
+		
+			</div>
+		</div>
+	</div>	
+
+</body>
+</html>

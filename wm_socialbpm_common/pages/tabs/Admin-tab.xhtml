@@ -1,0 +1,565 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Business Console</title>
+</head>
+<body>
+	<div data-ng-controller="AdminTabController" class="tab-content tab-content-admin">
+	    <div data-ng-hide="sharedService.userPreferences.hasAdminRole" class="portlet-msg-error caf-msg-error">
+            <div class="caf-error-summary">
+            	<div class="caf-title"> {{::i18n.SBPCORI0168}} </div>      
+            </div>     
+	    </div>
+	    
+		<div data-ng-show="sharedService.userPreferences.hasAdminRole">
+			<div class="col-sm-12 col-md-12 col-xs-12">
+				<h3>
+					{{::i18n.SBPCORI0202}}
+					<button class="bc-button bc-button-back" data-ng-click="sharedService.routeToPreviousPage()">{{::i18n.SBPCORI1056}}</button>
+				</h3>
+	
+				<div class="panel-group" id="preferencesAccordian"  data-ng-init="setTabInActive();">
+					<div class="panel panel-default">
+						<div class="panel-heading cp"
+							data-target="#ServerSettings" data-toggle="collapse">
+							<h4 class="panel-title">{{::i18n.SBPCORI0169}}</h4>
+						</div>
+	
+						<div id="#ServerSettings" class="panel-collapse collapse in">
+							<div class="panel-body">
+								<div class="col-sm-12 col-md-12 col-xs-12">
+									<form class="form-horizontal">
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-is-url-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0170}} </label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-is-url-text" value="{{sharedService.userPreferences.ISUrl}}"
+														data-ng-model="sharedService.userPreferences.ISUrl" class="server-setting-input-box" /> 										
+											</div>
+										</div>
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-task-url-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0171}} </label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-task-url-text" value="{{sharedService.userPreferences.TEUrl}}"
+														data-ng-model="sharedService.userPreferences.TEUrl" class="server-setting-input-box" /> 										
+											</div>
+										</div>
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-max-group-task-template-size" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI1210}} </label>
+											<div class="col-sm-8 col-md-4">
+												<select data-ng-model="sharedService.userPreferences.TESource">
+													<option value="MWS">{{::i18n.SBPCORI1208}}</option>
+													<option value="IS">{{::i18n.SBPCORI1209}}</option>
+												</select>								
+											</div>
+										</div>										
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-aa-uname-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0172}} </label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-aa-uname-text" placeholder="" value="{{sharedService.userPreferences.AgileAppsURL}}"
+														data-ng-model="sharedService.userPreferences.AgileAppsURL" class="server-setting-input-box"/> 										
+											</div>
+										</div>
+										
+										<!-- <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-landingpage-options-label" class="col-sm-4 col-md-4 control-label">
+												Default Landing Page</label>
+											<div class="col-sm-8 col-md-4">
+												<select ng-options="item.url as item.label for item in customLandingPageOptions" data-ng-model="sharedService.userPreferences.landingPage" data-ng-change="changeLandingPageURL(sharedService.userPreferences.landingPage)"></select>									
+											</div>
+										</div>		
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-landingpage-url-label" class="col-sm-4 col-md-4 control-label">
+												Default Landing Page URL</label>
+											<div class="col-sm-8 col-md-4 whs-nw">
+												<input type="text" id = "bc-landingpage-url-text" value="{{sharedService.userPreferences.landingPageURL}}"
+														data-ng-model="sharedService.userPreferences.landingPageURL" class="server-setting-input-box form-element" disabled="disabled" /> 
+												<button type="button" id = "bc-admin-reset-landingpage" class="bc-button"
+														data-ng-click="resetLandingPageURL()">Clear</button>												
+											</div>
+										</div> -->				
+										<div>
+											<div class="form-group"
+												style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+												<label for="name" id = "bc-twitter-setting-label" class="col-sm-4 col-md-4 control-label hint--right" data-hint="{{showTooltip('TWITTER_SETTINGS')}}">
+													{{::i18n.SBPCORI0174}}</label>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="enableTwitter" id = "bc-twitter-enable-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0175}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="checkbox" id="twitter-enable" placeholder=""
+														data-ng-model="sharedService.userPreferences.twitterEnabled"  ng-true-value="'true'" ng-false-value="'false'"/>
+												</div>
+												
+											</div>														
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id ="bc-consumer-key-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0176}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id="twitter-consumer-key" placeholder="" value="{{sharedService.userPreferences.twitterConsumerKey}}"
+														data-ng-model="sharedService.userPreferences.twitterConsumerKey" class="server-setting-input-box" bc-validate="not-empty"/>
+												</div>
+											</div>										
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-consumer-secret-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0177}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id="twitter-consumer-secret" placeholder="" value="{{sharedService.userPreferences.twitterConsumerSecret}}"
+														data-ng-model="sharedService.userPreferences.twitterConsumerSecret" class="server-setting-input-box" bc-validate="not-empty"/>
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-access-token-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0178}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id="twitter-access-token" placeholder=""  value="{{sharedService.userPreferences.twitterAccessToken}}"
+														data-ng-model="sharedService.userPreferences.twitterAccessToken" class="server-setting-input-box" bc-validate="not-empty"/>
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-access-token-secret-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0179}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id="twitter-access-token-secret" placeholder="" value="{{sharedService.userPreferences.twitterAccessTokenSecret}}"
+														data-ng-model="sharedService.userPreferences.twitterAccessTokenSecret" class="server-setting-input-box" bc-validate="not-empty"/>
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-http-proxy-host-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0180}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id="http-proxy-host" placeholder="" value="{{sharedService.userPreferences.httpProxyHost}}"
+														data-ng-model="sharedService.userPreferences.httpProxyHost" class="server-setting-input-box" bc-validate="hostname"/>
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-http-proxy-port-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0181}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id="http-proxy-port" placeholder=""  value="{{sharedService.userPreferences.httpProxyPort}}"
+														data-ng-model="sharedService.userPreferences.httpProxyPort" class="server-setting-input-box" bc-validate = "port" onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/>
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-http-proxy-user-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0182}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id="http-proxy-user" placeholder="" value="{{sharedService.userPreferences.httpProxyUser}}"
+														data-ng-model="sharedService.userPreferences.httpProxyUser" class="server-setting-input-box"/>
+												</div>
+											</div>	
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-http-proxy-password-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0183}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="password" id="twitter-access-token-secret" placeholder="" value="{{sharedService.userPreferences.httpProxyPassword}}"
+														data-ng-model="sharedService.userPreferences.httpProxyPassword" class="server-setting-input-box"/>
+												</div>
+											</div>													
+										</div>									
+										
+										<div>
+											<div class="form-group"
+												style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+												<label for="name" id = "bc-endorsement-settings-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0184}}</label>
+											</div>		
+																		
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-max-user-endorse-rating" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0185}} </label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id = "bc-max-endorseRating" value="{{sharedService.userPreferences.maxUserEndorseRating}}"
+															data-ng-model="sharedService.userPreferences.maxUserEndorseRating" class="server-setting-input-box"/> 										
+												</div>
+											</div>		
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="NotshowEndorsements" id = "bc-show-endoresemnt-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0186}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="checkbox" id="not-show-endorsement" placeholder=""
+														data-ng-model="sharedService.userPreferences.NotshowEndorsements" ng-true-value="'true'" ng-false-value="'false'" />
+												</div>
+											</div>																					
+										</div>
+										<div>
+											<div class="form-group"
+												style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+												<label for="name" id = "bc-grouptask-settings-label" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0187}}</label>
+											</div>		
+																		
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-max-group-task-template-size" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0188}}  </label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id = "bc-max-groupTaskTemplateSize" value="{{sharedService.userPreferences.maxGroupTaskTemplateSize}}"
+															data-ng-model="sharedService.userPreferences.maxGroupTaskTemplateSize" class="server-setting-input-box" bc-validate="numeric-int" onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/> 										
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-group-task-tag-enabled" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0189}}</label>
+												<div class="col-sm-8 col-md-4">
+													<input type="checkbox" id="gt-tag-enable" placeholder=""
+														data-ng-model="sharedService.userPreferences.allowGroupTaskTag" ng-true-value="'true'" ng-false-value="'false'" />										
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;" data-ng-show="sharedService.userPreferences.allowGroupTaskTag">
+												<label for="name" id = "bc-default-group-task-tag-name" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0190}} </label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id = "bc-groupTaskTagName" value="{{sharedService.userPreferences.defaultGroupTaskTagName}}"
+															data-ng-model="sharedService.userPreferences.defaultGroupTaskTagName" class="server-setting-input-box"/> 										
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-group-task-poll-enabled" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0191}} </label>
+												<div class="col-sm-8 col-md-4">
+													<input type="checkbox" id="gt-poll-enable" placeholder=""
+														data-ng-model="sharedService.userPreferences.groupTaskPollingEnabled" ng-true-value="'true'" ng-false-value="'false'" />										
+												</div>
+											</div>
+											<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-group-task-child-task-enabled" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0728}} </label>
+												<div class="col-sm-8 col-md-4">
+													<input type="checkbox" id="gt-child-task-enable" placeholder=""
+														data-ng-model="sharedService.userPreferences.showChildTaskInstance" ng-true-value="'true'" ng-false-value="'false'" />										
+												</div>
+											</div>		
+										</div>
+										
+										<div class="form-group"
+											style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+											<label for="name" id = "bc-tasktype-settings-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0192}}</label>
+										</div>		
+																	
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-max-group-task-template-size" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0193}} </label>
+											<div class="col-sm-8 col-md-4">
+												<select data-ng-model="sharedService.userPreferences.taskTypeDefaultId">
+													<option value="customId">{{::i18n.SBPCORI0589}}</option>
+													<option value="taskId">{{::i18n.SBPCORI0133}}</option>
+													<option value="taskName">{{::i18n.SBPCORI0196}}</option>
+												</select>								
+											</div>
+										</div>
+										
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-show-process-project-name" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI1003}}</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="show-business-data-gadget" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.showBusinessDataGadget" ng-true-value="'true'" ng-false-value="'false'" />                                                                           
+		                                    </div>
+		                                </div>
+										
+										<div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-workstream-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI0197}}</label>
+		                                </div>
+										
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-show-process-project-name" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0198}}</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="gt-process-project-name-show" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.showProcessProjectName" ng-true-value="'true'" ng-false-value="'false'" />                                                                           
+		                                    </div>
+		                                </div>
+		                                
+		                                <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-show-task-project-name" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0199}}</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="gt-task-project-name-show" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.showTaskProjectName" ng-true-value="'true'" ng-false-value="'false'" />                                                                           
+		                                    </div>
+		                                </div>
+		                                
+		                                <div class="form-group" style="margin-top: 10px;" data-ng-if="sharedService.userPreferences.caseManagementEnabled == 'true'">
+											<label for="name" id = "bc-show-case-project-name" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0200}}</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="gt-case-project-name-show" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.showCaseProjectName" ng-true-value="'true'" ng-false-value="'false'" />                                                                           
+		                                    </div>
+		                                </div>
+		                                
+		                                <div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-dashboard-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI0590}}</label>
+		                                </div>
+		                                
+		                                <div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-max-gadgets-in-dashboard" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0591}} </label>
+												<div class="col-sm-8 col-md-4">
+													<input type="text" id = "bc-max-gadgetsInDashboard" value="{{sharedService.userPreferences.maxGadgetsInDashboard}}"
+															data-ng-model="sharedService.userPreferences.maxGadgetsInDashboard" class="server-setting-input-box" bc-validate="numeric-int" onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/> 										
+												</div>
+										</div>
+										
+										<!-- dashboard alias -->
+										<div class="form-group" style="margin-top: 10px;">
+												<label for="name" id = "bc-max-gadgets-in-dashboard" class="col-sm-4 col-md-4 control-label">
+													{{::i18n.SBPCORI0245}}  </label>
+												<div class="col-sm-8 col-md-4">
+													<button type="button" class="reset-landingpage-button hint--right" data-hint="{{showTooltip('RESET_LANDINGPAGE')}}"
+														data-ng-click="resetDefaultLandingPage()"> {{::i18n.SBPCORI0254}} </button>	
+												</div>
+										</div>
+										<!--Relocation of appspace starts  -->
+										
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-relocateappspaces-settings" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI1192}}</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="relocate-appspaces-enabled" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.relocateAppspacesToTopNavigationBar" ng-true-value="'true'" ng-false-value="'false'" />                                                                           
+		                                    </div>
+		                               </div>
+										
+										<!--Relocation of appspace ends  -->
+																											 
+																				
+										<div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-ae-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI0718}}</label>
+		                                </div>
+										
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-ae-url-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0719}}</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-ae-url-text" placeholder="" value="{{sharedService.userPreferences.AEUrl}}"
+														data-ng-model="sharedService.userPreferences.AEUrl" class="server-setting-input-box"/> 										
+											</div>
+										</div>	
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-ae-uname-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0720}}</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-ae-uname-text" placeholder="" value="{{sharedService.userPreferences.AEUserName}}"
+														data-ng-model="sharedService.userPreferences.AEUserName" class="server-setting-input-box"/> 										
+											</div>
+										</div>
+										<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-ae-upass-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0721}} </label>
+											<div class="col-sm-8 col-md-4">
+												<input type="password" id = "bc-ae-upass-text" placeholder="" value="{{sharedService.userPreferences.AEPassword}}"
+														data-ng-model="sharedService.userPreferences.AEPassword" class="server-setting-input-box"/> 										
+											</div>
+										</div>
+										<!-- <div class="form-group" style="margin-top: 10px;">
+										<label for="name" id = "bc-ae-durl-label" class="col-sm-4 col-md-4 control-label">
+											Analytics Tab Custom dashboard URL </label>
+										<div class="col-sm-8 col-md-4">
+											<input type="text" id = "bc-ae-durl-text" placeholder="" value="{{sharedService.userPreferences.AnalyticsDashbordUrl}}"
+													data-ng-model="sharedService.userPreferences.AnalyticsDashbordUrl" class="server-setting-input-box"/> 										
+										</div> 
+									</div>-->
+									
+									<div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-col-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI0722}}</label>
+	                                </div>
+	                                <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-max-task-cols-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0723}}</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-max-task-cols" placeholder="" value="{{sharedService.getListManagementMaxColumns(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASK_LIST_MANAGEMENT_MAX_COLUMNS'))}}"
+														data-ng-model="sharedService.listManagementMaxColumns.maxTaskColumns" bc-validate="numeric-int,min-value=2" class="server-setting-input-box"
+														data-ng-change="sharedService.updateListManagementMaxColumns('tlm')"
+														onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/> 										
+											</div>
+									</div>
+									<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-max-process-cols-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0724}}</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-max-process-cols" placeholder="" value="{{sharedService.getListManagementMaxColumns(sharedService.getConstantValue('PREFERENCE_CONSTANTS','PROCESS_LIST_MANAGEMENT_MAX_COLUMNS'))}}"
+														data-ng-model="sharedService.listManagementMaxColumns.maxProcessColumns" bc-validate="numeric-int,min-value=2" class="server-setting-input-box"
+														data-ng-change="sharedService.updateListManagementMaxColumns('plm')"
+														onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/> 										
+											</div>
+									</div>
+									<div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-max-case-cols-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0725}}</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-max-case-cols" placeholder="" value="{{sharedService.getListManagementMaxColumns(sharedService.getConstantValue('PREFERENCE_CONSTANTS','CASE_LIST_MANAGEMENT_MAX_COLUMNS'))}}"
+														data-ng-model="sharedService.listManagementMaxColumns.maxCaseColumns" bc-validate="numeric-int,min-value=2" class="server-setting-input-box"
+														data-ng-change="sharedService.updateListManagementMaxColumns('clm')"
+														onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/> 										
+											</div>
+									</div>
+									
+									<div class="form-group" style="margin-top: 10px;">
+										<label for="name" id="bc-max-case-cols-label" class="col-sm-4 col-md-4 control-label">
+											{{::i18n.SBPCORI1204}}</label>
+										<div class="col-sm-8 col-md-4">
+											<input type="checkbox" placeholder=""
+												data-ng-model="sharedService.userPreferences.showAcceptButtonInInbox" ng-true-value="'true'" ng-false-value="'false'" ></input>
+										</div>
+									</div>
+									
+									<div class="form-group" style="margin-top: 10px;">
+										<label for="name" id="bc-max-case-cols-label" class="col-sm-4 col-md-4 control-label">
+											{{::i18n.SBPCORI1205}}</label>
+										<div class="col-sm-8 col-md-4">
+											<div id="sbpmTagHandler" class="tagHandler" admin-tab-select2dir="{{taskDetails.id}}">
+												<ul id="array_tag_handler" class="tagHandlerContainer">
+													<li class="tagInput"><input class="tagInputField ui-autocomplete-input" type="text" autocomplete="off"
+															role="textbox" aria-autocomplete="list" aria-haspopup="true" /></li>
+												</ul>
+											</div>
+										</div>
+									</div>
+
+									<div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-col-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI0574}}</label>
+	                                </div>
+	                                <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-max-chart-legend-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0996}}</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-max-chart-legend" placeholder="" value="{{sharedService.userPreferences.chartMaxLegends}}"
+														data-ng-model="sharedService.userPreferences.chartMaxLegends" bc-validate="numeric-int,min-value=0" class="server-setting-input-box"
+														onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/> 										
+											</div>
+									</div>
+									
+									<div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-col-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI1000}}</label>
+	                                </div>
+									
+									 <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-people-picker-classic-view-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI1001}}</label>
+											<div class="col-sm-8 col-md-4">
+													<input type="checkbox" id="bc-people-picker-classic-view" placeholder=""
+														data-ng-model="sharedService.userPreferences.peoplePickerClassicView" ng-true-value="'true'" ng-false-value="'false'" />										
+												</div>
+									</div>
+									
+									  <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-people-picker-pagesize-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI0999}}</label>
+											<div class="col-sm-8 col-md-4">
+													<input type="text" id = "bc-people-picker-pagesize" placeholder="" value="{{sharedService.userPreferences.peoplePickerPageSize}}"
+														data-ng-model="sharedService.userPreferences.peoplePickerPageSize" bc-validate="numeric-int,min-value=1" class="server-setting-input-box"
+														onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/> 											
+												</div>
+									</div>
+	                                
+	                                 <div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-col-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI1018}}</label>
+	                                 </div>
+									 <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-hpstra-settings" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI1019}}</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="is-hpstra-enabled" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.isHpstraEnabled" ng-true-value="'true'" ng-false-value="'false'" />                                                                           
+		                                    </div>
+		                               </div>
+		                               <div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-col-settings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	{{::i18n.SBPCORI1196}}</label>
+	                                   </div>
+		                               <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-sessiontimeout-settings" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI1195}}</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="is-sessiontimeout-enabled" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.enableSessionTimeout" ng-true-value="'true'" ng-false-value="'false'" /> 		                                                                                                         
+		                                    </div>
+		                               </div>
+		                               <div  data-ng-if="sharedService.userPreferences.enableSessionTimeout=='true'" class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-timeout-cols-label" class="col-sm-4 col-md-4 control-label">
+												{{::i18n.SBPCORI1197}}</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-timeout-cols"  placeholder="" value="{{sharedService.userPreferences.bcsessionTimeout}}"
+														data-ng-model="sharedService.userPreferences.bcsessionTimeout" bc-validate="numeric-int,min-value=60" class="server-setting-input-box"
+														onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/>										
+											</div>
+									  </div>
+									  
+									  
+									   <div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-col-servicesettings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	REST Service Timeout Settings</label>
+	                                   </div>
+									  <div class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "REST-servicetimeout-settings" class="col-sm-4 col-md-4 control-label">
+												Enable REST Service Timeout</label>
+		                                    <div class="col-sm-8 col-md-4">
+		                                    <input type="checkbox" id="is-servicetimeout-enabled" placeholder=""
+		                                        data-ng-model="sharedService.userPreferences.enableRESTServiceTimeout" ng-true-value="'true'" ng-false-value="'false'" /> 		                                                                                                         
+		                                    </div>
+		                               </div>
+		                               <div  data-ng-if="sharedService.userPreferences.enableRESTServiceTimeout=='true'" class="form-group" style="margin-top: 10px;">
+											<label for="name" id = "bc-servicetimeout-cols-label" class="col-sm-4 col-md-4 control-label">
+												REST Service Timeout(in seconds)</label>
+											<div class="col-sm-8 col-md-4">
+												<input type="text" id = "bc-servicetimeout-cols"  placeholder="" value="{{sharedService.userPreferences.RESTServiceTimeout}}"
+														data-ng-model="sharedService.userPreferences.RESTServiceTimeout" bc-validate="numeric-int,min-value=60" class="server-setting-input-box"
+														onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/>										
+											</div>
+									  </div>
+									  <div class="form-group" style="margin-top: 10px; margin-left: 16%; font-size: 18px;">
+		                                	<label for="name" id = "bc-col-servicesettings-label" class="col-sm-4 col-md-4 control-label">
+		                                    	Task Inbox Settings</label>
+	                                   </div>
+									    <div class="form-group" style="margin-top: 10px;">
+		                                   <label for="inbox-setstatus-enable" id = "bc-inbox-setStatus-enable" class="col-sm-4 col-md-4 control-label">
+ 		                                      Enable Inbox Set Status Action</label>
+ 		                                    <div class="col-sm-8 col-md-4">
+ 		                                     <input type="checkbox" id="inbox-setstatus-enable" placeholder="" data-ng-model="sharedService.userPreferences.showSetStatusAction" ng-true-value="'true'" ng-false-value="'false'"/>
+ 		                                     </div>
+ 		                                </div>
+									  
+		                               <div class="form-group" style="margin-top: 10px;">
+		                                   <label for="inbox-showInactiveTasks-enable" id = "bc-inbox-showInactiveTasks-enable" class="col-sm-4 col-md-4 control-label">
+ 		                                      Show Inactive Tasks in Inbox</label>
+ 		                                    <div class="col-sm-8 col-md-4">
+ 		                                     <input type="checkbox" id="inbox-showInactiveTasks-enable" placeholder="" data-ng-model="sharedService.userPreferences.showNonActiveTasksInInbox" ng-true-value="'true'" ng-false-value="'false'"/>
+ 		                                     </div>
+ 		                                </div>
+ 		                                
+										<div class="form-group">
+											<label for="name" class="col-sm-4 col-md-4 control-label">
+												</label>
+											<div class="col-sm-8 col-md-4">
+													<button type="button" id = "bc-admin-save-button" class="bc-button"
+														saveCallback="updateAdminPref()" bc-validate="save">{{::i18n.SBPCORI0201}}</button>	
+											</div>
+										</div>
+									</form>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</body> 
+</html>

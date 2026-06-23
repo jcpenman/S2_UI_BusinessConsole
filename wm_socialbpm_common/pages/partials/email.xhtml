@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+
+<!-- Email Modal Dialog starts -->
+		 <div id="sendEmail" data-ng-controller="EmailController" data-ng-init="initEmailModal();">
+				  
+			<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+				<img  class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="closeEmailModal();"/>
+				{{::sharedService.i18n.SBPCORI0337}}
+			</div>		
+					
+			<div class="modal-body">
+					<div class="span5 form-horizontal">
+						<div class="control-group">
+							<label for="emailTo" class="control-label" >{{::sharedService.i18n.SBPCORI0338}}</label>
+							<div class="controls hint--right hint--error hint--always" id="emailTo-text">
+								<input type="text" name="emailTo" id="emailTo" class="mail-text-width" data-ng-model="emailTo"/>
+							</div>
+						</div>
+						
+						<div class="control-group">
+							<label for="subject" class="control-label" > {{::sharedService.i18n.SBPCORI0339}}</label>
+							<div class="controls">
+								<input type="text" name="subject" id="subject" class="mail-text-width" data-ng-model="subject"/>
+							</div>
+						</div>
+						
+						<div class="control-group">
+							<label for="message" class="control-label">{{::sharedService.i18n.SBPCORI0340}}</label>
+							<div class="controls">
+								<textarea rows="3" cols="10" name="message" id="message" class="mail-text-width" data-ng-model="message"></textarea>
+							</div>
+						</div>
+						<div data-ng-if="routeParams.type=='case'">
+							<div class="controls">
+								<label style="padding-left: 20px !important; font-size: 13px; font-family: Arial;">{{::sharedService.i18n.SBPCORI0341}}</label> 
+								<input type="file" size="15" class="file" id="fileSel" style="display: inline !important" data-ng-file-select="onFileSelect($files)" />
+							</div>
+						</div>
+					</div>
+			</div>
+			
+			<div data-ng-switch="routeParams.type" class="modal-footer bc-gray-bg">
+					<button data-ng-switch-when="case" type="button" class="bc-button" data-ng-click="sendCaseMail()">{{::sharedService.i18n.SBPCORI0342}}</button>
+					<button data-ng-switch-default="data-ng-switch-default" type="button" class="bc-button" data-ng-click="sendMail()">{{::sharedService.i18n.SBPCORI0342}}</button>
+					<button type="button" class="bc-button bc-button-link" data-ng-click="closeEmailModal();">{{::sharedService.i18n.SBPCORI0205}}</button>
+			</div>		
+	   
+		</div>
+    </body>
+  </html>   	

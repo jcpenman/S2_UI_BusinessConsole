@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+</head>
+<body>
+	<div class="taskaudittab">
+<div class="top-border"></div>
+		<table class="table table-striped table-hover table-condensed remove-bottom-margin ">
+			<thead>
+				<tr>
+					<th>{{::config.geti18n().SBPCORI0420}}</th>
+					<th>{{::config.geti18n().SBPCORI0421}}</th>
+					<th>{{::config.geti18n().SBPCORI0348}}</th>
+					<th>{{::config.geti18n().SBPCORI0422}}</th>
+				</tr>
+			</thead>
+			<tbody ng-repeat="auditEntry in taskAuditEntries">
+				<tr>
+					<td>{{auditEntry.id}}</td>
+					<td data-ng-if="auditEntry.difference!=null"><a data-ng-click="getTaskAuditDifference($index)">{{auditEntry.operationType}}</a></td>
+					<td data-ng-if="auditEntry.difference==null">{{auditEntry.operationType}}</td>
+					<td>{{auditEntry.createdDate}}</td>
+					<td>{{auditEntry.source}}</td>
+				</tr>
+			</tbody>
+		</table>
+		
+	<button id="taskAuditMoreButton" type="button" class="bc-button" data-ng-show="showMoreAvailable"
+			data-ng-click="getTaskAuditEntries(auditPageNumber+1,auditPageSize,true,'showMore')">{{::config.geti18n().SBPCORI0417}}
+		</button>
+
+		<div class="modal fade" id="auditdifferencemodal" tabindex="-1"
+			aria-labelledby="auditdifferencemodalLabel">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+						{{::config.geti18n().SBPCORI0423}}
+						<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-ng-click="closeTaskUpdate()"/>	
+					</div>
+					<div class="modal-body dy-height">
+
+						<div contentEditable="false" class="contentNotEditable">
+							<p data-ng-repeat="auditDiff in selectedAuditDiff track by $index">{{auditDiff}}</p>
+						</div>
+
+					</div>
+					<div class="modal-footer bc-gray-bg">
+						<button type="button" class="bc-button bc-button-link"
+							id="taskaudittab-close">{{::config.geti18n().SBPCORI0205}}</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+</body>
+</html>

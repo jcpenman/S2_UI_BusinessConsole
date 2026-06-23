@@ -1,0 +1,52 @@
+.ref-arrow-down {
+  background-image: url(/socialBPMCommon/images/ref-down-arrow.png);
+  background-repeat: no-repeat;
+  height: 16px;
+  cursor: pointer; }
+
+.ref-arrow-right {
+  background-image: url(/socialBPMCommon/images/ref-right-arrow.png);
+  background-repeat: no-repeat;
+  height: 16px;
+  cursor: pointer; }
+
+.bc-plus-circle {
+  background-image: url(/socialBPMCommon/images/plus-circle.png);
+  background-repeat: no-repeat;
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+  background-color: white;
+  border: 0; }
+  .bc-plus-circle:hover {
+    background-image: url(/socialBPMCommon/images/plus-circle-hover.png); }
+
+.bc-minus-circle {
+  background-image: url(/socialBPMCommon/images/minus-circle.png);
+  background-repeat: no-repeat;
+  height: 24px;
+  width: 24px;
+  cursor: pointer;
+  background-color: white;
+  border: 0; }
+  .bc-minus-circle:hover {
+    background-image: url(/socialBPMCommon/images/minus-circle-hover.png); }
+
+.bc-output-icon {
+  background-image: url(/socialBPMCommon/images/24x24_output.png);
+  background-repeat: no-repeat;
+  height: 24px;
+  width: 24px;
+  margin: -11px; }
+
+.bc-search-clear-icon {
+  background-image: url(/socialBPMCommon/images/search-clear-icon.png);
+  background-repeat: no-repeat;
+  height: 24px;
+  width: 24px; }
+
+.slick-sort-indicator-asc {
+  background: url(/socialBPMCommon/images/sort-asc.gif); }
+
+.slick-sort-indicator-desc {
+  background: url(/socialBPMCommon/images/sort-desc.gif); }

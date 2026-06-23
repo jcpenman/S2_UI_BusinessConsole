@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+	<ul
+		class="dropdown-menu dropdown-menu-right dropdown-menu-tlm pull-right"
+		role="menu" aria-labelledby="tlm-settings" origin="global-tlm-menu">
+		<li role="presentation"><a role="menuitem" tabindex="-1"
+			taskTypeId="{{taskTypeId}}" class="tlm-configure-columns cp"
+			source="{{source}}">{{::config.geti18n().SBPCORI0358}}</a></li>
+		<li role="presentation" class="divider cp"></li>
+		<li role="presentation" class="dropdown-header cp">{{::config.geti18n().SBPCORI0131}}</li>
+		<li role="presentation" data-ng-show="inboxName!='My Inbox'"><a
+			role="menuitem" tabindex="-1" class="resume cp">{{::config.geti18n().SBPCORI0360}}</a></li>
+		<li role="presentation" data-ng-show="inboxName!='My Inbox'"><a
+			role="menuitem" tabindex="-1" class="suspend cp">{{::config.geti18n().SBPCORI0361}}</a></li>
+		<li role="presentation"><a role="menuitem" tabindex="-1"
+			class="assignTo cp" data-ng-show="inboxName!='My Inbox'">{{::config.geti18n().SBPCORI0328}}</a></li>
+		<li role="presentation"><a role="menuitem" tabindex="-1"
+			class="acceptFor cp" data-ng-show="inboxName!='My Inbox'">{{::config.geti18n().SBPCORI0363}}</a></li>
+		<li role="presentation"><a role="menuitem" tabindex="-1"
+			data-ng-if="hasAdminRole" class="resubmitTask cp" data-ng-show="inboxName!='My Inbox'">{{::config.geti18n().SBPCORI0364}}</a></li>
+		<li class="{{globalSettingsStyle}} dropdown-submenu"
+			data-ng-show="inboxName!='My Inbox'"><a tabindex="-1"
+			class="setStatus cp">{{::config.geti18n().SBPCORI0365}}</a>
+			<ul class="dropdown-menu">
+				<li><a tabindex="-1" class="setStatusActive cp">{{::config.geti18n().SBPCORI0366}}</a></li>
+				<li><a tabindex="-1" class="setStatusCancelled cp">{{::config.geti18n().SBPCORI0367}}</a></li>
+				<li><a tabindex="-1" class="setStatusCompleted cp">{{::config.geti18n().SBPCORI0368}}</a></li>
+				<li><a tabindex="-1" class="setStatusError cp">{{::config.geti18n().SBPCORI0369}}</a></li>
+				<li><a tabindex="-1" class="setStatusExpired cp">{{::config.geti18n().SBPCORI0370}}</a></li>
+				<li><a tabindex="-1" class="setStatusSuspended cp">{{::config.geti18n().SBPCORI0371}}</a></li>
+				<li><a tabindex="-1" class="setStatusScheduled cp">{{::config.geti18n().SBPCORI0644}}</a></li>
+			</ul></li>
+		<li role="presentation" data-ng-show="inboxName!='My Inbox'"><a
+			role="menuitem" tabindex="-1" class="deleteTask cp">{{::config.geti18n().SBPCORI0372}}</a></li>
+		<li role="presentation"><a role="menuitem" tabindex="-1"
+			class="delegateTask cp">{{::config.geti18n().SBPCORI0373}}</a></li>
+		<li role="presentation"><a role="menuitem" tabindex="-1"
+			class="removeDelegatedTask cp">{{::config.geti18n().SBPCORI0374}}</a></li>
+		<li role="presentation" class="divider cp"
+			data-ng-show="inboxName!='My Inbox'"></li>
+		<li role="presentation" data-ng-show="inboxName!='My Inbox'"><a
+			role="menuitem" tabindex="-1" class="child-task-create cp"
+			source="{{source}}">{{::config.geti18n().SBPCORI0375}}</a></li>
+		<li role="presentation" data-ng-hide="!canCreateGroupTask"
+			data-ng-show="inboxName!='My Inbox'"><a role="menuitem"
+			tabindex="-1" class="group-task-create cp" source="{{source}}"
+			uuid="{{uuid}}">{{::config.geti18n().SBPCORI0315}}</a></li>
+		<li role="presentation" class="divider cp"
+			data-ng-show="source=='TLM_INBOX'"></li>
+		<li data-ng-show="source=='TLM_INBOX'"><a
+			data-ng-click="setLandingPageURL();$event.stopPropagation();"
+			class="cp">{{::config.geti18n().SBPCORI0377}}</a></li>
+	</ul>
+</body>
+</html>

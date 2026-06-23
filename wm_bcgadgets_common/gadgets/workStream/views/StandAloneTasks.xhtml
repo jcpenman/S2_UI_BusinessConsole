@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Work Stream</title>
+</head>
+<body>
+	<div data-ng-class="{'cb-type-panel' : tasksData.length >0}">
+	<div data-ng-repeat="j in tasksData" id="{{j.taskTypeID}}_TLM" class="whn-candybar-center-align" data-ng-init="uuid=rootService.generateUUID();isExpanded = false;" uuid="{{uuid}}"
+		data-ng-if="isCandyBarHidden('2',j.taskTypeID) == false"> <!-- data-ng-hide="(showOnlyPinnedTypes == true &amp;&amp; !{{j.pinned}})"> -->
+		<table class="cb-table whn_panel whn_panel_tasktypes whn_candybar_table" style="position:relative;">
+			<tr>
+				
+				<td class="cb-table-td-content cb_hover" workstream="workstream">
+					<div class="whn_panel_inner whn_panel_tasktypes whn_cb whn_cb_blue_bg"  taskData="{{j}}" data-ng-init="pinned = j.pinned">
+					<div id="TLMHeader-{{j.taskTypeID}}_TLM" data-ng-click="isExpanded = !isExpanded;candybarSelected(j,isExpanded);updateExpertLocationFinder(j.taskTypeName);updateTwitterStream(j.taskTypeName);updateActivityStream(j.taskTypeID,j.taskTypeName);updateExpertsPanel(j.taskTypeName);$event.stopPropagation();"> <!-- data-ng-click="getTaskTypePermission(j.taskTypeID);updateExpertsPanel(j.taskTypeName);updateTwitterStream(j.taskTypeName);updateActivityStream(2,j.taskTypeID,j.taskTypeName);getSavedSearchesPerTask(j.taskTypeID,savedSearchUpdateCallback,uuid,'TLM_TASKTYPE');"> -->
+						<div class="whn_panel_heading ">
+						<span class="hint--top" data-hint="{{rootService.showTooltip('TASK_TYPE')}}" style="width:21px">&nbsp;</span>
+							<span class="hint--bottom inline" data-hint="{{j.taskTypeName}}({{j.taskAppName}})">{{smartTrunc(j.taskTypeName,noOfCharacters)}}</span>
+							<span class="hint--bottom inline" data-hint="{{j.taskTypeName}}({{j.taskAppName}})" data-ng-if="userPreferences.showTaskProjectName === 'true' &amp;&amp; noOfCharacters &gt; j.taskTypeName.length "> ({{smartTrunc(j.taskAppName,noOfCharacters-j.taskTypeName.length)}})</span>
+							<!-- <i class="fa fa-key fa-2x TLMkeyLinks"></i> -->
+							<img src="" alt=""  class="filter-icon TLMkeyLinks" data-ng-click="$event.stopPropagation();"></img>
+						</div>
+						<div>
+							<span class="pull_right whn_cb_menu_margin" data-ng-click="hideActionMenuIfOpen($event);$event.stopPropagation();"> 
+							<img src="/socialBPMCommon/images/blank.gif" alt="Pin" class="pin-icon-cb" data-ng-show="{{pinned}}"/>
+							<span dropdown="dropdown"> <span data-toggle="dropdown" dropdown-toggle="dropdown-toggle"> <i
+										class="fa fa-chevron-down whn_cb_menu whn_cb_menu_icon "
+										style="visibility: hidden"></i>
+								</span>
+									<ul class="cb-actions dropdown-menu-right" role="menu" dropdown-menu="dropdown-menu">										
+										<li role="presentation"  class="cp"><a role="menuitem"
+											id="customize-keylink" class="customize-keylink"
+											data-toggle="modal" 
+											data-ng-click="fetchKeyLinks(j);$event.stopPropagation();"
+											data-target="#key-links-customization">
+											<img alt="Customize Keylinks" class="bc-img-action-menu-cog-icon-18 action-menu-icon" src="/socialBPMCommon/images/blank.gif" />
+											 <label class="action-menu-label cp">{{::config.geti18n().SBPCORI0556}}</label></a></li>
+										<li role="presentation" data-ng-show="{{pinned}}" class="cp"><a
+											role="menuitem" tabindex="-1"
+											data-ng-click="togglePin('pinnedTaskTypeList',pinned,j.taskTypeID);$event.stopPropagation();">
+											<img alt="Unpin this entry" class="bc-img-action-menu-pin-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif" />
+											 <label class="action-menu-label cp">{{::config.geti18n().SBPCORI0557}}</label></a></li>
+										<li role="presentation" data-ng-hide="{{pinned}}" class="cp"><a
+											role="menuitem" tabindex="-1"
+											data-ng-click="togglePin('pinnedTaskTypeList',pinned,j.taskTypeID);$event.stopPropagation();">
+											<img alt="Pin this entry" class="bc-img-action-menu-pin-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif" /> 
+											<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0558}}</label></a></li>
+										<li role="presentation"	>
+											<a role="menuitem" tabindex="-1" data-ng-if="utilService.isTrue(j.pinned)" data-ng-click="unpinAndHideCandyBar('pinnedTaskTypeList',j.pinned,j.taskTypeID,'2');$event.stopPropagation();">
+												<i class="fa fa-eye-slash" aria-hidden="true"></i>
+												<label class="action-menu-label">{{::config.geti18n().SBPCORI1161}}</label>
+											</a>
+											<a role="menuitem" tabindex="-1" data-ng-if="!utilService.isTrue(j.pinned)" data-ng-click="hideCandyBar('2',j.taskTypeID);$event.stopPropagation();">
+												<i class="fa fa-eye-slash" aria-hidden="true"></i>
+												<label class="action-menu-label">{{::config.geti18n().SBPCORI0655}}</label>
+											</a>
+										</li>	
+										<li role="presentation" class="cp" data-ng-if="userPreferences.hasAdminRole == 'true'">
+											<a role="menuitem" tabindex="-1" data-ng-click="gadgetService.loadCustomizeTaskDetails(j.taskTypeID)">
+												<img alt="Customize Details Page" class="bc-img-action-menu-cog-icon-18 action-menu-icon" src="/socialBPMCommon/images/blank.gif" /> 
+												<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0573}}</label>
+											</a>
+										</li>	
+										<li role="presentation" class="cp" data-ng-if="userPreferences.hasAdminRole == 'true'">
+											<a role="menuitem" tabindex="-1" data-ng-click="gadgetService.loadCustomizeStartTaskPage(j.taskTypeID)">
+												<img alt="Customize Details Page" class="bc-img-action-menu-cog-icon-18 action-menu-icon" src="/socialBPMCommon/images/blank.gif" /> 
+												<label class="action-menu-label cp">{{::config.geti18n().SBPCORI1207}}</label>
+											</a>
+										</li>
+										<hr />
+										
+										<li role="presentation" data-ng-show="userPreferences.teSource == 'IS'"><a role="menuitem"
+											id="start-task" class="start-task" 
+											data-ng-click="gadgetService.loadStartTaskPage(j.taskTypeID);">
+											<img alt="Start Task" class="bc-img-action-menu-starttask-icon action-menu-icon"  src="/socialBPMCommon/images/blank.gif"/>
+												<label class="action-menu-label">{{::config.geti18n().SBPCORI0567}} </label></a></li>
+												
+										<li role="presentation" data-ng-show="j.taskStartPortletDefined=='true' &amp;&amp; sharedService.userPreferences.teSource == 'MWS'"  class="cp"><a role="menuitem"
+											id="start-task" class="start-task"
+											data-ng-click="startTask(j,'TLM_TASKTYPE',uuid);$event.stopPropagation();">
+											<img alt="Start Task" class="bc-img-action-menu-starttask-icon action-menu-icon" src="/socialBPMCommon/images/blank.gif" />
+												<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0567}}</label></a></li>
+										<li role="presentation" data-ng-show="canCreateGroupTask &amp;&amp; sharedService.userPreferences.teSource == 'MWS'" class="cp"><a role="menuitem"
+											id="create-group-task-{{uuid}}" class="create-group-task" 
+											data-ng-click="gadgetService.launchCreateGroupTaskModal(j,true,uuid);$event.stopPropagation();">
+											<img alt="To-Do List" class="action-menu-icon bc-img-group-task"  src="/socialBPMCommon/images/blank.gif"  />
+												<label class="action-menu-label cp">{{::config.geti18n().SBPCORI0315}}</label></a></li>
+										<li role="presentation" class="cp"><a role="menuitem"
+											data-ng-click="gadgetService.partialsLoaderService.launchScheduleDelegationModalInstance(j.taskTypeID);$event.stopPropagation();">
+											<img alt="Schedule Delegation" class="action-menu-icon schedule-delegation-icon"  src="/socialBPMCommon/images/blank.gif"  />
+												<label class="action-menu-label cp">{{::config.geti18n().SBPCORI1113}}</label></a></li>
+									</ul>
+							</span> 								
+							</span>
+						</div>
+						<div class="whn_panel_body">
+							<!-- Enabled : 
+							<span class="processSubInfo">{{isEnabled(j.enabled)}}</span>
+							Collaboration Enabled :
+							<span class="processSubInfo">{{isEnabled(j.collaborationEnabled)}}</span> --> 
+							<span class="processSubInfo" tooltip="{{j.description}}" tooltip-placement="bottom">{{j.description}}</span>
+						</div>							
+						<div class="whn_keylinks_panel" style="display:none">
+							<div class="whn_keylinks cb_hover whn_cb_blue_bg">
+								<ul class="nav nav-pills">
+									<li data-ng-repeat="kl in j.keyLinks"><a
+										class="hint--top" data-hint="{{kl.keyLinkName}} : {{kl.count}}"
+										data-ng-click="$parent.isExpanded = true;refreshTLMForKeyLinks(j,kl.id,'TLM_TASKTYPE',1,10,uuid);$event.stopPropagation();">
+											<span class="{{getKeyLinksIcon(kl.keyLinkIcon,kl.keyLinkName)}}" style="margin:0px -5px -5px 0px"></span> <span class="badge">{{computedCount(kl.count)}}</span>
+									</a></li>
+								</ul>
+							</div>
+						</div>
+						</div>
+						<div class="gadget-embed-panel" data-ng-init="showLMHeader=false">	
+							<div data-ng-if="isExpanded" data-ng-controller="widgetController"><bc-gadget  widget-model="instanceListManagement_0EC66CE8_FFD7_1033_8C36_1" editable="false" params="{type:tlm,typeId:{{j.taskTypeID}},typeName:{{j.taskTypeName}},uuid:{{uuid}},showLMHeader:{{showLMHeader}}}" embed="true"></bc-gadget></div>
+						</div>
+					</div>
+				</td>
+			</tr>
+		</table>
+
+	</div>
+</div>
+	<!-- Customize Standalone Keylinks Modal -->
+	<div class="modal fade bs-modal-lg" id="key-links-customization-gadget"
+		tabindex="-1" aria-labelledby="myModalLabel">
+		<div class="modal-dialog">
+			<div class="modal-content cus-modal-content">
+				<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+					<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""   data-dismiss="modal"></img>
+					{{currentTaskTypeName}}
+				</div>
+				<div class="modal-body bc-modal-body">
+					<div class="row remove-horizontal-margins modal-help-content-row">
+						<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+							{{rootService.getConstantValue('MessageConstants','CUSTOMIZE_KEYLINKS_OVERVIEW')}}
+						</div>
+					</div>
+					<div class="row remove-margins cus-kl-content-wrapper">
+						<div class="col-sm-12 col-md-12 col-xs-12 remove-paddings">
+							  <div class="row cus-kl-content-wrapper-header">
+							    <div class="col-sm-10 col-md-10 col-xs-10" style="padding-left: 100px;">
+							      {{::config.geti18n().SBPCORI0560}}
+							    </div>
+							    <div class="col-sm-2 col-md-2 col-xs-2" style="padding-left: 10px;">
+							      {{::config.geti18n().SBPCORI0561}}
+							    </div>
+							 </div>
+							<ul id="sortable" sortable="sortable" class="remove-paddings">
+								<div data-ng-repeat="keylink in currentSelectedKeyLinks" style="margin-bottom: 10px;">
+									<div class="keylinkSelector bc-gray-bg">
+										<img class="cus-kl-draggle-icon" src="" alt=""  style="padding-left: 7px;"/>
+											<select class="criteria-combo-box" data-ng-model="keylink.selectedValue" data-ng-change="validateDuplicateKeyLink(keylink,$index)" style="margin-left: 4px;">
+												<option value=""></option>
+												<option  data-ng-selected="{{kl.name == keylink.name}}"
+													data-ng-repeat="kl in currentKeyLinks" value="{{kl.name}}">{{kl.name}}</option>
+											</select>
+										<ui-iconpicker groups="icons-bizcon"
+											ng-model="keylink.keyLinkIcon"
+											value="{{keylink.keyLinkIcon}}" style="padding-left:4px;"></ui-iconpicker>
+									</div>
+								</div>
+							</ul>
+							<div><span data-ng-show="dupKeyErrorMsg">{{::config.geti18n().SBPCORI0562}}</span></div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer bc-gray-bg">
+					<button type="button" class="bc-button" data-dismiss="modal"
+						id="apply-column-selections" ng-disabled="disableSave" ng-class="{'bc-button-disabled': disableSave==true}" data-ng-click="saveKeyLinks()">{{::config.geti18n().SBPCORI0201}}</button>
+					<button type="button" class="bc-button bc-button-link" data-dismiss="modal">{{::config.geti18n().SBPCORI0205}}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+	<!-- Customize standalone keylikns Modal ends -->
+
+
+  <!-- Start Standalone Task Modal -->
+	<div class="modal fade bs-modal-lg" id="startTask-gadget" tabindex="-1"
+		role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
+		<div class="modal-dialog start-task" data-ng-style="{'width':startTaskModalStyle}">
+			<div class="modal-content">
+				<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+					{{::config.geti18n().SBPCORI0567}}
+					<img class="close-icon pull-right bc-img-close-icon-std-14px" src="" alt=""  data-dismiss="modal"/>
+				</div>
+				<div class="modal-body">
+					<div starttaskincludedirective="starttaskincludedirective" src="{{currentStartURL}}"></div>
+				</div>
+				<div class="modal-footer bc-gray-bg">
+					<button type="button" class="bc-button bc-button-link start-task-close-gadget" id="start-task-close" data-dismiss="modal" >{{::config.geti18n().SBPCORI0205}}</button>
+				</div>
+			</div>
+		</div>
+	</div>
+ <!-- Start Standalone Task Modal Ends -->	
+
+</body>
+</html>

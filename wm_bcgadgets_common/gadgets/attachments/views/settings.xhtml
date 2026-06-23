@@ -1,0 +1,38 @@
+<form class="form-horizontal">
+	
+	<div class="control-group">
+		<label class="control-label" >{{config.geti18n().SBPCORI0652}}</label>
+		<div class="controls">
+			<select data-ng-init="config.params.type= (config.params.type == 'tlm') ? 'tlm': config.params.type" class="bc-gt-priority gt-inputbox full-width" id="attachmentType" data-ng-model="config.params.type">
+							      	  <option value="plm">{{config.geti18n().SBPCORI0653}}</option>
+								      <option value="tlm">{{config.geti18n().SBPCORI0654}}</option>
+								      <option value="clm">{{config.geti18n().SBPCORI1054}}</option>
+								      <option value="activity">{{config.geti18n().SBPCORI1063}}</option>
+							      </select>
+		</div>
+	</div>
+	<div class="control-group" data-ng-if="config.params.type=='tlm' || config.params.type=='plm'">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0531}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0420}}" id="attachmentTaskId" type="text" data-ng-model="config.params.taskId"></input>
+		</div>
+	</div>
+	<div class="control-group" data-ng-if="config.params.type=='clm'">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0100}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0420}}" id="attachmentTaskId" type="text" data-ng-model="config.params.caseTypeId"></input>
+		</div>
+	</div>
+	<div class="control-group" data-ng-if="config.params.type=='clm'">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0531}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0420}}" id="attachmentTaskId" type="text" data-ng-model="config.params.caseInstanceId"></input>
+		</div>
+	</div>
+	<div class="control-group" data-ng-if="config.params.type=='activity'">
+		<label class="control-label" >{{::config.geti18n().SBPCORI0531}}</label>
+		<div class="controls">
+			<input class="full-width" placeholder="{{::config.geti18n().SBPCORI0420}}" id="attachmentTaskId" type="text" data-ng-model="config.params.instanceId"></input>
+		</div>
+	</div>
+</form>

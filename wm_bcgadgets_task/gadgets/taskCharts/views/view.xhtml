@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Task Chart</title>
+</head>
+<body>
+<div class="column remove-margins chart-gadget-container chart-container" data-ng-init="uuid=utilService.generateUUID();" uuid="{{uuid}}">
+
+
+		<div bc-panel="yes" bc-title="chartHeaderText" bc-title-hint="chartHeaderTextFull" title-data-binding="yes" refresh-callback="loadTaskChartWidget()">
+		 
+		  <div  id="chart-container" class='with-3d-shadow with-transitions task-chart-area' style="width:100%;height:300px">
+			  
+			  
+				<svg data-ng-class="{'hidden':!hideTreePanel}" chartgadget="chartgadget" chart-data="chartDatum" chart-type="chartType" event-bus="eventBus" config="config" chart-tasks="chartTasks" id="taskChart" class="taskChart" gadget-service="gadgetService" 
+					popovershowmore="popovershowmore"></svg>
+				<div style="overflow:auto;max-height:250px;" data-ng-class="{'hidden':hideTreePanel}">
+					<div id="treeChart" class="treeChart" style="overflow-y:auto;padding:1px;height:100%;text-align: center;"></div>
+				</div>
+				
+				
+		  </div>
+		  <div class="row remove-margins">
+			  		<span class="panel-footer-text">{{chartFooterText}}</span>
+		 </div>
+		  
+
+		<div class="modal" id="chart-expanded-modal" tabindex="-1"
+			aria-labelledby="chartExpandedModalLabel">
+			<div class="modal-dialog chart-expanded" data-ng-style="{'width':taskChartExpandedStyle}">
+				<div class="modal-content bc-modal-content">
+					<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+						{{chartHeaderTextFull}}
+						<img class="close-icon pull-right bc-img-close-icon-std-14px" id = "bc-taskchart-modal-close" src="" alt=""  data-dismiss="modal"/>
+					</div>
+					<div class="modal-body bc-modal-body" style="margin-top:-15px;" >
+						 <div  id="chart-expanded-container" class='with-3d-shadow with-transitions column task-chart-area bc-white-bg' style="width:100%;height:510px;padding:50px;" >
+							<svg id="taskChartExpanded"></svg>
+							<div id="treeChartExpanded" data-ng-class="{'hidden':hideTreePanel}" style="max-height:350px;overflow-y:auto;padding:1px;text-align: center;"></div>
+						</div>	
+					</div>
+					
+					 <div class="modal-footer bc-gray-bg">
+					        <button type="button" class="bc-button bc-button-link" data-dismiss="modal" id ="chartExpandedCancel" >{{::config.geti18n().SBPCORI0205}}</button>
+					 </div>
+				</div>
+			</div>
+		</div>
+		
+		 <div id="popoverChartTasks" class="ng-hide content-chart">
+		 	<div>
+		 		<table class="group-task-table responsive-tables" id="chart-task-table" style="width:100%">
+	               <thead>
+	                  <tr>
+	                     <!-- <th width="50"></th> -->
+	                     <th data-ng-if="sharedService.getUserPreferenceByName(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASKTYPE_DEFAULT_ID')) == sharedService.getConstantValue('TASK_ID_DISPLAY_CONSTANT','TASK_NAME')">{{::sharedService.i18n.SBPCORI0196}}</th>
+	                     <th data-ng-if="sharedService.getUserPreferenceByName(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASKTYPE_DEFAULT_ID')) == sharedService.getConstantValue('TASK_ID_DISPLAY_CONSTANT','TASK_ID')">{{::sharedService.i18n.SBPCORI0195}}</th>
+	                     <th data-ng-if="sharedService.getUserPreferenceByName(sharedService.getConstantValue('PREFERENCE_CONSTANTS','TASKTYPE_DEFAULT_ID')) == sharedService.getConstantValue('TASK_ID_DISPLAY_CONSTANT','CUSTOM_ID')">{{::sharedService.i18n.SBPCORI0194}}</th>
+	                     <!-- <th>{{::sharedService.i18n.SBPCORI0132}}</th> -->
+	                     <th>{{::sharedService.i18n.SBPCORI0005}}</th>
+	                  </tr>
+	               </thead>
+	               <tbody>
+	                  <tr class="" ng-repeat="item in chartTasks">
+	                     <td data-title="Task Type Id">
+	                        <a class="cp btns" itemId="{{item.id}}" itemTaskTypeId="{{item.taskTypeId}}">{{sharedService.getTaskTypeDefaultColumnValueByTaskInfo(item)}}</a>	      
+	                     </td>
+	                   <!--   <td data-title="taskTypeName" >
+	                        <label class="bc-gt-name gt-inputbox" value="{{item.taskType.taskTypeName}}"  style="font-weight: normal;">{{item.taskType.taskTypeName}}</label>
+	                     </td> -->
+	                     <td data-title="status">
+	                        <span><img class="{{sharedService.getTaskStatusIconByName(item.status)}}" src="" alt=""  style="padding-left: 5px;"/></span>
+	                     </td>
+	                  </tr>
+	               </tbody>
+	            </table>
+		 	</div>
+		 	
+		 	<div data-ng-if="popovershowmore == true" class="popoverShowMore">
+		 		<input type="button" class="bc-button full-width popover-show-more-btn" value="{{::sharedService.i18n.SBPCORI0307}}"></input>
+		 	</div>
+             
+         </div>
+	</div>
+	</div>
+
+</body>
+</html>
+

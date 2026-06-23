@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+</head>
+<body>
+
+<div class="stream_content column remove-margins" id="loader-container">
+			 	 
+			<div class="panel-header panel-header-aligned">
+				<div class="panel-header-text">{{::config.geti18n().SBPCORI0511}}</div>
+				<div class="panel-header-sub-text" data-ng-switch="subType">
+					<span data-ng-switch-when="all">{{::config.geti18n().SBPCORI0006}}</span>
+					<span data-ng-switch-when="task">{{::config.geti18n().SBPCORI0099}} : {{subTypeName}}</span>
+					<span data-ng-switch-when="process">{{::config.geti18n().SBPCORI0098}} : {{subTypeName}}</span>
+					<span data-ng-switch-when="case">{{::config.geti18n().SBPCORI0100}} : {{subTypeName}}</span>
+				</div>
+				<div class="refresh_setting_panel">
+					<div class="refresh_panel hint--top" data-hint="{{rootService.showTooltip('REFRESH')}}" data-ng-click="refreshActivityStream()">
+						<img class="refresh-icon" src="/socialBPMCommon/images/blank.gif"  alt="refresh" />
+					</div>
+				</div>
+			</div>
+			<div class="panel-sub-header row remove-margins"> 
+				  	<!-- <div class="col-md-12 col-sm-12 col-xs-12 remove-paddings">
+				  		<span class="cp">Activity Stream Sub header{{panelSubHeaderText}}</span>
+				  	</div> -->
+			</div>
+			<div class="stream-container">
+				<div class="stream_heading clearfix">
+					<div id="stream_editor_box_container">
+						<form class="form-inline" role="form">
+							<div class="row remove-margins">
+								<div class="form-group col-sm-10 col-md-10 col-xs-10 remove-paddings">
+									<textarea class="stream-text-box full-width form-control" name="stream_editor"
+										id="stream_editor" cols="20" rows="1" 
+										placeholder="{{::config.geti18n().SBPCORI0841}}"
+										data-ng-model="taskComment.text">
+			                    </textarea>
+								</div>
+								<div class="form-group col-sm-2 col-md-2 col-xs-2 remove-paddings" style="padding-top:3px;">
+									<button type="button" class="bc-button" id="send-message" data-ng-click="sendMessage(taskComment.text)">{{::config.geti18n().SBPCORI0444}}</button>
+								</div>
+							</div>
+							<div id="post-button" class="form-group">
+								<input class="stream-text-box form-control" type="text" placeholder="{{::config.geti18n().SBPCORI0133}}"
+									id="as-task-id" onkeypress='return ((event.charCode &gt;= 48 &amp;&amp; event.charCode &lt;= 57) || event.charCode ==0 || event.charCode == 8) '/>
+							</div>
+						</form>
+					</div>
+		
+					<div>
+					</div>
+				</div>
+				<!-- Header Ends-->
+				<img src="/socialBPM/images/common/ajax-loader.gif" class="loader-img" style="top:10%" ng-show="showLoaderImage" />
+				<div class="msg_window" id="msg_window">
+					<div class="stream_msg clearfix msg_clone" style="display: none">
+						<div class="stream_msg_heading">
+							<span class="stream_msg_date"></span><span class="stream_user_name"></span>
+						</div>
+						<div class="stream_msg_body"></div>
+					</div>
+					<div>
+						<ul class="media-list">
+		
+							<li class="media separator" data-ng-repeat="i in taskCommentsAll" style="overflow:visible">
+									<div class="media-body pull-right-5 task-activity-stream-container" id="activityStream-{{i.id}}" style="overflow:visible">
+										<div class="row remove-margins task_header-panel" style="padding-left:10px;display:table;width:100%">
+											<div style="display:table-row">
+												<div class="remove-paddings media-heading" style="display:table-cell;width:85%">
+													<div style="display:table-row">
+														<div data-ng-if="i.commentsCategory == 'task'">
+															<a style="display:table-cell" class="stream-header-color stream-header cp" data-ng-click="gadgetService.launchTaskDetailsModal(i.id, i.typeId);">
+															<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskId'">{{::config.geti18n().SBPCORI0303}} {{i.id}}</div>
+															<div data-ng-if="userPreferences.taskTypeDefaultId == 'customId'">{{::config.geti18n().SBPCORI0406}} {{(utilService.isEmpty(i.additionalProperties.customId)?i.id:i.additionalProperties.customId)}}</div>
+															<div data-ng-if="userPreferences.taskTypeDefaultId == 'taskName'">{{::config.geti18n().SBPCORI0407}} {{(utilService.isEmpty(i.taskName)?i.id:i.taskName)}}</div>
+															</a>
+														</div>	
+														<div data-ng-if="i.commentsCategory == 'case'">
+															<a data-ng-click="gadgetService.launchCaseDetailsModal(i.id,i.typeId)" class="stream-header-color stream-header cp">
+																{{::config.geti18n().SBPCORI0522}} {{i.id}}
+															</a>
+														</div>
+														<div data-ng-if="i.commentsCategory == 'casetask'">
+															<a data-ng-click="gadgetService.launchCaseDetailsModal(i.id,i.typeId)" class="stream-header-color stream-header cp">
+																{{::config.geti18n().SBPCORI0572}} {{i.id}}
+															</a>
+														</div>
+													</div>
+													<div style="margin-left:2px;display:table:row">
+														<span class="media-tasktype-name" style="margin-left:0px;display:table-cell">{{i.taskTypeName}}</span>
+													</div>
+												</div>
+										
+												<div data-ng-if="i.commentsCategory == 'task'" class="hint--top" data-hint="{{rootService.showTooltip('CREATE_COLLABORATION_TASK')}}" style="display:table-cell" 
+													id="create-task-{{i.id}}" 
+													data-ng-click="gadgetService.createNewCollaborationTask(i.id)">
+														<img style="margin-bottom:-10px" class="header_createTask_panel" src="/socialBPMCommon/images/blank.gif" alt="Create Collaboration Task" />
+												</div>		
+									
+												<div data-ng-if="i.commentsCategory == 'task'" class="hint--top" data-hint="{{rootService.showTooltip('ATTACHMENT')}}" style="display:table-cell" 
+													id="attachment-{{i.id}}"
+													data-ng-click="launchAttachmentModal(i.id)">
+														<img style="margin-bottom:-10px" class="header_attachment_panel" src="/socialBPMCommon/images/blank.gif" alt="Attachment" />
+												</div>
+									
+												<!-- <div class="header_actions hint-top" data-ng-class="i.commentsCategory != 'task'? 'fr':''" data-hint="{{showTooltip('SHOW_OLDER_POST')}}"
+													id="olderPosts-{{i.id}}"  
+													data-ng-click="getOlderPosts( i, $index)">
+														<img class="header_olderPost_panel"  src="" alt="Older Post" />
+												</div> -->
+												<!-- Need to modify method  -->
+												<div class="hint--top" data-hint="{{rootService.showTooltip('SHOW_OLDER_POST')}}" style="display:table-cell" 
+													id="olderPosts-{{i.id}}"
+													data-ng-click="getOlderPosts( i.id,$index,i.taskTypeId,i.taskAppName,i.taskTypeName)">
+														<img style="margin-bottom:-10px" class="header_olderPost_panel"  src="/socialBPMCommon/images/blank.gif" alt="Older Post" />
+												</div>		
+									
+												<span dropdown="dropdown" class="" style="display:table-cell" data-ng-if="i.commentsCategory == 'task'">
+													<span dropdown-toggle="dropdown-toggle" class="hint--top" data-hint="{{rootService.showTooltip('ACTIONS')}}" 
+														id="olderPosts-{{i.id}}"
+														data-ng-click="showHideActionsMenuWithPermissions(i.id,i.typeId,'GLOBAL_ACTIVITY_STREAM', uuid)" data-ng-init="uuid=generateUUID()" uuid="{{uuid}}" taskactions="taskactions" source="GLOBAL_ACTIVITY_STREAM">
+															<img style="margin-bottom:-10px" class="settings-icon" alt="settings"  src="/socialBPMCommon/images/blank.gif" /> 
+													</span>
+												</span>							
+											</div>
+										</div>
+										
+										<activity-stream-content stream-data="i.comments" task-comments-all="taskCommentsAll"></activity-stream-content>
+										
+										<div class="stream-reply stream_editor_box" style="padding-top:10px;margin-left:10px;">
+											<input class="stream_text_box" type="text"
+												placeholder="{{::config.geti18n().SBPCORI0846}}" id="reply-{{i.id}}"
+												size="60%" data-ng-model="i.replyText"/> <button class="bc-button"
+												id="send-reply-{{i.id}}" data-ng-click="sendReply(i,i.id)">{{::config.geti18n().SBPCORI0444}}</button>
+										</div>
+								</div>
+							</li>
+							<button type="button" id="taskCommentMoreButton" class="bc-button" data-ng-click="getMoreContainer()" ng-show="showCommentsMoreButton">{{::config.geti18n().SBPCORI0417}}</button>
+						</ul>
+					</div>
+				</div>
+
+			</div>
+			<div class="no-data-text no-data-text-align" style="padding-bottom: 50px;" data-ng-if="commentsContainerAll == 0">
+				<label >{{::config.geti18n().SBPCORI0418}}</label>
+			</div>
+		
+			<!--  Attachment modals -->
+			<div class="modal fade" id="activity_attachmentModal-{{uuid}}" tabindex="-1"
+				aria-labelledby="activity_attachmentModalLabel">
+				<div class="modal-dialog">
+					<div class="modal-content cus-modal-content">
+						<div class="modal-header bc-gray-bg bc-modal-header cus-modal-header">
+							<button type="button" class="close" aria-hidden="true"
+								data-ng-click="closeAttachmentModal()" style="margin-top:2px;">&times;</button>
+							<div class="modal-title" id="activity_attachmentModalLabel">{{::config.geti18n().SBPCORI0553}}</div>
+						</div>
+						<div class="modal-body bc-modal-body">
+							<div>
+								<div class="row remove-margins modal-help-content-row">
+									<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+										{{rootService.getConstantValue('MessageConstants','ATTACHMENT_MESSAGE')}}
+									</div>
+								</div>
+								
+								<div class="row remove-margins">
+									<div class="col-sm-12 col-md-12 col-xs-12 remove-horizontal-padding">
+										
+											<ol style="list-style-type: none" class="remove-paddings">
+												<li data-ng-repeat="attachment in attachments">
+													<div id="{{attachment.id}}" class="control-group">
+														<div class="controls">
+															<label style="padding-left: 20px;font-size:13px;font-family: Arial;">{{::config.geti18n().SBPCORI0341}}</label>
+				
+															<input type="file" size="15"
+																class="file" style="display: inline !important"
+																data-ng-file-select="onFileSelect($files,$index)" />
+															<button data-ng-class="{'bc-hidden':attachments.length &lt;= 1 &amp;&amp; $index==0}" type="button" class="close" aria-hidden="true" 	data-ng-click="removeAttachment($index)" style="margin-top: 6px;float : left;">&times;</button>
+														</div>
+													</div>
+												</li>
+											</ol>
+									</div>	
+									
+									<div ng-disabled="hideMoreAttachment" class="cus-modal-header" style="margin-bottom: -7px;">
+											<a class="cp" style="text-decoration: underline;" data-ng-click="addNewAttachment()">{{::config.geti18n().SBPCORI0392}}</a>
+									</div>
+									
+								</div>	
+							</div>
+						</div>
+						<div class="modal-footer bc-gray-bg">
+							<button type="button" class="bc-button" data-dismiss="modal"
+								id="apply-attachment" data-ng-click="addTaskAttachment()">{{::config.geti18n().SBPCORI0555}}</button>
+							<button type="button" class="bc-button bc-button-link"
+								data-ng-click="closeAttachmentModal()">{{::config.geti18n().SBPCORI0205}}</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		
+		
+			<!--  Dialog box -->
+			<div class="modal fade" id="attachmentDialogModal" tabindex="-1"
+				aria-labelledby="attachmentDialogModalLabel">
+				<div class="modal-dialog">
+					<div class="modal-content">
+		
+						<div class="modal-body">
+							<p data-ng-model="confirmMessage">{{confirmMessage}}</p>
+						</div>
+						<div class="modal-footer">
+							<button type="button" class="bc-button"
+								id="attachmentDialogModalCancelClick">{{::config.geti18n().SBPCORI0205}}</button>
+							<button type="button" class="bc-button"
+								id="attachmentDialogModalOkClick">{{::config.geti18n().SBPCORI0419}}</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		
+		</div>
+		
+		</body>
+		</html>

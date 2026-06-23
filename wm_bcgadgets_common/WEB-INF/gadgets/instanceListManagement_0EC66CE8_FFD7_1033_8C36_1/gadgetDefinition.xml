@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?><gadgetDefinition>
+  <gadgetName>instanceListManagement</gadgetName>
+  <gadgetTitle>Instance List Management</gadgetTitle>
+  <gadgetSettingsTitle>Instance List Management Settings</gadgetSettingsTitle>
+  <gadgetDescription>Displays a list of instances such as cases, processes, or tasks based on the gadget setting</gadgetDescription>
+  <gadgetID>0EC66CE8_FFD7_1033_8C36_1</gadgetID>
+  <gadgetModules>
+    <module>instanceListManagement_0EC66CE8_FFD7_1033_8C36_1</module>
+  </gadgetModules>
+  <gadgetScripts>
+    
+    
+    
+    
+    
+    
+    
+  <script>/gadgets/instanceListManagement/scripts/config.js</script><script>/gadgets/instanceListManagement/scripts/controller.js</script><script>/gadgets/instanceListManagement/scripts/custom.js</script><script>/gadgets/instanceListManagement/scripts/LMSearchDirective.js</script><script>/gadgets/instanceListManagement/scripts/PLMSearch.directive.js</script><script>/gadgets/instanceListManagement/scripts/TreegridDirective.js</script></gadgetScripts>
+  <gadgetCSS>
+    
+    
+  <style>/gadgets/instanceListManagement/styles/gadget.css</style><style>/gadgets/instanceListManagement/styles/listManagement.css</style></gadgetCSS>
+  <gadgetIcon>/gadgets/instanceListManagement/images/lm_preview.png</gadgetIcon>
+  <gadgetGroup>Business Console - Common</gadgetGroup>
+  <gadgetType>AngularJS</gadgetType>
+  <gadgetURL>/business.console.gadgets#/bc/instanceListManagement</gadgetURL>
+  <parameters>
+    <servers/>
+    <events>
+      <publish><event><name>UPDATE_INBOX_TASK_LIST</name><payLoad>{&quot;pageNumber&quot;:&quot;&quot;,&quot;pageSize&quot;:&quot;&quot;}</payLoad></event><event><name>AA_OBJECT_RECORD_CHANGE</name><payLoad>{&quot;AAObjectID&quot;:&quot;&quot;,&quot;AAObjectRecordID&quot;:&quot;&quot;}</payLoad></event><event><name>SAVED_SEARCH_DELETE_CHART_REFRESH</name><payLoad>{&quot;savedSearchID&quot;:&quot;&quot;}</payLoad></event></publish>
+      <subscribe><event>COLLABORATION_TASK_CREATED</event></subscribe>
+    </events>
+    
+    <configParams type="dependencies">
+      
+    </configParams>
+    <configParams type="framework">
+      <configParam>
+        <key>gadgetRootContext</key>
+        <value>/gadgets/instanceListManagement</value>
+      </configParam>
+      <configParam>
+        <key>applicationName</key>
+        <value>wm_bcgadgets_common</value>
+      </configParam>
+    </configParams>
+    <parameter><name>pathParam</name><value></value></parameter><parameter><name>type</name><value>tlm</value></parameter><parameter><name>typeId</name><value></value></parameter><parameter><name>typeName</name><value></value></parameter><parameter><name>uuid</name><value></value></parameter><parameter><name>inboxId</name><value></value></parameter><parameter><name>selectedSavedSearchInGadget</name><value></value></parameter><parameter><name>showLMHeader</name><value>true</value></parameter><parameter><name>pagination</name><value>true</value></parameter><parameter><name>showDetailsModal</name><value>true</value></parameter><parameter><name>showOnlyMyTask</name><value>false</value></parameter><parameter><name>showCompletedTaskInKeywordSearch</name><value>false</value></parameter><parameter><name>businessSelectedColumns</name><value>[]</value></parameter><parameter><name>selectedColumns</name><value>[]</value></parameter><parameter><name>nonSelectedColumns</name><value>[]</value></parameter><parameter><name>businessNonSelectedColumns</name><value>[]</value></parameter><parameter><name>showAccept</name><value>true</value></parameter><parameter><name>customTaskName</name><value></value></parameter><parameter><name>additionalProperties</name><value>{ postData: {pageSize:10,pageNum:1,pageCountReq:true,includeBusinessData:false,searchTerms:[{termName:'parentTaskID',operator:'is null'},{termName:'taskTypeID','operator':'=',termValue:''},{termName:'status',operator:'&lt;&gt;',termValue:'Completed'}]}}</value></parameter><parameter><name>dataURL</name><value>{url:'/rest/bc/taskList',method : 'POST',serverType:'TASK_ENGINE'}</value></parameter><parameter><name>actionMenuOrientation</name><value>left</value></parameter><parameter><name>modelVersion</name><value></value></parameter><parameter><name>pKey</name><value></value></parameter><parameter><name>deployVersion</name><value></value></parameter></parameters>
+</gadgetDefinition>

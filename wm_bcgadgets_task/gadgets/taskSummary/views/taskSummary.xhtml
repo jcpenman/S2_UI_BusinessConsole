@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="ISO-8859-1" ?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:f="http://java.sun.com/jsf/core"
+	xmlns:ui="http://java.sun.com/jsf/facelets">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1" />
+<title>Task Details</title>
+</head>
+<body>
+
+	<div class="row remove-margins">
+		<div class="col-md-12 col-sm-12 col-xs-12">
+
+			<form class="form-horizontal" role="form">
+
+				<div class="form-group" style="margin-top: 10px;">
+					<label class="col-sm-12 col-md-12 label-result"> <span
+						data-ng-show="taskDetails.expireDate!=undefined" id = "bc-td-data-expiredate">{{::config.geti18n().SBPCORI0427}}
+							<b>{{taskDetails.expireDate}}</b>
+						<br data-ng-show="taskDetails.processInstanceID==undefined"></br>
+					</span> 
+					<span data-ng-show="taskDetails.processInstanceID!=undefined" id = "bc-td-data-processinstanceid"><a class="cp"														
+							data-ng-click="gadgetService.launchProcessDetailsModal(taskDetails.processInstanceID,taskDetails.processModelID);partialsLoaderService.closeTaskDetailsModal()">{{::config.geti18n().SBPCORI0428}}</a> <br /></span>
+					<span data-ng-show="taskDetails.lastAcceptedDate!=undefined" id = "bc-td-data-lastexcepteddate">{{::config.geti18n().SBPCORI0351}} <b>{{taskDetails.lastAcceptedByDisplay}}</b> {{::config.geti18n().SBPCORI0397}} <b>{{taskDetails.lastAcceptedDate}}</b><br/> </span>										
+					<span data-ng-show="taskDetails.lastModifiedDate!=undefined" id = "bc-td-data-lastmodifieddate">{{::config.geti18n().SBPCORI0396}} <b>{{taskDetails.lastModifiedByDisplay}}</b> {{::config.geti18n().SBPCORI0397}} <b>{{taskDetails.lastModifiedDate}}</b><br/></span> 						
+					<div data-ng-if="taskDetails.status!='Scheduled'" >
+						<span data-ng-show="taskDetails.createdDate!=undefined" id = "bc-td-data-createddate">{{::config.geti18n().SBPCORI0398}} <b>{{taskDetails.createdByDisplay}}</b> {{::config.geti18n().SBPCORI0397}} <b>{{taskDetails.createdDate}}</b><br/></span>						
+					</div>
+					<div data-ng-if="taskDetails.status=='Scheduled'" >
+						<span data-ng-show="taskDetails.taskScheduleDate!=undefined" id = "bc-td-data-taskscheduledate">{{::config.geti18n().SBPCORI0585}} <b>{{taskDetails.createdByDisplay}}</b> {{::config.geti18n().SBPCORI0397}} <b>{{taskDetails.taskScheduleDate}}</b></span>
+					</div>						
+					</label>
+				</div>
+
+				<div class="form-group" style="margin-top: 10px;">
+					<label for="name" id = "bc-label-td-name" class="col-sm-4 col-md-4 control-label pull-left">{{::config.geti18n().SBPCORI0319}}</label>
+					<div class="col-sm-8 col-md-8">
+						<input type="text" class="form-control" id = "bc-td-name-text"
+							value="{{taskDetails.name}}" ng-model="taskDetails.name" />
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="description" id = "bc-label-td-desc" class="col-sm-4 col-md-4 control-label pull-left">
+						{{::config.geti18n().SBPCORI0400}}</label>
+					<div class="col-sm-8 col-md-8">
+						<textarea class="form-control" id = "bc-td-desc-text" row="3"
+							ng-model="taskDetails.description">  {{taskDetails.description}}                                                 
+                                          </textarea>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="customtaskid" id = "bc-label-td-customid" class="col-sm-4 col-md-4 control-label pull-left">{{::config.geti18n().SBPCORI0401}}</label>
+					<div class="col-sm-8 col-md-8">
+						<input type="text" class="form-control" id="bc-td-customid-text"
+							value="{{taskDetails.customTaskID}}"
+							data-ng-model="taskDetails.customTaskID" />
+					</div>
+				</div>
+
+				<div class="form-group" id="date-time">
+					<label for="expires" id = "bc-label-td-expiredate" class="col-sm-4 col-md-4 control-label pull-left">{{::config.geti18n().SBPCORI0402}}</label>
+					<div class="col-md-8 col-sm-8 ">
+						<div class="row">
+							<div class="col-sm-8 col-md-8 remove-padding-right">								
+								<quick-datepicker data-ng-model="taskDetails.expiryDate"
+										value="{{taskDetails.expiryDate}}" id="bc-cal-td-expirydate"></quick-datepicker>
+							</div>
+						</div>
+					</div>
+				</div>	
+				
+				<div data-ng-if="taskDetails.status=='Scheduled'" class="form-group">
+					<div id="date-time">
+						<label for="expires" id = "bc-label-td-taskscheduledate" class="col-sm-4 col-md-4 control-label pull-left">{{::config.geti18n().SBPCORI0586}}</label>
+						<div class="col-md-8 col-sm-8 ">
+							<div class="row">
+								<div class="col-sm-8 col-md-8 remove-padding-right">								
+									<quick-datepicker disable-clear-button="true" data-ng-model="taskDetails.taskScheduleDate"
+											value="{{taskDetails.taskScheduleDate}}" id="bc-cal-td-taskscheduledate"></quick-datepicker>
+								</div>
+							</div>
+						</div>
+					</div>				
+				</div>			
+
+				<div class="form-group">
+					<label for="assigned_to" id = "bc-label-td-assignedto" class="col-sm-4 col-md-4 control-label pull-left">
+						{{::config.geti18n().SBPCORI0403}} </label>
+					<div class="col-sm-8 col-md-8">
+						<label for="assigned_to" class="label-result" title="ONe \n Two" id = "bc-label-td-assignedto-value">{{taskDetails.assignedToDisplayList}}</label>
+					</div>
+				</div>
+
+				<div class="form-group">
+					<label for="contributedBy" id = "bc-label-td-contributedby" class="col-sm-4 col-md-4 control-label pull-left">
+						{{::config.geti18n().SBPCORI0429}} </label>
+					<div class="col-sm-8 col-md-8">
+
+						<div data-ng-show="taskDetails.contributedByDisplayList!=null">
+							<div class="bc-text-blue-color fl pull-left"
+								ng-switch="contributors.contributorsExpanded">
+								<div ng-switch-when="false">
+									<span><label for="last_modified" class="label-result pull-left"
+										id="bc-label-td-contributedby-value">{{taskDetails.contributedByDisplayList[0]}}</label></span>
+									<span class="hint--top hint-position-relative"
+										data-ng-click="toggleContributorsExpanded()"
+										data-ng-show="taskDetails.contributedByDisplayList.length-1!=0"
+										data-hint="{{rootService.showTooltip('CLICKTO_VIEW')}} {{taskDetails.contributedByDisplayList.length-1}} {{rootService.showTooltip('MORE')}}"><label class="label-result pull-left">...({{taskDetails.contributedByDisplayList.length-1}})</label></span>
+									<br />
+								</div>
+
+
+
+								<div ng-switch-when="true">
+									<div data-ng-repeat="i in taskDetails.contributedByDisplayList">
+										<span><label for="last_modified" class="label-result pull-left"
+											id="bc-label-td-contributedby-value">{{i}}</label> <br
+											ng-show="!$last" /></span> <span ng-show="$last"
+											class="hint--right hint-position-relative"
+											data-hint="{{rootService.showTooltip('HIDE_LIST')}}"><div
+												class="bc-taskdetails-contributors-collapseicon"
+												data-ng-click="toggleContributorsExpanded()" /></span>
+									</div>
+
+								</div>
+							</div>
+
+
+							<div class="fl pull-left">
+								<button type="button" class="bc-button" id="bc-btn-endorse"
+									data-ng-click="launchEndorseModal()">{{::config.geti18n().SBPCORI0430}}</button>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+				<div class="form-group" data-ng-show="taskDetails.delegatedToDisplayList!=undefined">
+					<label for="delegation" id = "bc-label-td-delegation" class="col-sm-4 col-md-4 control-label pull-left">{{::config.geti18n().SBPCORI0431}}</label>
+					<div class="col-sm-8 col-md-8 pull-top-5" >
+						<label for="delegation" class="label-result" id = "bc-label-td-delegation-value">
+					  		<div data-ng-repeat = "delegatedFrom in taskDetails.delegatedFromDisplayList track by $index">
+					  		
+					  		
+					  			<button type="button" class="bc-taskdetails-delegatebutton" id="bc-btn-delegate">{{delegatedFrom}}</button>
+						<img class="bc-img-task-detail-delegate-arrow-icon-16" src="" alt="" ></img>
+							<button type="button" class="bc-taskdetails-delegatebutton" id = "bc-btn-delegate">{{taskDetails.delegatedToDisplayList[$index]}}</button>
+					  		</div>
+					   </label>
+					</div>
+				</div>
+				<div class="form-group">
+					
+					<label for="tags" id = "bc-label-td-tags" class="col-sm-4 col-md-4 control-label pull-left">{{::config.geti18n().SBPCORI0355}}</label>
+					<div class="col-sm-8 col-md-8">
+						<div id="sbpmTagHandler" class="tagHandler"
+							sbpmtags="{{taskDetails.id}}">
+							<ul id="array_tag_handler" class="tagHandlerContainer">
+								<li class="tagInput"><input
+									class="tagInputField ui-autocomplete-input" type="text"
+									autocomplete="off" role="textbox" aria-autocomplete="list"
+									aria-haspopup="true" /></li>
+							</ul>
+						</div>
+					</div>
+				</div>
+				
+				<div data-ng-if="taskDetails.m_parentTaskID != 0" class="form-group">
+					<label for="isMandatory" id = "bc-label-td-isMandatory" class="col-sm-4 col-md-4 control-label pull-left">{{::config.geti18n().SBPCORI0329}}</label>
+					
+					<div class="col-md-8" >
+						<input type="checkbox" id="bc-td-isMandatory-checkbox"
+							 data-ng-checked="taskDetails.isMandatory == '1'" value="{{taskDetails.isMandatory}}"/>
+					</div>
+				</div>
+				
+				<div class="form-group">
+				    <div class="col-sm-10">
+				      <button type="button" class="bc-button" id = "bc-button-td-save"
+						data-ng-click="updateTask();">{{::config.geti18n().SBPCORI0201}}</button>
+				    </div>
+				</div>
+				
+			</form>
+		</div>
+
+	</div>
+	
+</body>
+</html>

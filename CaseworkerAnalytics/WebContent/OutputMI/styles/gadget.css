@@ -1,0 +1,95 @@
+.gadget-container-OutputMI-7Mey1I {
+	padding : 20px !important;
+}
+
+.gadget-container-OutputMI-7Mey1I div.dataTables_wrapper {
+	margin-bottom: 3em;
+	
+}
+
+.gadget-container-OutputMI-7Mey1I caption {
+	font-size: 20px;
+}
+.gadget-container-OutputMI-7Mey1I #team-buttons {
+	
+}
+.gadget-container-OutputMI-7Mey1I #team-buttons button{
+	display: block; /* Make the buttons appear below each other */
+	margin-bottom: 6px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.gadget-container-OutputMI-7Mey1I .column {
+  float: left;
+  background-color: #ffffff;
+}
+.gadget-container-OutputMI-7Mey1I .left {
+   width: 60%;
+}
+.gadget-container-OutputMI-7Mey1I .right {
+  width: 40%;
+}
+
+/* Clear floats after the columns */
+.gadget-container-OutputMI-7Mey1I .row:after {
+  content: "";
+  display: table;
+  clear: both;
+} 
+
+.gadget-container-OutputMI-7Mey1I #taskRangeSelector {
+  background-color: #FFFFFF;
+  width: 100%;
+}
+
+.gadget-container-OutputMI-7Mey1I .processSelectList {
+  background-color: #FFFFFF;
+  padding: 2px;
+  font-size: 13px;
+  line-height: 1;
+  border: 1px solid;
+  border-color: #EAEAEA;
+  font-weight: bold;
+  color: #333333;
+  border-radius: 6px;
+  height: auto; 
+ }
+  
+.gadget-container-OutputMI-7Mey1I .displayFormatDateBox {
+  width: auto;
+  padding: 8px 11px;
+  background-color: #eee;
+  border-radius: 4px;
+  text-align: center; 
+ }
+  
+.gadget-container-OutputMI-7Mey1I .displayFormatDateBox div:first-child {
+    font-size: 20px; 
+   }
+   
+.gadget-container-OutputMI-7Mey1I #dataTables-spinner {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: 120px;
+  height: 120px;
+  margin: -76px 0 0 -76px;
+  border: 16px solid #f3f3f3;
+  border-radius: 50%;
+  border-top: 16px solid #3498db;
+  -webkit-animation: spin 2s linear infinite;
+  animation: spin 2s linear infinite;
+}
+
+@-webkit-keyframes spin {
+  0% { -webkit-transform: rotate(0deg); }
+  100% { -webkit-transform: rotate(360deg); }
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
